@@ -259,6 +259,8 @@ def scan_items(items, model, columns, warn_threshold):
             findings.append({
                 "file": rel,
                 "line": idx,
+                "start": ls.best.start,
+                "end": ls.best.end,
                 "content": mask_line(ln, ls.best),
                 "confidence": confidence,
                 "secret_type": guess_secret_type(ln, ls.best),
@@ -344,8 +346,13 @@ if __name__ == "__main__":
     parser.add_argument("--path", type=str, default=".", help="Thư mục repo cần quét")
     parser.add_argument("--threshold", type=float, default=0.8, help="Ngưỡng BLOCK (0.0 - 1.0); chọn từ bảng quét ngưỡng trên validation")
     parser.add_argument("--warn-threshold", type=float, default=0.5, help="Ngưỡng CẢNH BÁO, thấp hơn threshold")
-    parser.add_argument("--mode", choices=["staged", "full"], default="staged",
-                        help="staged = chỉ quét file đã git add (pre-commit). full = quét toàn bộ thư mục (CI).")
+    parser.add_argument("--mode", choices=["staged", "full", "stdin"], default="staged",
+                        help="staged = file đã git add (pre-commit). full = quét cả thư mục (CI). "
+                             "stdin = quét nội dung đọc từ stdin (dùng cho extension).")
+    parser.add_argument("--stdin-name", type=str, default="stdin.txt",
+                        help="Đường dẫn tương đối của file đang quét ở mode stdin (để áp dụng .secretguardignore)")
+    parser.add_argument("--json", action="store_true",
+                        help="In kết quả dạng JSON duy nhất ra stdout, luôn exit 0 (trừ lỗi)")
     parser.add_argument("--trigger-type", choices=["local_precommit", "ci_pipeline"], default="local_precommit")
     parser.add_argument("--project-name", type=str, default=None, help="Mặc định lấy tên repo")
     parser.add_argument("--model", type=str, default="production",
@@ -363,13 +370,34 @@ if __name__ == "__main__":
         sys.exit(1)
 
     repo_dir = os.path.abspath(args.path)
-    git_root = get_git_root(repo_dir) if (args.mode == "staged" or not args.no_report) else repo_dir
+    if args.mode == "stdin":
+        git_root = repo_dir  # không cần git
+    else:
+        git_root = get_git_root(repo_dir) if (args.mode == "staged" or not args.no_report) else repo_dir
     project_name = args.project_name or default_project_name(git_root, args.trigger_type)
 
     ignore_patterns = load_ignore_patterns(git_root)
-    items, skipped, ignored_files = collect_items(args, git_root, ignore_patterns)
+    if args.mode == "stdin":
+        rel = args.stdin_name.replace("\\", "/")
+        content = sys.stdin.buffer.read().decode("utf-8", errors="replace")
+        ignored_files = 1 if is_ignored_path(rel, ignore_patterns) else 0
+        items = [] if ignored_files else [(rel, content)]
+        skipped = 0
+    else:
+        items, skipped, ignored_files = collect_items(args, git_root, ignore_patterns)
+
     findings, n_lines, ignored_lines = scan_items(items, model, columns, warn_threshold=args.warn_threshold)
     status = determine_status(findings, args.threshold)
+
+    if args.json:
+        import json
+        print(json.dumps({
+            "status": status,
+            "block_threshold": args.threshold,
+            "findings": findings,
+        }))
+        sys.exit(0)
+
     print_report(findings, args.threshold, len(items), n_lines, skipped, ignored_files, ignored_lines)
 
     # Theo đúng luồng thiết kế: dù block hay không, luôn gọi backend ghi log

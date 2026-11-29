@@ -1,0 +1,20 @@
+# Thư viện cần để CHẠY detector (không có matplotlib/pillow... chỉ dùng khi huấn luyện/đánh giá).
+# Phiên bản khớp với môi trường đã dùng để train model (pickle rất nhạy với phiên bản).
+requests==2.34.2
+certifi==2026.7.22
+charset-normalizer==3.5.1
+idna==3.19
+urllib3==2.7.0
+python-dotenv==1.2.3
+
+numpy==2.5.2
+pandas==3.0.5
+python-dateutil==2.9.0.post0
+six==1.17.0
+tzdata==2026.3
+
+scipy==1.18.1
+scikit-learn==1.9.0
+joblib==1.5.3
+threadpoolctl==3.6.0
+xgboost==3.4.1
