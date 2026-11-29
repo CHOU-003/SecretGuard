@@ -74,7 +74,7 @@ async function createScan(req, res) {
     res.status(201).json({ id: scanId, project_id: projectId, status, total_findings: totalFindings });
 
     // Gửi mail sau khi đã trả response, lỗi mail không ảnh hưởng việc lưu scan
-    if (status === 'blocked') {
+    if (status === 'blocked' && trigger_type !== 'vscode') {
       notifyBlockedScan({
         scanId,
         projectName: project_name,

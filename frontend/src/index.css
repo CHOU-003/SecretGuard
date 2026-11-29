@@ -2,45 +2,43 @@
 
 @import "tailwindcss";
 
-/* Design tokens -> dùng được trực tiếp trong class Tailwind:
-   bg-night, text-fg, text-fg-muted, border-edge, border-field,
-   from-brand-violet, to-brand-sky, text-brand-ink, font-auth */
+/* Design tokens */
 @theme {
   --font-auth: 'Inter', 'IBM Plex Sans', sans-serif;
 
-  --color-night: #030a22;
-  --color-fg: #e9eeff;
-  --color-fg-muted: #8f9dc7;
-  --color-edge: #2a35c8;
-  --color-field: #26346e;
-  --color-brand-violet: #6a4bff;
-  --color-brand-sky: #16b1ff;
-  --color-brand-ink: #4f5bef;
+  --color-night: #111418;
+  --color-fg: #F0F2F5;
+  --color-fg-muted: #A0A9B5;
+  --color-edge: #343D48;
+  --color-field: #303944;
+  --color-brand-violet: #64839D;
+  --color-brand-sky: #91A9BD;
+  --color-brand-ink: #58758F;
 
   /* Dashboard */
-  --color-sidebar: #050f2e;
-  --color-panel: #08143f;
-  --color-rim: #1b2a6b;
-  --color-thead: #0b1850;
-  --color-nav: #2f5bff;
-  --color-danger: #ff5c6c;
-  --color-ok: #2dd4a7;
-  --color-caution: #f5a524;
+  --color-sidebar: #151A20;
+  --color-panel: #1B2129;
+  --color-rim: #343D48;
+  --color-thead: #252D37;
+  --color-nav: #64839D;
+  --color-danger: #E16B70;
+  --color-ok: #55B99A;
+  --color-caution: #E5B65C;
 }
 
 :root {
-  --bg: #101418;
-  --surface: #171D25;
-  --surface-elevated: #1E2630;
-  --border: #2A323D;
+  --bg: #111418;
+  --surface: #191E25;
+  --surface-elevated: #222933;
+  --border: #343D48;
 
-  --text: #E7EAEE;
-  --text-muted: #8A93A1;
+  --text: #F0F2F5;
+  --text-muted: #A0A9B5;
 
-  --danger: #DC4C3F;
-  --warning: #E0A845;
-  --success: #45A88F;
-  --primary: #5AA9E6;
+  --danger: #E16B70;
+  --warning: #E5B65C;
+  --success: #55B99A;
+  --primary: #64839D;
 }
 
 body {
@@ -54,45 +52,46 @@ body {
   font-family: 'IBM Plex Mono', monospace;
 }
 
-/* Nền gradient của các trang xác thực (Login, ...) */
+/* Auth background */
 .auth-bg {
   background-color: var(--color-night);
   background-image:
-    radial-gradient(60% 55% at 0% 0%, rgba(38, 40, 190, 0.55), transparent 70%),
-    radial-gradient(45% 45% at 100% 0%, rgba(20, 45, 170, 0.3), transparent 70%),
-    radial-gradient(55% 55% at 100% 100%, rgba(45, 35, 225, 0.75), transparent 70%);
+    radial-gradient(60% 55% at 0% 0%, rgba(160, 180, 200, 0.16), transparent 70%),
+    radial-gradient(45% 45% at 100% 0%, rgba(110, 145, 175, 0.12), transparent 70%),
+    radial-gradient(55% 55% at 100% 100%, rgba(130, 155, 180, 0.18), transparent 70%);
 }
 
-/* Nền gradient của khu vực Dashboard */
+/* Dashboard background */
 .dash-bg {
   background-color: var(--color-night);
   background-image:
-    radial-gradient(45% 30% at 90% 0%, rgba(40, 70, 230, 0.28), transparent 70%),
-    radial-gradient(40% 35% at 100% 100%, rgba(45, 35, 225, 0.35), transparent 70%);
+    radial-gradient(45% 30% at 90% 0%, rgba(125, 160, 190, 0.12), transparent 70%),
+    radial-gradient(40% 35% at 100% 100%, rgba(150, 170, 190, 0.10), transparent 70%);
 }
 
-/* Select tuỳ chỉnh: bỏ mũi tên mặc định, thêm chevron trắng */
+/* Custom select */
 .field-select {
   appearance: none;
   color-scheme: dark;
   cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23DCE5ED' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   background-size: 1rem;
   padding-right: 2.5rem;
 }
 
-/* Danh sách xổ xuống: nền tối, chữ trắng */
+/* Select options */
 .field-select option {
-  background-color: #0b1437;
-  color: #fff;
+  background-color: #222933;
+  color: #F0F2F5;
 }
 
-/* Ô ngày: icon lịch trắng, to hơn, dễ bấm */
+/* Date input */
 .field-date {
   color-scheme: dark;
 }
+
 .field-date::-webkit-calendar-picker-indicator {
   width: 1.4rem;
   height: 1.4rem;
@@ -100,6 +99,7 @@ body {
   cursor: pointer;
   opacity: 1;
 }
+
 .field-date::-webkit-calendar-picker-indicator:hover {
   background-color: rgb(255 255 255 / 0.12);
   border-radius: 0.375rem;

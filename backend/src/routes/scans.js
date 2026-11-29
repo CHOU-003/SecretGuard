@@ -13,4 +13,12 @@ router.get('/branches', authenticateAdmin, listBranches);
 router.get('/export', authenticateAdmin, exportScans);
 router.get('/:id', authenticateAdmin, getScanById);
 
+// Extension VS Code gọi vào (JWT admin), luôn đánh dấu nguồn là 'vscode'
+router.post(
+  '/vscode',
+  authenticateAdmin,
+  (req, _res, next) => { req.body.trigger_type = 'vscode'; next(); },
+  createScan
+);
+
 module.exports = router;

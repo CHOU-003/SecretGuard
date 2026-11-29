@@ -65,7 +65,7 @@ export default function History() {
           disabled={exporting || !pagination || pagination.total === 0}
           className="inline-flex items-center gap-2 rounded-lg bg-nav px-4 py-2 text-sm font-medium text-white transition hover:bg-[#4a76ff] disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {exporting ? 'Đang xuất…' : 'Xuất CSV'}
+          {exporting ? 'Đang xuất…' : 'Xuất File'}
           <Download size={16} className="text-white" />
         </button>
       </div>
