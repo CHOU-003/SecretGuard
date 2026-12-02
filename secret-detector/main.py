@@ -400,7 +400,6 @@ if __name__ == "__main__":
 
     print_report(findings, args.threshold, len(items), n_lines, skipped, ignored_files, ignored_lines)
 
-    # Theo đúng luồng thiết kế: dù block hay không, luôn gọi backend ghi log
     if not args.no_report:
         post_scan_result(
             args.backend_url, args.api_key, project_name,
