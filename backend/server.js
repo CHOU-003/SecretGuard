@@ -30,6 +30,7 @@ app.get('/', (req, res) => {
   res.json({ message: 'SecretGuard backend đang chạy' });
 });
 
+
 async function start() {
   try {
     await getPool(); // kết nối SQL Server trước khi lắng nghe request
