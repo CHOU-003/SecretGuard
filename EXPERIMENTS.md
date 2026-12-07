@@ -1,13 +1,13 @@
 # Thực nghiệm và kết quả
 
-Số liệu mang nhãn **validation** và **test** đều đã được đo thật; tập test chỉ được chạm sau khi chốt mô hình và ngưỡng (mục 9). Thời gian xử lý (mục 10) đo trên một máy cá nhân, nên chỉ có giá trị tham khảo.
+Số liệu **validation** và **test** đều được đo trên dữ liệu thật. Kết quả test ban đầu là của model production trước khi cải thiện candidate. Sau khi xem lỗi Password/PEM trên test, candidate và cách gán nhãn train đã được sửa; lần đánh giá `creddata_candidate_v3` trên cùng test vì vậy chỉ có tính thăm dò, không còn là bằng chứng độc lập. Muốn kết luận xác nhận cần một holdout mới. Thời gian xử lý (mục 10) đo trên một máy cá nhân, nên chỉ có giá trị tham khảo.
 
 ## 1. Giao thức đánh giá
 
 - **Dữ liệu:** CredData, chia theo repository (234 repo train, 50 validation, 51 test). Xem [DATASET.md](DATASET.md).
 - **Hai mức đo.** Mức *candidate* (mỗi chuỗi nghi vấn là một mẫu) dùng để chọn mô hình. Mức *dòng* (điểm của dòng là điểm cao nhất trong các candidate của dòng) mô tả đúng thứ người dùng thấy, và dùng để chọn ngưỡng. Một dòng secret mà bộ trích không sinh được candidate nào bị tính là bỏ sót.
-- **Chọn mô hình và ngưỡng trên validation.** Tập test chỉ chạm ở bước cuối, và mỗi lần chạm ghi vào `reports/test_access_log.txt`.
-- **Validation đã dùng cho nhiều vòng quyết định:** hai vòng thiết kế feature, chọn mô hình, chọn ngưỡng. Số trên validation có thể lạc quan hơn một chút so với dữ liệu hoàn toàn chưa thấy; số trên test mới là bằng chứng độc lập.
+- **Chọn mô hình và ngưỡng trên validation.** Ở lần đánh giá production ban đầu, test chỉ được chạm ở bước cuối. Mọi lần chạm đều ghi vào `reports/test_access_log.txt`; lần đánh giá model mới sau khi phân tích lỗi test được đánh dấu thăm dò ở mục 9.1.
+- **Validation đã dùng cho nhiều vòng quyết định:** thiết kế feature, chọn mô hình, chọn ngưỡng. Test production ban đầu là kết quả độc lập tại thời điểm đó; sau khi xem lỗi test và sửa candidate/training, test không còn độc lập cho `creddata_candidate_v3`.
 - **Độ bất định:** khoảng tin cậy Wilson cho recall và FPR; bootstrap theo repo (500 lần) cho AUC và cho chênh lệch F1.
 - **Seed** cố định 42; mỗi mô hình có `model_card.json`.
 
@@ -126,7 +126,7 @@ F1 cao nhất ở 0,4, nhưng ngưỡng cảnh báo là 0,5 để đổi một �
 
 ECE tổng thể thấp (0,035) vì phần lớn candidate nằm ở dải điểm thấp và được hiệu chỉnh tốt. Ở các dải cao mô hình quá tự tin: điểm 0,955 chỉ ứng với khoảng 84% là secret thật. Giả thuyết (chưa kiểm chứng riêng): lệch tỉ lệ lớp giữa các repo, 22,4% candidate là secret ở tập train nhưng chỉ 10,7% ở validation. **Không diễn giải điểm là xác suất tuyệt đối**; chỉ nói điểm cao hơn thì khả năng là secret cao hơn.
 
-## 7. Phân tích lỗi (validation, ngưỡng 0,7)
+## 7. Phân tích lỗi (validation, production ban đầu, ngưỡng 0,7)
 
 Phễu recall: 1.873 dòng secret; 1.660 dòng (88,6%) có ít nhất một candidate, tức 11,4% mất ngay ở bước trích; 841 dòng (44,9%) bị cảnh báo ở ngưỡng 0,7.
 
@@ -154,9 +154,9 @@ Theo công thức Bayes `Precision(π) = π·TPR / (π·TPR + (1−π)·FPR)` v�
 
 Con số này vừa bi quan vừa lạc quan: các dòng "không phải secret" của CredData đã bị công cụ khác gắn cờ nên khó hơn dòng mã bình thường (FPR trên toàn bộ mã nhiều khả năng thấp hơn), còn tỉ lệ secret trong toàn bộ mã thấp hơn rất nhiều. Kết luận định tính vẫn vững: khi secret hiếm, phần lớn cảnh báo của bất kỳ hệ thống nào có FPR vài phần trăm sẽ là báo nhầm; vì vậy dùng hai ngưỡng và có cơ chế loại trừ có kiểm soát.
 
-## 9. Kết quả cuối trên tập test
+## 9. Kết quả trên tập test CredData
 
-Chạy sau khi đã chốt mô hình và ngưỡng (không đổi sau khi xem kết quả). Theo `reports/test_access_log.txt`, tập test được chạm 2 lần, cùng ngày 18/11/2026 và cùng cấu hình: một lần cho `src.evaluate` và một lần cho `src.benchmark_tools` (mỗi lệnh chạy một lần).
+Kết quả dưới đây là lần đánh giá ban đầu của model `production`, sau khi chốt mô hình và ngưỡng. Theo `reports/test_access_log.txt`, lần đánh giá này chạm test hai lần ngày 18/11/2026: một lần cho `src.evaluate` và một lần cho `src.benchmark_tools`.
 
 ```bash
 python -m src.evaluate --models production --sources creddata --threshold 0.8
@@ -208,87 +208,107 @@ Rule được kích hoạt nhiều nhất: Gitleaks: `generic-api-key` (335), `a
 
 **Cách đọc:**
 
-- Kết quả test không thấp hơn validation: ở mức cảnh báo, recall 64,2% (validation 56,0%) và FPR 3,96% (validation 5,75%). Không so trực tiếp precision giữa hai tập vì tỉ lệ secret khác nhau (22,3% so với 15,9%).
+- Ở lần đo production ban đầu, recall mức cảnh báo trên test là 64,2% (validation 56,0%) và FPR 3,96% (validation 5,75%). Đây là so sánh của phiên bản production cũ; không dùng để kết luận về `creddata_candidate_v3`. Không so trực tiếp precision giữa hai tập vì tỉ lệ secret khác nhau (22,3% so với 15,9%).
 - Ở mức cảnh báo, pipeline vượt mọi phương pháp so sánh về F1, khoảng tin cậy không chứa 0.
 - Ở mức chặn, F1 vượt Regex và Gitleaks **chưa vững**: khoảng tin cậy chứa 0 (cận dưới −0,57 và −11,69). Gitleaks vẫn có precision cao hơn (92,2% so với 87,8%) và FPR thấp hơn (0,62% so với 1,92%), nhưng recall chỉ bằng một nửa (25,5% so với 48,3%).
 - Pipeline mạnh nhất ở thư mục không phải test và mẫu: recall 64,0% với FPR chỉ 0,39% ở mức cảnh báo. Ở thư mục test và mẫu FPR cao hơn nhiều (7,38%), phù hợp với việc bộ dữ liệu coi credential trong thư mục test là secret.
-- `PEM Private Key` bị bỏ sót hoàn toàn (124/124), loại lỗi này không nổi bật ở validation. Giả thuyết (chưa kiểm chứng): khóa PEM nhiều dòng, còn bộ trích chỉ thấy từng dòng nên không sinh được candidate hữu ích.
+- `PEM Private Key` bị bỏ sót hoàn toàn (124/124) ở lần production ban đầu. Phân tích luồng import/training sau đó xác nhận value nhiều dòng bị để trống và feature builder cũ bỏ qua các positive này; kết quả sửa lỗi trên cùng test được báo riêng, chỉ mang tính thăm dò tại mục 9.1.
 - TruffleHog bị thiệt do thiết lập đo (tắt xác minh, chỉ thấy một dòng). So sánh vẫn thiên về pipeline vì mô hình được huấn luyện trên phân phối CredData.
+
+### 9.1 Đánh giá thăm dò sau cải thiện candidate
+
+Sau khi phân tích các lỗi test của `production`, candidate được bổ sung các mẫu password và PEM; mô hình `creddata_candidate_v3` được huấn luyện trên train và chọn ngưỡng bằng validation. Vì hướng sửa đã được gợi ý bởi lỗi trên test cũ, kết quả dưới đây là **post-hoc/exploratory**, không phải đánh giá độc lập. Đã chạy đúng một lần inference test thành công với ngưỡng 0,8; trước đó có một lần khởi chạy ghi log nhưng dừng trước khi inference do console Windows không mã hóa được tiếng Việt. Vì vậy `test_access_log.txt` có tổng cộng bốn dòng: hai lần đo ban đầu, một lần dừng trước inference và một lần đánh giá thăm dò thành công.
+
+| Model trên cùng test | Precision | Recall | F1 | FPR |
+| --- | --- | --- | --- | --- |
+| `production` ban đầu (ngưỡng 0,8) | 87,84% | 48,34% | 62,36% | 1,92% |
+| `creddata_candidate_v3` thăm dò (ngưỡng 0,8) | 87,20% | 58,71% | 70,17% | 2,47% |
+
+Ở lần thăm dò, recall tăng 10,37 điểm phần trăm và F1 tăng 7,81 điểm; FPR tăng 0,55 điểm và precision giảm 0,64 điểm. Pipeline phát hiện 974/1.659 dòng secret, so với 802/1.659 của production ban đầu. Độ phủ candidate tăng từ 1.570/1.659 (94,64%) lên 1.613/1.659 (97,23%).
+
+| Loại lỗi trên test | Production ban đầu | `creddata_candidate_v3` thăm dò |
+| --- | --- | --- |
+| `Password` bỏ sót | 147/154 | 140/154 |
+| `PEM Private Key` bỏ sót | 124/124 | 2/124 |
+
+PEM được cải thiện rõ nhưng password vẫn là hạn chế lớn: model mới vẫn bỏ sót 90,9% mẫu Password ở ngưỡng 0,8. Đánh giá validation độc lập với test cho `creddata_candidate_v3` tại ngưỡng này đạt precision 74,01%, recall 44,10%, F1 55,27%, FPR 2,93%; 48/387 Password và 35/42 PEM được phát hiện. Hạ ngưỡng xuống 0,5 trên validation tăng recall lên 61,93% nhưng FPR cũng tăng lên 6,15%, nên không tự động thay ngưỡng chặn.
+
+Nguyên nhân đã xác nhận trong luồng dữ liệu/code:
+
+- CredData chỉ giữ dòng đầu của mẫu nhiều dòng, đặt `multiline=1` và để `value` rỗng. Trước sửa, `build_features.py` bỏ qua các dòng secret không định vị được value; vì vậy các PEM nhiều dòng không tạo nhãn dương cho mô hình. Ngoài ra, regex PEM cần nhận dạng đúng header `BEGIN ... PRIVATE KEY`.
+- Bản sửa dùng header PEM làm candidate dương khi metadata cho biết đó là PEM nhiều dòng. Runtime vẫn chấm từng dòng và nhận diện header; chưa ghép toàn bộ khối PEM thành một candidate nhiều dòng.
+- Password có nhiều dạng ngữ cảnh và giá trị ngắn/tùy ý. Bổ sung trích xuất cho đối số CLI, lời gọi credential, giá trị mặc định từ biến môi trường và cú pháp SQL đã tăng độ phủ validation từ 314/387 lên 367/387; số phát hiện ở ngưỡng 0,8 tăng từ 15/387 lên 48/387, nhưng kết quả test cho thấy vấn đề chưa được giải quyết.
+
+Các báo cáo chi tiết nằm ở `secret-detector/reports/creddata_candidate_v3/` và `secret-detector/reports/creddata_candidate_v3_val/`. Model này vẫn là thí nghiệm, chưa được thay vào production.
 
 ## 10. Thời gian xử lý
 
-Đo bằng `python -m src.measure_time` (không chạm test; đo trên tập validation, 5.000 dòng). Thời gian phụ thuộc máy nên ghi cấu hình: CPU Intel64 Family 6 Model 186 Stepping 2 (GenuineIntel), 16 luồng logic, RAM 16 GB, Windows 11 (10.0.26200), Python 3.14.0; trung vị của 3 lần chạy.
+Đo bằng `python -m src.measure_time`, chỉ dùng tập validation 5.000 dòng, không chạm test. Mỗi phép đo bỏ lần chạy khởi động, sau đó lặp 3 lần và lấy trung vị. Lần đo kiểm tra lại trong báo cáo này chạy trên CPU Intel64 Family 6 Model 186 Stepping 2 (GenuineIntel), 16 luồng logic, RAM 16 GB, Windows 11 (10.0.26300), Python 3.14.0 và scikit-learn 1.9.0.
 
 **Tiêu chí (NFR6), đặt trước khi đo:** một lần commit điển hình (tối đa 20 file, mỗi file khoảng 200 dòng) hoàn tất bước quét trong không quá 5 giây.
 
 ```bash
-python -m src.measure_time --model production --gitleaks <gitleaks.exe> --trufflehog <trufflehog.exe>
-# đo trên repo thật (nên là bản clone mới, không có node_modules, giống môi trường CI):
-python -m src.measure_time --model production --repo-path <thư mục repo> --gitleaks <gitleaks.exe> --trufflehog <trufflehog.exe>
+python -m src.measure_time --model production --repeat 3 --output <result.json>
+# đo end-to-end trên từng repo riêng; dùng cùng cấu hình và cùng máy:
+python -m src.measure_time --model production --repeat 3 --repo-path <repo-20-files> --output <repo-20-files.json>
+python -m src.measure_time --model production --repeat 3 --repo-path <repo-79-files> --output <repo-79-files.json>
 ```
 
-Hai lệnh trên được chạy riêng, nên bảng dưới ghi hai lần đo:
+Hai cấu hình repo được tạo từ các dòng validation với seed cố định, cùng cách chạy `main.py --mode full --no-report`. Vì vậy phép đo end-to-end gồm khởi động Python, nạp mô hình và quét nhưng **không** gồm gửi kết quả tới backend. A gần với tiêu chí NFR6; B thể hiện tác động của một repo có nhiều file:
 
-- **Lần A:** repo mẫu tự dựng (20 file, khoảng 200 dòng mỗi file).
-- **Lần B:** `--repo-path D:\Test\SecretGuard`.
-
-Hai lần cho kết quả lệch nhau khoảng 2 lần dù cùng code và cùng dữ liệu, nên số tuyệt đối chỉ có ý nghĩa như một khoảng, không phải một giá trị chính xác.
+- **A:** 20 file, 200 dòng nội dung mỗi file; do file kết thúc bằng newline, `main.py` đếm 4.020 dòng.
+- **B:** 79 file, tổng cộng 3.330 dòng.
 
 ### 10.1 Thông lượng (cùng 5.000 dòng)
 
-| Phương pháp | Lần A: ms / 1.000 dòng | Lần A: dòng / giây | Lần B: ms / 1.000 dòng | Lần B: dòng / giây |
+| Phương pháp | A: ms / 1.000 dòng | A: dòng / giây | B: ms / 1.000 dòng | B: dòng / giây |
 | --- | --- | --- | --- | --- |
-| Regex | 42,0 | 23.807 | 22,1 | 45.168 |
-| Regex và entropy | 44,4 | 22.500 | 22,1 | 45.334 |
-| Chỉ trích candidate | 103,1 | 9.699 | 57,0 | 17.530 |
-| Pipeline ML đầy đủ | 449,9 | 2.223 | 235,2 | 4.252 |
+| Regex | 12,1 | 82.536 | 12,2 | 81.915 |
+| Regex và entropy | 12,3 | 81.290 | 13,4 | 74.644 |
+| Chỉ trích candidate | 31,0 | 32.300 | 32,9 | 30.362 |
+| Pipeline ML đầy đủ | 126,6 | 7.899 | 127,1 | 7.869 |
 
-Pipeline ML chậm hơn Regex khoảng 10,6 đến 10,7 lần ở cả hai lần đo.
+Pipeline ML chậm hơn Regex khoảng 10,4 đến 10,5 lần ở hai lần đo.
 
 ### 10.2 Phân rã pipeline ML
 
-| Giai đoạn | Lần A: ms (tỉ lệ) | Lần B: ms (tỉ lệ) |
+| Giai đoạn | A: ms (tỉ lệ) | B: ms (tỉ lệ) |
 | --- | --- | --- |
-| Trích candidate | 580 (26,3%) | 325 (28,9%) |
-| Tính feature | 1.263 (57,4%) | 618 (55,0%) |
-| Dựng bảng | 109 (4,9%) | 38 (3,4%) |
-| Dự đoán (mô hình) | 250 (11,3%) | 142 (12,7%) |
+| Trích candidate | 178 (30,2%) | 179 (30,0%) |
+| Tính feature | 340 (57,5%) | 352 (58,8%) |
+| Dựng bảng | 32 (5,5%) | 30 (5,1%) |
+| Dự đoán (mô hình) | 40 (6,8%) | 37 (6,2%) |
 
-Có 6.040 candidate (trung bình 1,21 candidate mỗi dòng); kết quả khớp với `scoring.score_lines`. Giai đoạn chiếm nhiều thời gian nhất là tính feature (55% đến 57%).
+Có 6.040 candidate (trung bình 1,21 candidate mỗi dòng); kết quả khớp với `scoring.score_lines`. Tính feature vẫn chiếm nhiều thời gian nhất (57,5% đến 58,8%).
 
 ### 10.3 Độ trễ thực tế
 
-| Phép đo | Lần A | Lần B |
+| Phép đo | A: 20 file | B: 79 file |
 | --- | --- | --- |
-| Quét một file 200 dòng (trung vị / p95) | 160,0 ms / 219,4 ms | 80,9 ms / 88,9 ms |
-| Nạp mô hình | 144 ms | 73 ms |
-| `main.py` từ đầu đến cuối (gồm khởi động Python và nạp mô hình) | 7,82 s (20 file, khoảng 200 dòng mỗi file) | 5,27 s (`D:\Test\SecretGuard`, 79 file, 3.330 dòng) |
-| Gitleaks 8.30.1 trên cùng thư mục | 61,71 s | 403,46 s |
-| TruffleHog 3.99.7 (không xác minh) trên cùng thư mục | 2,07 s | 9,96 s |
-| Một lần `git commit` thực tế có hook (trung vị 3 lần) | 2,43 s (3,11 / 2,43 / 2,19 s; 20 file, 4.020 dòng) | không áp dụng |
+| Quét một file 200 dòng (trung vị / p95) | 50,3 ms / 67,7 ms | 50,3 ms / 71,2 ms |
+| `main.py` end-to-end (trung vị; khoảng min–max) | 2,78 s (2,75–3,04 s; 4.020 dòng) | 3,93 s (3,77–4,12 s; 3.330 dòng) |
 
-Kết luận: **đạt tiêu chí 5 giây** trên phép đo sát tiêu chí nhất: một lần `git commit` có hook với 20 file, 4.020 dòng mất trung vị 2,43 s (khoảng 2,19 đến 3,11 s). Số này gồm khởi động Python, nạp mô hình, quét và một lần gọi backend. Cần đọc kèm các hạn chế sau:
+Ở phép đo hook thực tế đã ghi nhận trước đó, commit 20 file, 4.020 dòng mất trung vị 2,43 s (các lần chạy: 3,11 / 2,43 / 2,19 s), gồm quét và một lần gọi backend cục bộ. Đây là số đo riêng trên Windows 11 build 26200, không gộp với lần đo kiểm soát mới trên build 26300.
 
-- Các file mẫu là mã đơn giản (`x_1 = 1  # dòng mẫu`) nên ít candidate; file thật có nhiều chuỗi nghi vấn hơn sẽ tốn thời gian tính feature và dự đoán hơn, nên 2,43 s có thể lạc quan.
-- Chỉ đo ba lần trên một máy; lần đầu chậm hơn các lần sau (3,11 s so với 2,19 s).
-- Backend chạy cục bộ (nếu không, thời gian gọi mạng, tối đa 5 s theo timeout, sẽ cộng thêm).
-- `main.py` end-to-end đo bằng `measure_time` cho 5,27 đến 7,82 s và chưa giải thích được chênh lệch với số trên. Nếu lấy số này làm chuẩn thì không đạt, nên báo cáo cần nêu cả hai.
+**Đánh giá NFR6:** các phép đo quét end-to-end hiện có cho repo 20 file / 4.020 dòng (2,78 s, không gọi backend) và lần commit thực tế 20 file / 4.020 dòng (2,43 s, backend cục bộ) đều dưới ngưỡng 5 giây. Repo lớn hơn 79 file / 3.330 dòng mất 3,93 s cho bước quét. Vì phép đo `main.py` dùng `--no-report`, không bao gồm độ trễ backend; nếu backend từ xa chạm timeout 5 giây thì tổng thời gian hook có thể vượt NFR6. Do đó kết luận đạt chỉ áp dụng cho cấu hình và dữ liệu đã đo, không bảo đảm cho backend chậm hoặc commit có mật độ candidate cao hơn.
 
-Gitleaks và TruffleHog là chương trình biên dịch sẵn (Go), còn pipeline của đề tài chạy trên Python nên phải trả thêm chi phí khởi động trình thông dịch và nạp mô hình; cần nêu điều này khi so sánh.
+Các số cũ `main.py` 7,82 s và 5,27 s không dùng làm kết quả chuẩn: bản ghi cũ có `scanned: {}`. Khi tái hiện trên Windows, tiến trình con dùng code page mặc định có thể phát sinh `UnicodeEncodeError` khi in báo cáo tiếng Việt; phiên bản đo cũ không kiểm tra mã thoát và vẫn lưu thời gian dù không lấy được số file/dòng. Công cụ đo đã được sửa để chạy đầu ra UTF-8, kiểm tra trạng thái tiến trình và báo lỗi nếu thiếu số liệu quét; các kết quả A/B ở trên được đo lại sau sửa.
 
-Số của Gitleaks (61,71 s và 403,46 s) chậm bất thường so với TruffleHog trên cùng thư mục. Nguyên nhân chưa được xác định (có thể do dùng bản x32, quét lịch sử git hoặc phần mềm diệt virus). Ở lần B, các công cụ không quét cùng tập file với `main.py`: `main.py` loại `venv`, `secret-detector`, `node_modules`, `data` và chỉ quét 79 file, còn Gitleaks và TruffleHog quét thư mục theo cấu hình riêng của chúng, có thể gồm cả `venv`. Vì vậy các số end-to-end của lần B không so sánh trực tiếp được giữa ba công cụ, và không dùng hai số Gitleaks để kết luận Gitleaks chậm hơn pipeline; cần đo lại trên bản clone sạch.
+Thời gian B cao hơn A dù số dòng thấp hơn, nhưng B có gần bốn lần số file. Chênh lệch có thể đến từ việc duyệt/mở nhiều file hơn và khác biệt nội dung, mật độ candidate; chi phí khởi động Python/mô hình cũng nằm trong cả hai số. Phép đo chưa tách riêng đóng góp của từng yếu tố. Vì vậy nên so sánh theo cùng kích thước, mật độ candidate và môi trường, đồng thời báo khoảng min–max thay vì coi một số đơn lẻ là hằng số.
 
-Khi chạy mô hình có cảnh báo `InconsistentVersionWarning`: mô hình được lưu bằng scikit-learn 1.9.0 nhưng môi trường đo dùng 1.9.1. Nên ghim đúng phiên bản trong `requirements.txt` hoặc huấn luyện lại để tránh sai khác.
+Các số Gitleaks 61,71 s / 403,46 s và TruffleHog 2,07 s / 9,96 s trước đây không được dùng để xếp hạng: các công cụ không quét cùng tập file hoặc cùng cấu hình loại trừ, đặc biệt ở lần B. Cần đo lại trên bản clone sạch với danh sách file đầu vào giống nhau. Khác biệt Go/Python có thể ảnh hưởng chi phí khởi động, nhưng không đủ để giải thích hay kết luận từ các số không đồng nhất này.
+
+Model card ghi mô hình được lưu bằng scikit-learn 1.9.0; môi trường đo kiểm tra lại cũng dùng 1.9.0. `requirements.txt` được ghim đúng phiên bản này để tránh cảnh báo `InconsistentVersionWarning` như ở lần đo cũ.
 
 ## 11. Tái lập
 
-Xem mục "Tái lập thực nghiệm" trong [README](../README.md). Mỗi mô hình có `models/experiments/<tên>/model_card.json` (thời điểm huấn luyện, số mẫu, tỉ lệ lớp, chỉ số validation, các feature quan trọng, định nghĩa nhãn); thư viện được ghim trong `secret-detector/requirements.txt`.
+Xem mục "Tái lập thực nghiệm" trong [README](../README.md). Mỗi mô hình có `models/experiments/<tên>/model_card.json` (thời điểm huấn luyện, số mẫu, tỉ lệ lớp, chỉ số validation, các feature quan trọng, định nghĩa nhãn); scikit-learn được ghim trong `secret-detector/requirements.txt` theo phiên bản dùng để lưu mô hình.
 
 ## 12. Các yếu tố có thể ảnh hưởng đến tính hợp lệ
 
 ### Về cách đánh giá
 
-- Validation đã dùng nhiều lần (hai vòng feature, chọn mô hình, chọn ngưỡng) nên có thể lạc quan. Tập test là bằng chứng độc lập và chỉ được chạm 2 lần, cùng ngày và cùng cấu hình (mô hình, ngưỡng 0,5 và 0,8 đã chốt trước), theo `reports/test_access_log.txt`. Kết quả test không thấp hơn validation, nên không thấy dấu hiệu validation lạc quan rõ rệt. Điều này chưa chứng minh mô hình ổn định trên dữ liệu khác với CredData.
+- Validation đã dùng nhiều lần (thiết kế feature, chọn mô hình, chọn ngưỡng) nên có thể lạc quan. Test ban đầu được đo với production; sau khi xem lỗi Password/PEM, các sửa đổi được thiết kế để xử lý chính các nhóm lỗi này. Lần chạy `creddata_candidate_v3` do đó chỉ là exploratory; không dùng nó để khẳng định mô hình tổng quát hóa độc lập. Cần một holdout mới để xác nhận.
 - Validation và test khác nhau về phân phối: tỉ lệ secret là 15,9% và 22,3%; tỉ lệ dòng thuộc thư mục test và mẫu là 27,4% (3.220/11.775) và 57,7% (4.295/7.438). Precision và F1 phụ thuộc tỉ lệ secret nên không so trực tiếp giữa hai tập; recall và FPR so sánh được tốt hơn, nhưng cũng bị ảnh hưởng bởi tỉ lệ dòng thuộc thư mục test và mẫu.
 - Độ không đồng đều giữa các repo làm khoảng tin cậy rộng (test: ROC-AUC 0,80 đến 0,91; PR-AUC 0,56 đến 0,85 với 51 repo). Ở mức chặn, chênh lệch F1 so với Regex và Gitleaks có khoảng tin cậy chứa 0 nên chưa kết luận được.
 
@@ -306,8 +326,9 @@ Xem mục "Tái lập thực nghiệm" trong [README](../README.md). Mỗi mô h
 ### Về mô hình và lỗi
 
 - Hiệu chỉnh xác suất bị ảnh hưởng bởi lệch tỉ lệ lớp giữa các repo. Độ tin cậy của điểm (mục 6) chỉ được đo trên validation, chưa đo lại trên test.
-- Bộ trích candidate làm mất 5,36% dòng secret trên test (11,4% trên validation) trước khi đến mô hình, nên đây là trần của recall.
-- Loại lỗi `PEM Private Key` (bỏ sót 124/124 ở test) không nổi bật ở validation. Giả thuyết về khóa nhiều dòng chưa được kiểm chứng riêng, nên không nên xem là nguyên nhân đã xác nhận.
+- Trước cải thiện, bộ trích candidate làm mất 5,36% dòng secret trên test (11,4% trên validation) trước khi đến mô hình. Với `creddata_candidate_v3`, số liệu thăm dò test là 2,77% không có candidate (46/1.659); đây vẫn chưa phải bằng chứng độc lập.
+- Nguyên nhân PEM đã được truy ra ở dữ liệu: value nhiều dòng bị importer bỏ trống, trong khi feature builder cũ bỏ qua positive không có value. Bản sửa gán nhãn candidate ở header PEM; model thăm dò bỏ sót 2/124 PEM nhưng chưa ghép toàn bộ khối PEM trong runtime.
+- Password tiếp tục là điểm yếu đã đo được, không chỉ là giả thuyết: model thăm dò bỏ sót 140/154 trên test và 339/387 trên validation ở ngưỡng 0,8.
 - `main.py` loại cứng các thư mục tên `data`, `build`, `dist`, `venv`, `secret-detector`...; mã thật nằm trong thư mục có tên như vậy sẽ không được quét và bị bỏ sót im lặng.
 
 ### Chưa đo
