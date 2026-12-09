@@ -6,7 +6,7 @@ PATTERNS = {
     "Generic API Key": r"(?i)(?:api_key|apikey|secret|token|password)\s*[:=]\s*['\"]([A-Za-z0-9_\-]{16,})['\"]",
     "Slack Token": r"xox[baprs]-[0-9]{10,13}-[a-zA-Z0-9]{24,32}",
     "GitHub Personal Token": r"gh[pousr]_[A-Za-z0-9_]{36,255}",
-    "Private Key": r"-----BEGIN (?:RSA|OPENSSH|DSA|EC)? PRIVATE KEY-----"
+    "Private Key": r"-----BEGIN (?:(?:RSA|OPENSSH|DSA|EC|ENCRYPTED) )?PRIVATE KEY-----"
 }
 
 def scan_with_regex(text):

@@ -1,0 +1,105 @@
+{
+  "repo": "express",
+  "revision": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+  "modified_tracked_files": 0,
+  "snapshot": "tracked working-tree files supported by SecretGuard",
+  "model": "creddata_candidate_v3",
+  "machine": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.0",
+    "logical_cpus": 16
+  },
+  "scope": {
+    "files": 165,
+    "lines": 27032,
+    "max_file_kb": 1024,
+    "excluded_dirs_and_names": [
+      ".git",
+      ".venv",
+      "__pycache__",
+      "build",
+      "coverage",
+      "data",
+      "dist",
+      "node_modules",
+      "package-lock.json",
+      "pnpm-lock.yaml",
+      "secret-detector",
+      "venv",
+      "yarn.lock"
+    ],
+    "excluded_scanner_configs": [
+      ".gitleaks.toml",
+      ".gitleaksignore",
+      ".secretguardignore",
+      ".trufflehog.yaml",
+      ".trufflehog.yml"
+    ],
+    "skipped": {
+      "oversized": 0,
+      "symlink": 0,
+      "scanner_config": 0
+    },
+    "same_file_snapshot_for_all_tools": true,
+    "threshold": 0.8,
+    "warn_threshold": 0.5,
+    "verification": "disabled for TruffleHog",
+    "report_redaction": "enabled for Gitleaks; output values never persisted",
+    "repeats_after_warmup": 3
+  },
+  "versions": {
+    "SecretGuard": "SecretGuard local runtime",
+    "Gitleaks": "8.30.1",
+    "TruffleHog": "trufflehog 3.99.7"
+  },
+  "results": {
+    "SecretGuard": {
+      "median_seconds": 4.476378899998963,
+      "min_seconds": 4.4712331000191625,
+      "max_seconds": 4.584497100004228,
+      "finding_count": 74,
+      "files_with_findings": 17,
+      "detectors": {},
+      "warn_files": 17,
+      "blocked_findings": 49,
+      "blocked_files": 12
+    },
+    "Gitleaks": {
+      "median_seconds": 0.3608865999849513,
+      "min_seconds": 0.3499209000146948,
+      "max_seconds": 0.3676601000188384,
+      "finding_count": 0,
+      "files_with_findings": 0,
+      "detectors": {}
+    },
+    "TruffleHog": {
+      "median_seconds": 0.8603544000070542,
+      "min_seconds": 0.8491326999792363,
+      "max_seconds": 0.8658463999745436,
+      "finding_count": 0,
+      "files_with_findings": 0,
+      "detectors": {}
+    }
+  },
+  "finding_file_overlap": {
+    "SecretGuard / Gitleaks": {
+      "shared_files": 0,
+      "only_first": 17,
+      "only_second": 0,
+      "jaccard": 0.0
+    },
+    "SecretGuard / TruffleHog": {
+      "shared_files": 0,
+      "only_first": 17,
+      "only_second": 0,
+      "jaccard": 0.0
+    },
+    "Gitleaks / TruffleHog": {
+      "shared_files": 0,
+      "only_first": 0,
+      "only_second": 0,
+      "jaccard": 1.0
+    }
+  },
+  "interpretation": "Finding counts and overlap are not precision/recall. This repository has no independently adjudicated complete-repository ground truth."
+}

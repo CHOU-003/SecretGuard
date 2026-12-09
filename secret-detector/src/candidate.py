@@ -34,11 +34,49 @@ MIN_UNQUOTED_LEN = 8           # giá trị không có dấu nháy
 MIN_URL_PASSWORD_LEN = 3
 MIN_BARE_LEN = 20
 MIN_BARE_ENTROPY = 3.2
+MIN_CONTEXT_VALUE_LEN = 4
+MAX_CONTEXT_VALUE_LEN = 512
 
 _COMPILED_REGEX = {name: re.compile(pattern) for name, pattern in PATTERNS.items()}
 _QUOTED = re.compile(r"""(?:=>|:=|=|:)\s*(?P<q>['"`])(?P<v>[^\n]+?)(?P=q)""")
 _UNQUOTED = re.compile(r"""(?:=|:)\s*(?!//)(?P<v>[^\s'"`,;{}()\[\]<>]+)""")
 _URL_PASSWORD = re.compile(r"""[A-Za-z][A-Za-z0-9+.\-]*://[^/\s:@]+:(?P<v>[^@\s/]+)@""")
+_SENSITIVE_WORDS = {
+    "password", "passwd", "passphrase", "pwd", "pass", "secret", "token",
+    "credential", "credentials",
+}
+_SENSITIVE_ASSIGNMENT_QUOTED = re.compile(
+    r"""(?ix)(?P<key>[A-Za-z_$][\w.$\-\[\]]*)['"`\]]*\s*(?:=>|:=|=|:)\s*"""
+    r"""(?P<q>['"`])(?P<v>[^'"`\r\n]{4,512})(?P=q)"""
+)
+_SENSITIVE_ASSIGNMENT_UNQUOTED = re.compile(
+    r"""(?ix)(?P<key>[A-Za-z_$][\w.$\-\[\]]*)\s*(?:=>|:=|=|:)\s*"""
+    r"""(?P<v>[^\s'"`,;{}()\[\]<>]{4,512})"""
+)
+_SENSITIVE_OPTION_QUOTED = re.compile(
+    r"""(?ix)--(?P<key>password|passwd|passphrase|pwd|secret|token|credential)"""
+    r"""\s+(?P<q>['"`])(?P<v>[^'"`\r\n]{4,512})(?P=q)"""
+)
+_SENSITIVE_OPTION_UNQUOTED = re.compile(
+    r"""(?ix)--(?P<key>password|passwd|passphrase|pwd|secret|token|credential)"""
+    r"""\s+(?P<v>[^\s'"`,;{}()\[\]<>]{4,512})"""
+)
+_SENSITIVE_CALL = re.compile(
+    r"""(?ix)\b(?:new\s+)?(?P<key>[A-Za-z_$][\w.$]*(?:credential|password|secret|token))"""
+    r"""\s*\([^()\r\n]*,\s*(?P<q>['"`])(?P<v>[^'"`\r\n]{4,512})(?P=q)"""
+)
+_ENV_DEFAULT = re.compile(
+    r"""(?ix)\b(?:getenv|lookupenv|getenvironmentvariable)\s*\(\s*"""
+    r"""(?P<q1>['"`])(?P<key>[^'"`]*(?:password|passwd|passphrase|pwd|secret|token|credential)[^'"`]*)"""
+    r"""(?P=q1)\s*,\s*(?P<q2>['"`])(?P<v>[^'"`\r\n]{4,512})(?P=q2)"""
+)
+_PASSWORD_CLAUSE = re.compile(
+    r"""(?ix)\b(?P<key>password|passwd|passphrase)\s+"""
+    r"""(?P<q>['"`])(?P<v>[^'"`\r\n]{4,512})(?P=q)"""
+)
+_IDENTIFIED_BY = re.compile(
+    r"""(?ix)\bidentified\s+by\s+(?P<q>['"`])(?P<v>[^'"`\r\n]{4,512})(?P=q)"""
+)
 _BARE_TOKEN = re.compile(r"""(?<![A-Za-z0-9+/_\-=.])(?P<v>[A-Za-z0-9+/_\-=]{%d,})(?![A-Za-z0-9+/_\-=])""" % MIN_BARE_LEN)
 
 
@@ -60,6 +98,15 @@ def covers_value(candidate, v_start, v_end, min_overlap=0.5):
 
 def _overlaps(start, end, accepted):
     return any(start < c.end and c.start < end for c in accepted)
+
+
+def _is_sensitive_key(key):
+    normalized = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", key or "").lower()
+    tokens = set(re.findall(r"[a-z0-9]+", normalized))
+    return bool(tokens & _SENSITIVE_WORDS) or any(
+        normalized.endswith(suffix)
+        for suffix in ("password", "passwd", "passphrase", "credential", "credentials", "secret", "token")
+    )
 
 
 def extract_candidates(line, include_bare_tokens=True):
@@ -89,7 +136,25 @@ def extract_candidates(line, include_bare_tokens=True):
         if len(m.group("v")) >= MIN_URL_PASSWORD_LEN:
             add(m.group("v"), m.start("v"), m.end("v"), "url")
 
-    # 3. giá trị được gán: có dấu nháy trước, không dấu nháy sau
+    # 3. Giá trị ngắn có ngữ cảnh nhạy cảm và các dạng truyền bằng đối số/CLI.
+    for rx in (
+        _SENSITIVE_ASSIGNMENT_QUOTED,
+        _SENSITIVE_ASSIGNMENT_UNQUOTED,
+        _SENSITIVE_OPTION_QUOTED,
+        _SENSITIVE_OPTION_UNQUOTED,
+        _SENSITIVE_CALL,
+        _ENV_DEFAULT,
+        _PASSWORD_CLAUSE,
+        _IDENTIFIED_BY,
+    ):
+        for m in rx.finditer(line):
+            key = m.groupdict().get("key")
+            if rx is _IDENTIFIED_BY:
+                key = "password"
+            if _is_sensitive_key(key):
+                add(m.group("v"), m.start("v"), m.end("v"), "assignment")
+
+    # 4. Giá trị được gán thông thường: có dấu nháy trước, không dấu nháy sau.
     for m in _QUOTED.finditer(line):
         if len(m.group("v")) >= MIN_QUOTED_LEN:
             add(m.group("v"), m.start("v"), m.end("v"), "assignment")
@@ -97,7 +162,7 @@ def extract_candidates(line, include_bare_tokens=True):
         if len(m.group("v")) >= MIN_UNQUOTED_LEN:
             add(m.group("v"), m.start("v"), m.end("v"), "assignment")
 
-    # 4. token dài đứng một mình: phải có cả chữ lẫn số và entropy đủ cao (loại đường dẫn, tên biến)
+    # 5. Token dài đứng một mình: phải có cả chữ lẫn số và entropy đủ cao (loại đường dẫn, tên biến).
     if include_bare_tokens:
         for m in _BARE_TOKEN.finditer(line):
             v = m.group("v")

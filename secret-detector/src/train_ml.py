@@ -193,7 +193,7 @@ def average_importances(model, columns):
 # --------------------------------------------------------------------- chính
 def train(args):
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    data_dir = os.path.join(base_dir, "data")
+    data_dir = os.path.abspath(args.data_dir) if args.data_dir else os.path.join(base_dir, "data")
     tag = args.tag or args.train_on
     out_dir = os.path.join(base_dir, "models", "experiments", tag)
     os.makedirs(out_dir, exist_ok=True)
@@ -271,6 +271,7 @@ def train(args):
         "tag": tag,
         "trained_at": datetime.datetime.now().isoformat(timespec="seconds"),
         "train_on": args.train_on,
+        "data_directory": os.path.relpath(data_dir, base_dir),
         "selected_model": best_name,
         "selection_criterion": "log_loss trên validation của nguồn dùng để train",
         "sklearn_version": sklearn.__version__,
@@ -283,7 +284,7 @@ def train(args):
         "validation_metrics_selection": sel_rows,
         "validation_metrics_by_source": by_source,
         "top_features": {k: float(v) for k, v in imps.head(10).items()},
-        "note": "Chưa đánh giá trên test; dùng evaluate.py.",
+        "note": "Test metrics are stored in separate evaluation reports, not in this model card.",
     }
     with open(os.path.join(out_dir, "model_card.json"), "w", encoding="utf-8") as f:
         json.dump(card, f, ensure_ascii=False, indent=2)
@@ -311,6 +312,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Train + hiệu chỉnh xác suất")
     parser.add_argument("--train-on", choices=list(TRAIN_SETS), default="creddata")
     parser.add_argument("--tag", default=None, help="Tên thí nghiệm (mặc định = --train-on)")
+    parser.add_argument("--data-dir", default=None, help="Thư mục dữ liệu có features/<nguồn>_<tập>.csv")
     parser.add_argument("--promote", metavar="TAG", help="Copy thí nghiệm TAG thành model chính thức rồi thoát")
     args = parser.parse_args()
     if args.promote:

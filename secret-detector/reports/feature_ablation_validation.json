@@ -1,0 +1,221 @@
+{
+  "protocol": {
+    "dataset": "CredData validation only",
+    "n_lines": 11775,
+    "n_repositories": 50,
+    "n_secret_lines": 1873,
+    "candidate_count": 14911,
+    "training_candidates": 48116,
+    "thresholds": [
+      0.5,
+      0.8
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 42,
+    "model": "XGBoost + isotonic; fixed from creddata_candidate_v3",
+    "candidate_generation": "Same candidate extractor in every ML variant",
+    "regex_metadata_features_removed": [
+      "regex_type_AWS Access Key",
+      "regex_type_Generic API Key",
+      "regex_type_Slack Token",
+      "regex_type_GitHub Personal Token",
+      "regex_type_Private Key",
+      "regex_type_none",
+      "source_regex"
+    ]
+  },
+  "models": {
+    "full": {
+      "roc_auc": 0.8759589573118213,
+      "pr_auc": 0.6937401611967472,
+      "thresholds": {
+        "0.5": {
+          "precision": 0.6557377049180327,
+          "recall": 0.6193272824345969,
+          "f1": 0.6370126304228445,
+          "fpr": 0.061502726721874366,
+          "tp": 1160,
+          "fp": 609,
+          "fn": 713,
+          "tn": 9293
+        },
+        "0.8": {
+          "precision": 0.7401433691756273,
+          "recall": 0.4410037373198078,
+          "f1": 0.5526932084309134,
+          "fpr": 0.02928701272470208,
+          "tp": 826,
+          "fp": 290,
+          "fn": 1047,
+          "tn": 9612
+        }
+      },
+      "feature_count": 36
+    },
+    "without_entropy": {
+      "roc_auc": 0.8745447780129951,
+      "pr_auc": 0.6916119951773344,
+      "thresholds": {
+        "0.5": {
+          "precision": 0.6599878567091682,
+          "recall": 0.5803523758675921,
+          "f1": 0.6176136363636363,
+          "fpr": 0.056554231468390226,
+          "tp": 1087,
+          "fp": 560,
+          "fn": 786,
+          "tn": 9342
+        },
+        "0.8": {
+          "precision": 0.744621141253508,
+          "recall": 0.42498665242925787,
+          "f1": 0.5411284840244732,
+          "fpr": 0.027570187840840234,
+          "tp": 796,
+          "fp": 273,
+          "fn": 1077,
+          "tn": 9629
+        }
+      },
+      "feature_count": 35
+    },
+    "without_regex_metadata": {
+      "roc_auc": 0.8716713973124552,
+      "pr_auc": 0.6752184020721926,
+      "thresholds": {
+        "0.5": {
+          "precision": 0.6607954545454545,
+          "recall": 0.620928990923652,
+          "f1": 0.640242224057253,
+          "fpr": 0.060290850333266005,
+          "tp": 1163,
+          "fp": 597,
+          "fn": 710,
+          "tn": 9305
+        },
+        "0.8": {
+          "precision": 0.658516707416463,
+          "recall": 0.43139348638547786,
+          "f1": 0.5212903225806451,
+          "fpr": 0.042314683902241974,
+          "tp": 808,
+          "fp": 419,
+          "fn": 1065,
+          "tn": 9483
+        }
+      },
+      "feature_count": 29
+    },
+    "without_entropy_and_regex_metadata": {
+      "roc_auc": 0.875179832297789,
+      "pr_auc": 0.6844342590493344,
+      "thresholds": {
+        "0.5": {
+          "precision": 0.6516516516516516,
+          "recall": 0.5792845702082221,
+          "f1": 0.6133408705483323,
+          "fpr": 0.05857402544940416,
+          "tp": 1085,
+          "fp": 580,
+          "fn": 788,
+          "tn": 9322
+        },
+        "0.8": {
+          "precision": 0.7400379506641366,
+          "recall": 0.4164442071542979,
+          "f1": 0.5329689101469081,
+          "fpr": 0.027671177539890932,
+          "tp": 780,
+          "fp": 274,
+          "fn": 1093,
+          "tn": 9628
+        }
+      },
+      "feature_count": 28
+    },
+    "regex": {
+      "precision": 0.7530864197530864,
+      "recall": 0.09770421783235451,
+      "f1": 0.1729678638941399,
+      "fpr": 0.0060593819430418095,
+      "tp": 183,
+      "fp": 60,
+      "fn": 1690,
+      "tn": 9842
+    },
+    "regex_entropy": {
+      "precision": 0.88,
+      "recall": 0.03523758675920982,
+      "f1": 0.0677618069815195,
+      "fpr": 0.0009089072914562715,
+      "tp": 66,
+      "fp": 9,
+      "fn": 1807,
+      "tn": 9893
+    },
+    "candidate_only": {
+      "precision": 0.171543994482215,
+      "recall": 0.9295248264815803,
+      "f1": 0.2896356679421061,
+      "fpr": 0.8491213896182589,
+      "tp": 1741,
+      "fp": 8408,
+      "fn": 132,
+      "tn": 1494
+    }
+  },
+  "f1_delta_bootstrap_ci": {
+    "0.5": {
+      "without_entropy": [
+        0.0007246209248581909,
+        0.05053977027402524
+      ],
+      "without_regex_metadata": [
+        -0.023141302865205087,
+        0.014387211485481983
+      ],
+      "without_entropy_and_regex_metadata": [
+        0.0027825831515271683,
+        0.0535852220764636
+      ],
+      "regex": [
+        0.3775494008644716,
+        0.5798721626861415
+      ],
+      "regex_entropy": [
+        0.5077407876609654,
+        0.6545229120568573
+      ],
+      "candidate_only": [
+        0.1612764010801095,
+        0.4556497003881251
+      ]
+    },
+    "0.8": {
+      "without_entropy": [
+        -0.0075485123582123975,
+        0.03712418900225998
+      ],
+      "without_regex_metadata": [
+        -0.0023905055563784466,
+        0.05622058722253522
+      ],
+      "without_entropy_and_regex_metadata": [
+        -0.00013342526514148188,
+        0.044692563482013316
+      ],
+      "regex": [
+        0.31482828430064846,
+        0.44824818776452185
+      ],
+      "regex_entropy": [
+        0.38562840687100197,
+        0.5453473474767859
+      ],
+      "candidate_only": [
+        0.009082483159460353,
+        0.4097558717693687
+      ]
+    }
+  }
+}

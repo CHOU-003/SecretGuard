@@ -16,9 +16,10 @@ Cách gán nhãn cho candidate:
     * Dòng nhãn 1 mà nguồn có cột `value` (CredData):
         - biết vị trí giá trị thật -> candidate nào phủ >=50% giá trị là 1, các
           candidate khác trong dòng là 0;
-        - KHÔNG biết giá trị (không có offset, hoặc nhiều dòng) -> bỏ dòng khỏi dữ
-          liệu train, vì gán bừa sẽ tạo nhãn nhiễu. Dòng này vẫn được đếm ở bước
-          đánh giá cấp dòng (evaluate.py) là secret thật.
+        - KHÔNG biết giá trị (không có offset, hoặc nhiều dòng) -> thường bỏ dòng
+          khỏi dữ liệu train; riêng PEM nhiều dòng, gán candidate header Private Key
+          là dương vì importer chỉ giữ được header. Dòng vẫn được tính là secret
+          thật ở bước đánh giá cấp dòng (evaluate.py).
     * Dòng nhãn 1 mà nguồn KHÔNG có cột `value` (dữ liệu tổng hợp) -> mọi candidate
       của dòng là 1 (mỗi mẫu tổng hợp chỉ chứa đúng 1 secret).
 
@@ -81,11 +82,19 @@ def build_split_rows(df, stats):
             value = str(rec.get("value", "") or "")
             at = text.find(value) if value else -1
             if at < 0:
-                stats["pos_lines_value_unknown_skipped"] += 1
-                continue
-            flags = [covers_value(c, at, at + len(value)) for c in cands]
-            if not any(flags):
-                stats["pos_lines_extractor_miss"] += 1
+                is_multiline_pem = (
+                    str(rec.get("multiline", "0")).strip().lower() in {"1", "true"}
+                    and "pem private key" in str(rec.get("type", "")).lower()
+                )
+                flags = [c.regex_type == "Private Key" for c in cands] if is_multiline_pem else []
+                if not any(flags):
+                    stats["pos_lines_value_unknown_skipped"] += 1
+                    continue
+                stats["pos_lines_multiline_pem_labeled"] += 1
+            else:
+                flags = [covers_value(c, at, at + len(value)) for c in cands]
+                if not any(flags):
+                    stats["pos_lines_extractor_miss"] += 1
             cand_labels = [int(f) for f in flags]
         else:
             cand_labels = [label] * len(cands)
@@ -121,6 +130,8 @@ def print_source_report(name, results, stats_by_split):
         print(f"{split:<6}{s['lines']:>8}{s['lines_pos']:>8}{s['lines_without_candidate']:>15}"
               f"{s['pos_lines_no_candidate']:>17}{s['pos_lines_extractor_miss']:>10}"
               f"{s['pos_lines_value_unknown_skipped']:>10}{len(df):>11}{int(df['label'].sum()):>9}")
+        if s.get("pos_lines_multiline_pem_labeled", 0):
+            print(f"  Gán nhãn candidate header cho PEM nhiều dòng: {s['pos_lines_multiline_pem_labeled']}")
     print("  (T bỏ sót = dòng T có candidate nhưng không cái nào phủ giá trị thật; "
           "T bỏ qua = không biết giá trị nên không dùng để train)")
 
@@ -137,6 +148,7 @@ def print_source_report(name, results, stats_by_split):
 def main():
     parser = argparse.ArgumentParser(description="Trích feature ở mức candidate")
     parser.add_argument("--sources", nargs="+", choices=SOURCES, default=list(SOURCES))
+    parser.add_argument("--splits", nargs="+", choices=SPLITS, default=list(SPLITS))
     args = parser.parse_args()
 
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -153,7 +165,7 @@ def main():
             continue
 
         results, stats_by_split = {}, {}
-        for split in SPLITS:
+        for split in args.splits:
             part = df[df["split"] == split]
             if part.empty:
                 continue

@@ -1,0 +1,153 @@
+{
+  "normalization": "Unicode NFKC; chuẩn hóa CRLF/CR thành LF; bỏ khoảng trắng đầu/cuối; giữ nguyên hoa/thường và khoảng trắng bên trong. Chỉ dùng để so khớp; giữ nguyên văn bản gốc khi tạo feature.",
+  "raw": {
+    "splits": {
+      "train": {
+        "rows": 45113,
+        "repositories": 234,
+        "unique_normalized_texts": 28946,
+        "duplicate_rows": 16167,
+        "duplicate_share": 0.35836676789395516,
+        "positive_rows": 11606,
+        "negative_rows": 33507
+      },
+      "val": {
+        "rows": 11775,
+        "repositories": 50,
+        "unique_normalized_texts": 7690,
+        "duplicate_rows": 4085,
+        "duplicate_share": 0.3469214437367304,
+        "positive_rows": 1873,
+        "negative_rows": 9902
+      },
+      "test": {
+        "rows": 7438,
+        "repositories": 51,
+        "unique_normalized_texts": 4621,
+        "duplicate_rows": 2817,
+        "duplicate_share": 0.37873084162409254,
+        "positive_rows": 1659,
+        "negative_rows": 5779
+      }
+    },
+    "cross_split_text_overlap": {
+      "train->val": {
+        "rows_in_second_with_text_in_first": 322,
+        "unique_shared_texts": 133,
+        "rows_with_conflicting_label": 0
+      },
+      "train->test": {
+        "rows_in_second_with_text_in_first": 551,
+        "unique_shared_texts": 200,
+        "rows_with_conflicting_label": 2
+      },
+      "val->test": {
+        "rows_in_second_with_text_in_first": 215,
+        "unique_shared_texts": 31,
+        "rows_with_conflicting_label": 2
+      }
+    },
+    "conflicting_unique_texts": 98,
+    "conflicting_rows": 1392
+  },
+  "cleaning_policy": {
+    "conflicting_texts": "Remove every row for a normalized text having both labels; no content-only adjudication is possible.",
+    "within_split_duplicates": "Keep the first row in source order for each normalized text.",
+    "train_overlap": "Remove from train every text also present in original validation or test, after conflicting-label groups are removed.",
+    "test_overlap": "Deduplicate test; remove text present in original train or clean validation so the evaluation subset has no text leakage."
+  },
+  "removed": {
+    "conflicting_label_rows_by_split": {
+      "train": 1214,
+      "val": 96,
+      "test": 82
+    },
+    "conflicting_unique_texts": 98,
+    "train_rows_removed_for_val_or_test_text_overlap": 941,
+    "train_duplicate_rows_removed_within_split": 14394,
+    "val_duplicate_rows_removed_within_split": 4011,
+    "test_duplicate_rows_removed_within_split": 2747,
+    "test_unique_rows_removed_for_original_train_overlap": 194,
+    "test_rows_removed_for_validation_overlap": 9
+  },
+  "clean": {
+    "splits": {
+      "train": {
+        "rows": 28564,
+        "repositories": 234,
+        "unique_normalized_texts": 28564,
+        "duplicate_rows": 0,
+        "duplicate_share": 0.0,
+        "positive_rows": 4756,
+        "negative_rows": 23808
+      },
+      "val": {
+        "rows": 7668,
+        "repositories": 50,
+        "unique_normalized_texts": 7668,
+        "duplicate_rows": 0,
+        "duplicate_share": 0.0,
+        "positive_rows": 1101,
+        "negative_rows": 6567
+      },
+      "test": {
+        "rows": 4406,
+        "repositories": 51,
+        "unique_normalized_texts": 4406,
+        "duplicate_rows": 0,
+        "duplicate_share": 0.0,
+        "positive_rows": 859,
+        "negative_rows": 3547
+      }
+    },
+    "cross_split_unique_text_overlap": {
+      "train-val": 0,
+      "train-test": 0,
+      "val-test": 0
+    },
+    "cross_split_repository_overlap": {
+      "train-val": 0,
+      "train-test": 0,
+      "val-test": 0
+    }
+  },
+  "candidate_feature_build": {
+    "train": {
+      "lines": 28564,
+      "lines_pos": 4756,
+      "lines_without_candidate": 5287,
+      "pos_lines_no_candidate": 85,
+      "pos_lines_extractor_miss": 172,
+      "pos_lines_value_unknown_skipped": 52,
+      "pos_lines_multiline_pem_labeled": 48
+    },
+    "val": {
+      "lines": 7668,
+      "lines_pos": 1101,
+      "lines_without_candidate": 1041,
+      "pos_lines_no_candidate": 71,
+      "pos_lines_extractor_miss": 72,
+      "pos_lines_value_unknown_skipped": 17,
+      "pos_lines_multiline_pem_labeled": 3
+    },
+    "test": {
+      "lines": 4406,
+      "lines_pos": 859,
+      "lines_without_candidate": 775,
+      "pos_lines_no_candidate": 15,
+      "pos_lines_extractor_miss": 47,
+      "pos_lines_value_unknown_skipped": 9,
+      "pos_lines_multiline_pem_labeled": 28
+    }
+  },
+  "independent_holdout_check": {
+    "status": "not_available",
+    "local_external_csv_files": [
+      "creddata.csv"
+    ],
+    "synthetic_data_present": true,
+    "repository_overlap_checked": false,
+    "content_overlap_checked": false,
+    "reason": "No second labeled repository dataset was present; synthetic data is not a substitute for an independent real-world holdout."
+  }
+}

@@ -231,7 +231,7 @@ Sau khi phân tích các lỗi test của `production`, candidate được bổ 
 | `Password` bỏ sót | 147/154 | 140/154 |
 | `PEM Private Key` bỏ sót | 124/124 | 2/124 |
 
-PEM được cải thiện rõ nhưng password vẫn là hạn chế lớn: model mới vẫn bỏ sót 90,9% mẫu Password ở ngưỡng 0,8. Đánh giá validation độc lập với test cho `creddata_candidate_v3` tại ngưỡng này đạt precision 74,01%, recall 44,10%, F1 55,27%, FPR 2,93%; 48/387 Password và 35/42 PEM được phát hiện. Hạ ngưỡng xuống 0,5 trên validation tăng recall lên 61,93% nhưng FPR cũng tăng lên 6,15%, nên không tự động thay ngưỡng chặn.
+PEM được cải thiện rõ nhưng password vẫn là hạn chế lớn: model mới vẫn bỏ sót 90,9% mẫu Password ở ngưỡng 0,8. Tách 140 lỗi Password theo `errors_creddata.csv`: **3/140 (2,1%) không có candidate**, còn **137/140 (97,9%) có ít nhất một candidate nhưng điểm cao nhất của dòng dưới 0,8**. Điều này cho thấy phần lớn lỗi xảy ra sau khi dòng đã có candidate, nên ưu tiên kiểm tra feature/khả năng phân loại và điểm số, thay vì chỉ mở rộng bộ trích. Tuy nhiên, `co_candidate` chỉ xác nhận có candidate trên dòng, không xác nhận candidate đó trùng với giá trị Password thật; do dữ liệu đã che giá trị nên chưa thể khẳng định cả 137 dòng đều là lỗi phân loại thay vì candidate không đúng giá trị. Đánh giá validation độc lập với test cho `creddata_candidate_v3` tại ngưỡng này đạt precision 74,01%, recall 44,10%, F1 55,27%, FPR 2,93%; 48/387 Password và 35/42 PEM được phát hiện. Hạ ngưỡng xuống 0,5 trên validation tăng recall lên 61,93% nhưng FPR cũng tăng lên 6,15%, nên không tự động thay ngưỡng chặn.
 
 Nguyên nhân đã xác nhận trong luồng dữ liệu/code:
 
@@ -240,6 +240,74 @@ Nguyên nhân đã xác nhận trong luồng dữ liệu/code:
 - Password có nhiều dạng ngữ cảnh và giá trị ngắn/tùy ý. Bổ sung trích xuất cho đối số CLI, lời gọi credential, giá trị mặc định từ biến môi trường và cú pháp SQL đã tăng độ phủ validation từ 314/387 lên 367/387; số phát hiện ở ngưỡng 0,8 tăng từ 15/387 lên 48/387, nhưng kết quả test cho thấy vấn đề chưa được giải quyết.
 
 Các báo cáo chi tiết nằm ở `secret-detector/reports/creddata_candidate_v3/` và `secret-detector/reports/creddata_candidate_v3_val/`. Model này vẫn là thí nghiệm, chưa được thay vào production.
+
+### 9.2 Thực nghiệm ablation: Regex, entropy và ML
+
+Để kiểm tra riêng đóng góp của các thành phần, cố định bộ trích candidate, dữ liệu train, XGBoost và hiệu chỉnh isotonic; chỉ thay đổi feature đầu vào mô hình. Bốn biến thể được huấn luyện lại trên 48.116 candidate train: đủ 36 feature; bỏ entropy (35); bỏ metadata Regex gồm 6 cột `regex_type_*` và `source_regex` (29); bỏ cả hai nhóm (28). Candidate vẫn được sinh bởi cùng bộ trích có Regex trong mọi biến thể. Do đó đây là ablation **feature của mô hình**, không phải thí nghiệm loại Regex khỏi bước trích candidate.
+
+Đánh giá trên validation CredData: 11.775 dòng, 50 repository, 1.873 dòng secret; chấm runtime đủ 14.911 candidate, kể cả candidate của dòng không được dùng làm nhãn train do không định vị được value. Hai ngưỡng 0,5 và 0,8 được giữ cố định như mức cảnh báo/chặn. Khoảng tin cậy của chênh lệch F1 tính bằng bootstrap ghép cặp theo repository (1.000 lần, seed 42).
+
+| Biến thể | Feature | Precision / Recall / F1 / FPR @ 0,5 | Precision / Recall / F1 / FPR @ 0,8 | ROC-AUC / PR-AUC |
+| --- | ---: | --- | --- | --- |
+| Đủ feature | 36 | 65,57% / 61,93% / **63,70%** / 6,15% | 74,01% / 44,10% / **55,27%** / 2,93% | 0,8760 / 0,6937 |
+| Bỏ entropy | 35 | 66,00% / 58,04% / 61,76% / 5,66% | 74,46% / 42,50% / 54,11% / 2,76% | 0,8745 / 0,6916 |
+| Bỏ metadata Regex | 29 | 66,08% / 62,09% / 64,02% / 6,03% | 65,85% / 43,14% / 52,13% / 4,23% | 0,8717 / 0,6752 |
+| Bỏ entropy và metadata Regex | 28 | 65,17% / 57,93% / 61,33% / 5,86% | 74,00% / 41,64% / 53,30% / 2,77% | 0,8752 / 0,6844 |
+
+Ở mức cảnh báo, đủ feature cải thiện F1 **1,94 điểm phần trăm** so với bỏ entropy (CI 95%: +0,07 đến +5,05 điểm); khi bỏ cả entropy lẫn metadata Regex, cải thiện là **2,37 điểm** (CI: +0,28 đến +5,36). Riêng bỏ metadata Regex cho F1 nhỉnh hơn 0,32 điểm, nhưng CI của chênh lệch đủ feature trừ biến thể này chứa 0 (−2,31 đến +1,44), nên chưa chứng minh được lợi ích ở ngưỡng này. Ở mức chặn, đủ feature có F1 cao hơn 1,16 điểm so với bỏ entropy, 3,14 điểm so với bỏ metadata Regex và 1,97 điểm so với bỏ cả hai; các CI 95% lần lượt là [−0,75; +3,71], [−0,24; +5,62] và [−0,01; +4,47], đều chứa 0. Vì vậy đóng góp riêng của từng nhóm feature ở ngưỡng chặn chưa có ý nghĩa thống kê rõ.
+
+Đối chứng trên cùng validation và bộ trích: Regex đơn đạt F1 17,30% (recall 9,77%, FPR 0,61%); Regex + entropy dạng luật đạt F1 6,78% (recall 3,52%, FPR 0,09%); chỉ trích candidate đạt F1 28,96% (recall 92,95%, FPR 84,91%). Pipeline đủ feature đạt F1 63,70% ở ngưỡng 0,5 và 55,27% ở ngưỡng 0,8. Chênh lệch F1 so với cả ba đối chứng đều có CI bootstrap 95% dương ở hai ngưỡng. Kết quả cho thấy ML giúp lọc candidate và tạo đánh đổi recall–báo nhầm tốt hơn các baseline đơn giản; không chứng minh rằng từng feature Regex/entropy luôn làm mô hình tốt hơn, đặc biệt tại ngưỡng chặn.
+
+Kết luận giới hạn ở validation CredData. Tập này đã được dùng nhiều lần để chọn mô hình/ngưỡng, còn test đã bị dùng cho phân tích và sửa lỗi nên không dùng lại để xác nhận ablation. Lần đánh giá test của `creddata_candidate_v3` ở mục 9.1 chỉ là thăm dò. Chi tiết và lệnh tái lập: `secret-detector/src/ablation_experiment.py`; kết quả máy đọc được: `secret-detector/reports/feature_ablation_validation.json`.
+
+### 9.3 So sánh vận hành trên repository hoàn chỉnh
+
+Benchmark CredData trước đây dựng một file riêng cho từng dòng đã gán nhãn, do đó giữ đường dẫn tương đối nhưng không giữ các dòng lân cận. Bổ sung này chạy trên ba shallow clone sạch, giữ nguyên cấu trúc file và ngữ cảnh trong từng repository: `psf/requests`, `expressjs/express` và `gin-gonic/gin`. Ba phiên bản được cố định theo commit ghi trong bảng. Với mỗi repo, tạo một snapshot từ các file Git-tracked được SecretGuard hỗ trợ (quy tắc phần mở rộng/thư mục/tên file của `main.py`, giới hạn 1 MB); cả ba công cụ nhận đúng cùng snapshot. Các file cấu hình/ignore riêng của scanner không đưa vào để tránh một công cụ có cấu hình ưu tiên. SecretGuard dùng `creddata_candidate_v3`, cảnh báo ≥ 0,5 và chặn ≥ 0,8; Gitleaks 8.30.1 bật redaction; TruffleHog 3.99.7 tắt xác minh/API. Mỗi lệnh có một lượt khởi động và ba lượt đo trên cùng Windows 11/Python 3.14.0.
+
+| Repository (commit) | File / dòng cùng phạm vi | SecretGuard: cảnh báo / chặn | Gitleaks | TruffleHog | Thời gian trung vị SecretGuard / Gitleaks / TruffleHog |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `psf/requests` (`76dfda3d`) | 66 / 15.245 | 60 / 38 | 0 | 12 | 3,122 / 0,401 / 0,869 giây |
+| `expressjs/express` (`43fca52d`) | 165 / 27.032 | 74 / 49 | 0 | 0 | 4,476 / 0,361 / 0,860 giây |
+| `gin-gonic/gin` (`eb4d4b52`) | 120 / 29.291 | 75 / 25 | 3 | 0 | 4,141 / 0,395 / 0,881 giây |
+
+Đây là **số cảnh báo**, không phải số secret đã xác nhận. Không có ground truth được gán nhãn độc lập cho toàn bộ ba repository, nên không tính precision/recall/F1 hoặc suy ra 60–75 cảnh báo SecretGuard là secret thật hay false positive. Khác biệt số cảnh báo có thể do detector, bộ lọc và cách gộp kết quả. Dù đã cân bằng tập file đầu vào và giữ cấu trúc repository, ngữ nghĩa phát hiện vẫn khác: SecretGuard chấm candidate theo từng dòng, còn Gitleaks/TruffleHog áp dụng detector, parser và cách gom kết quả riêng. TruffleHog không xác minh qua API; các số của nó không đại diện cho chế độ xác minh bật.
+
+**Nhận xét khách quan:** trong ba lượt quét này Gitleaks nhanh nhất (0,370–0,397 giây) và có ít cảnh báo nhất (0–3); TruffleHog mất 0,863–0,874 giây và phát hiện 12 kết quả ở `requests`; SecretGuard lâu hơn (3,061–4,461 giây) và tạo nhiều cảnh báo hơn, gồm 25–49 ở ngưỡng chặn. Điều này cho thấy SecretGuard có chi phí thời gian và khối lượng triage cao hơn trên các repo được chọn; vì chưa thẩm định nhãn nên không thể kết luận các cảnh báo nhiều hơn là recall tốt hơn hay báo nhầm nhiều hơn. Ngược lại, ít cảnh báo hơn của Gitleaks/TruffleHog cũng không chứng minh độ chính xác cao hơn trên các repo này.
+
+Trên benchmark có nhãn CredData ở mục 9, Gitleaks có precision/FPR tốt hơn pipeline production ban đầu tại ngưỡng chặn (92,16% / 0,62% so với 87,84% / 1,92%), còn recall thấp hơn (25,50% so với 48,34%). Chênh lệch F1 là +22,42 điểm cho SecretGuard nhưng CI bootstrap theo repo là [−11,69; +38,74], chứa 0. Vì vậy **chưa có đủ bằng chứng thống kê để kết luận SecretGuard vượt Gitleaks ở chế độ ngăn chặn**. Kết quả test của `creddata_candidate_v3` đã được gợi ý bởi lỗi trên test cũ nên chỉ thăm dò; không dùng nó để xác nhận ưu thế mới.
+
+| Phương pháp | Ưu điểm quan sát được | Hạn chế cần cân nhắc |
+| --- | --- | --- |
+| SecretGuard | Cho phép hai ngưỡng cảnh báo/chặn; trên CredData bắt được nhiều secret hơn Gitleaks ở ngưỡng chặn; có thể học tín hiệu ngữ cảnh từ candidate. | Chậm hơn rõ rệt trong phép đo toàn repo; nhiều cảnh báo cần triage; học từ CredData và chấm theo dòng nên có thể lệch miền, chưa xử lý đầy đủ bí mật nhiều dòng. |
+| Gitleaks | Thời gian thấp nhất trong phép đo toàn repo; trên CredData có precision cao và FPR thấp; có bộ quy tắc nhận diện định dạng cụ thể. | Recall thấp hơn SecretGuard trên CredData; có thể bỏ qua secret tùy biến/không khớp mẫu; cảnh báo ít trong repo không chứng minh rằng không có secret bị bỏ sót. |
+| TruffleHog | Có detector theo loại credential/dịch vụ và hỗ trợ quy trình xác minh; phát hiện được kết quả ở `requests` khi chạy không xác minh. | Trong thực nghiệm này xác minh bị tắt để không gọi API; do đó không đo được lợi ích giảm báo nhầm từ verify, và kết quả phụ thuộc detector/config. |
+
+Kết luận phù hợp hiện tại là **các công cụ có đánh đổi khác nhau và có thể bổ sung cho nhau**, không phải một công cụ luôn vượt trội. Bằng chứng trên repository hoàn chỉnh hiện chỉ là đo vận hành/khối lượng cảnh báo trên ba repo, chưa phải đánh giá độ chính xác. Để kết luận thống kê trên full repo cần chọn trước nhiều repo độc lập, thiết lập ground truth (bao gồm kiểm tra các vùng không bị cảnh báo), rồi tính recall/FPR và CI ghép cặp theo repo. Báo cáo tổng hợp có thể đưa vào Word: `secret-detector/reports/full_repo_comparison.md`; báo cáo từng repo, số commit, thời gian từng lượt và overlap theo file nằm trong `secret-detector/reports/full_repo_{requests,express,gin}.md` và `.json`. Lệnh tái lập: `python -m src.benchmark_full_repo --repo <clone> --model creddata_candidate_v3 --gitleaks <gitleaks> --trufflehog <trufflehog> --repeat 3`.
+
+### 9.4 Rà soát trùng lặp và thí nghiệm trên dữ liệu sạch
+
+Chuẩn hóa khóa so khớp bằng Unicode NFKC, đổi CRLF/CR thành LF, bỏ khoảng trắng đầu/cuối; giữ nguyên chữ hoa/thường và khoảng trắng bên trong. Chỉ khóa so khớp được chuẩn hóa, văn bản đưa vào pipeline vẫn giữ nguyên. Trước khi làm sạch, tỷ lệ dòng trùng nội bộ là 35,84% ở train, 34,69% ở validation và 37,87% ở test. Overlap chéo: train→validation 322 dòng/133 văn bản; train→test 551/200; validation→test 215/31. Có **98 văn bản mâu thuẫn nhãn**, tương ứng 1.392 dòng (train 1.214, validation 96, test 82). Không thể xác định nhãn đúng chỉ từ văn bản vì ngữ cảnh repository khác nhau, nên loại toàn bộ các nhóm mâu thuẫn thay vì tự sửa nhãn.
+
+Tạo bộ dữ liệu riêng `creddata_dedup_v1`, không ghi đè CredData, model production hay model/report thí nghiệm cũ. Giữ validation sau khi loại nhóm mâu thuẫn và trùng nội bộ; loại khỏi train mọi văn bản xuất hiện ở validation hoặc test gốc; loại khỏi test các văn bản trùng train gốc hoặc validation; mỗi tập chỉ giữ một bản cho mỗi khóa văn bản. Kết quả sạch không còn overlap nội bộ, chéo nội dung hoặc repository:
+
+| Tập sạch | Dòng | Repo | Secret / không secret |
+| --- | ---: | ---: | ---: |
+| Train | 28.564 | 234 | 4.756 / 23.808 |
+| Validation | 7.668 | 50 | 1.101 / 6.567 |
+| Test thăm dò | 4.406 | 51 | 859 / 3.547 |
+
+Huấn luyện lại bằng cùng `train_ml.py` và cấu hình hiện có: 36 feature, GroupKFold 5 fold theo repo; model được chọn theo log-loss validation là XGBoost + isotonic (0,1841). Ngưỡng tối đa F1 **0,3118** được chọn trên validation sạch bằng model mới, rồi dùng chung cho model cũ và mới. Bảng dưới là trên cùng test con đã khử trùng lặp; các CI 95% dùng bootstrap theo repo (1.000 lần, seed 42):
+
+| Model | Precision | Recall | F1 | FPR | PR-AUC |
+| --- | --- | --- | --- | --- | --- |
+| `creddata_candidate_v3` (trước làm sạch) | 77,71% [62,05%; 86,43%] | 78,35% [61,80%; 84,16%] | 78,03% [65,19%; 84,18%] | 5,44% [2,21%; 10,07%] | 83,00% [62,67%; 91,22%] |
+| `creddata_dedup_v1` (train sạch) | 78,22% [61,93%; 87,13%] | 77,76% [59,91%; 84,43%] | 77,99% [63,87%; 84,81%] | 5,24% [1,94%; 9,90%] | 83,00% [62,79%; 91,03%] |
+
+Chênh lệch ghép cặp (mới trừ cũ) tại cùng ngưỡng: precision +0,51 điểm % (CI [−0,88; +2,21]); recall −0,58 ( [−3,58; +1,19]); F1 −0,04 ([−2,00; +1,14]); FPR −0,20 ([−0,53; +0,09]); PR-AUC +0,01 ([−0,69; +0,89]). Tất cả khoảng tin cậy đều chứa 0, nên kết quả này **không chứng minh mô hình sạch tốt hơn**. Ở ngưỡng cố định 0,8, F1 lần lượt là 62,64% và 59,13%; recall 48,89% và 44,47%, FPR 1,75% và 1,44%.
+
+Đây chỉ là phân tích độ nhạy: test CredData đã được xem trong các phân tích trước; tập test con còn 4.406/7.438 dòng và khác phân phối so với test gốc, nên không so trực tiếp hai bộ số. CI trên validation là có điều kiện theo ngưỡng đã chọn, không điều chỉnh cho quá trình tìm ngưỡng. Kiểm tra thư mục dữ liệu cục bộ chỉ thấy CredData và dữ liệu tổng hợp tự sinh, không có bộ dữ liệu độc lập có nhãn/repository riêng để kiểm tra trùng với CredData. Vì vậy yêu cầu xác nhận trên holdout độc lập **chưa hoàn tất**; không dùng dữ liệu tổng hợp thay thế và chưa promote model mới.
+
+Báo cáo chi tiết, số liệu và lệnh tái lập: [creddata_dedup_v1.md](secret-detector/reports/creddata_dedup_v1_final/creddata_dedup_v1.md), [creddata_dedup_v1_data_audit.json](secret-detector/reports/creddata_dedup_v1_data_audit.json), script làm sạch [clean_creddata.py](secret-detector/src/clean_creddata.py) và script đánh giá [evaluate_dedup_experiment.py](secret-detector/src/evaluate_dedup_experiment.py). Dữ liệu sạch nằm trong `secret-detector/data/experiments/` (được gitignore); model mới chỉ ở `models/experiments/creddata_dedup_v1/`.
 
 ## 10. Thời gian xử lý
 
@@ -296,7 +364,7 @@ Các số cũ `main.py` 7,82 s và 5,27 s không dùng làm kết quả chuẩn:
 
 Thời gian B cao hơn A dù số dòng thấp hơn, nhưng B có gần bốn lần số file. Chênh lệch có thể đến từ việc duyệt/mở nhiều file hơn và khác biệt nội dung, mật độ candidate; chi phí khởi động Python/mô hình cũng nằm trong cả hai số. Phép đo chưa tách riêng đóng góp của từng yếu tố. Vì vậy nên so sánh theo cùng kích thước, mật độ candidate và môi trường, đồng thời báo khoảng min–max thay vì coi một số đơn lẻ là hằng số.
 
-Các số Gitleaks 61,71 s / 403,46 s và TruffleHog 2,07 s / 9,96 s trước đây không được dùng để xếp hạng: các công cụ không quét cùng tập file hoặc cùng cấu hình loại trừ, đặc biệt ở lần B. Cần đo lại trên bản clone sạch với danh sách file đầu vào giống nhau. Khác biệt Go/Python có thể ảnh hưởng chi phí khởi động, nhưng không đủ để giải thích hay kết luận từ các số không đồng nhất này.
+Các số Gitleaks 61,71 s / 403,46 s và TruffleHog 2,07 s / 9,96 s trước đây không được dùng để xếp hạng: các công cụ không quét cùng tập file hoặc cùng cấu hình loại trừ, đặc biệt ở lần B. Đã bổ sung phép đo thời gian trên ba clone sạch và cùng snapshot file tại mục 9.3; các số đó chỉ mô tả thời gian/quy mô cảnh báo trên repo đã chọn, không phải hiệu quả phát hiện do thiếu ground truth. Khác biệt Go/Python có thể ảnh hưởng chi phí khởi động; số đo toàn repo mới cho thấy thời gian pipeline Python vẫn cao hơn ở cấu hình đã thử.
 
 Model card ghi mô hình được lưu bằng scikit-learn 1.9.0; môi trường đo kiểm tra lại cũng dùng 1.9.0. `requirements.txt` được ghim đúng phiên bản này để tránh cảnh báo `InconsistentVersionWarning` như ở lần đo cũ.
 
@@ -314,9 +382,9 @@ Xem mục "Tái lập thực nghiệm" trong [README](../README.md). Mỗi mô h
 
 ### Về tính công bằng của so sánh
 
-- So sánh thiên về pipeline: mô hình huấn luyện trên chính phân phối CredData, còn Gitleaks và TruffleHog thì không.
-- TruffleHog bị thiệt do thiết lập đo: tắt xác minh bằng API và chỉ thấy một dòng thay vì cả file.
-- Chỉ một dòng ngữ cảnh: cả pipeline và các công cụ đối chứng chỉ thấy từng dòng. Điều này đặc biệt bất lợi với khóa nhiều dòng như PEM.
+- So sánh CredData có nhãn vẫn thiên về pipeline: mô hình huấn luyện trên chính phân phối CredData, còn Gitleaks và TruffleHog thì không; mỗi dòng được chuyển thành một file riêng nên mất ngữ cảnh dòng lân cận.
+- Benchmark full-repo giữ cấu trúc file và cân bằng danh sách file đầu vào trên ba repo, nhưng chưa có ground truth hoàn chỉnh; cấu hình/ignore scanner riêng bị bỏ qua và TruffleHog vẫn chạy không xác minh. Kết quả chỉ dùng mô tả thời gian, số cảnh báo và overlap theo file; detector và ngữ nghĩa phát hiện giữa các công cụ vẫn khác nhau.
+- Cả benchmark dòng và full repo đều không xác minh credential bằng API. Đây là lựa chọn an toàn, nhưng không đo được lợi ích xác minh của TruffleHog.
 
 ### Về dữ liệu
 

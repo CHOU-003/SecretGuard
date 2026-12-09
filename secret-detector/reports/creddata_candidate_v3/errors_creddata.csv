@@ -1,0 +1,829 @@
+repo,file_path,type,label,loai_loi,score,co_candidate,nguon_candidate,text_da_che
+6ac1fb2d,src/example/f69e2f88.json,UUID,0,FP (báo nhầm),0.9941,1,assignment,"""IPSetId"": ""<VALUE>"","
+6ac1fb2d,src/example/2cff9fd7.json,UUID,0,FP (báo nhầm),0.9941,1,assignment,"""IPSetId"": ""<VALUE>"","
+fdbe07ac,test/41aa31d4,Password,0,FP (báo nhầm),0.9729,1,regex,"--password=""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID:Key,0,FP (báo nhầm),0.9598,1,assignment,"""TargetKeyId"": ""<VALUE>"""
+fc8343f4,vendor/3a831bdb.go,UUID,0,FP (báo nhầm),0.9533,1,assignment,"// Examples: '<VALUE>', '0001'"
+fc8343f4,vendor/e780ebc8.go,UUID,0,FP (báo nhầm),0.9533,1,assignment,"// Examples: '<VALUE>', '0001'"
+fc8343f4,vendor/cc8ec946.go,UUID,0,FP (báo nhầm),0.9533,1,assignment,"// Examples: '<VALUE>', '0001'"
+fc8343f4,vendor/182d7cd5.go,UUID,0,FP (báo nhầm),0.9533,1,assignment,"// Examples: '<VALUE>', '0001'"
+71455799,test/pkg/d5838101.json,Key:UUID,0,FP (báo nhầm),0.9516,1,assignment,"""key_id"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID:Key,0,FP (báo nhầm),0.9516,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID:Key,0,FP (báo nhầm),0.9516,1,assignment,"""TargetKeyId"": ""<VALUE>"""
+71455799,test/pkg/2f5ec5c9.json,Key:UUID,0,FP (báo nhầm),0.9516,1,assignment,"""key_id"": ""<VALUE>"","
+71455799,test/pkg/ecba24d2.tfstate,Key:UUID,0,FP (báo nhầm),0.9516,1,assignment,"""key_id"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID:Key,0,FP (báo nhầm),0.9516,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID:Key,0,FP (báo nhầm),0.9516,1,assignment,"""TargetKeyId"": ""<VALUE>"""
+71455799,test/pkg/ecba24d2.tfstate,UUID:Key,0,FP (báo nhầm),0.9448,1,assignment,"""key_id"": ""<VALUE>"","
+71455799,test/pkg/2f5ec5c9.json,UUID:Key,0,FP (báo nhầm),0.9448,1,assignment,"""key_id"": ""<VALUE>"","
+71455799,test/pkg/d5838101.json,UUID:Key,0,FP (báo nhầm),0.9448,1,assignment,"""key_id"": ""<VALUE>"","
+fc8343f4,test/pkg/b7933f0e.go,Key,0,FP (báo nhầm),0.9448,1,assignment,"const ecdsaKeyID = ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID:Key,0,FP (báo nhầm),0.9448,1,assignment,"""TargetKeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID:Key,0,FP (báo nhầm),0.9448,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID:Key,0,FP (báo nhầm),0.9448,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID:Key,0,FP (báo nhầm),0.9448,1,assignment,"""TargetKeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID:Key,0,FP (báo nhầm),0.9448,1,assignment,"""TargetKeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/d2557e09.json,AWS Client ID,0,FP (báo nhầm),0.9433,1,regex,"""UserId"": ""<VALUE>"""
+71455799,test/pkg/44c4dfed.go,Key:UUID,0,FP (báo nhầm),0.9409,1,token,"{KeyId: aws.String(""<VALUE>"")},"
+6ac1fb2d,src/example/e8312de5.json,Secret,0,FP (báo nhầm),0.9403,1,assignment,"""SECRET_HASH"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID:Key,0,FP (báo nhầm),0.9386,1,assignment,"""TargetKeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"""
+71455799,test/pkg/2f5ec5c9.json,Key:UUID,0,FP (báo nhầm),0.9375,1,assignment,"""key_id"": ""<VALUE>"","
+71455799,test/pkg/d5838101.json,Key:UUID,0,FP (báo nhầm),0.9375,1,assignment,"""key_id"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""TargetKeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""DestinationKeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""TargetKeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+71455799,test/pkg/ecba24d2.tfstate,Key:UUID,0,FP (báo nhầm),0.9375,1,assignment,"""key_id"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,0,FP (báo nhầm),0.9375,1,assignment,"""KeyId"": ""<VALUE>"","
+6ac1fb2d,src/example/d2557e09.json,AWS Client ID,0,FP (báo nhầm),0.9365,1,regex,"""UserId"": ""<VALUE>:my-role-session-name"""
+fc8343f4,test/pkg/b7933f0e.go,Key,0,FP (báo nhầm),0.9335,1,assignment,"{KeyID: ""<VALUE>"", PublicKey: ecPublic},"
+fc8343f4,test/pkg/b7933f0e.go,Key,0,FP (báo nhầm),0.9335,1,assignment,"{KeyID: ""<VALUE>"", PublicKey: ecPublic},"
+71455799,test/pkg/44c4dfed.go,Key:UUID,0,FP (báo nhầm),0.9309,1,token,"{KeyId: aws.String(""<VALUE>"")},"
+71455799,test/pkg/6dace32a.tfstate,Key:UUID,0,FP (báo nhầm),0.9307,1,assignment,"""target_key_id"": ""<VALUE>"""
+71455799,test/pkg/6c3ee8a9.json,Key:UUID,0,FP (báo nhầm),0.9307,1,assignment,"""target_key_id"": ""<VALUE>"""
+71455799,test/pkg/641033fd.json,Key:UUID,0,FP (báo nhầm),0.9307,1,assignment,"""target_key_id"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID:Key,0,FP (báo nhầm),0.9307,1,assignment,"""KeyId"": ""<VALUE>"""
+71455799,test/pkg/6c3ee8a9.json,Key:UUID,0,FP (báo nhầm),0.9307,1,assignment,"""target_key_id"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID:Key,0,FP (báo nhầm),0.9307,1,assignment,"""TargetKeyId"": ""<VALUE>"""
+71455799,test/pkg/641033fd.json,Key:UUID,0,FP (báo nhầm),0.9307,1,assignment,"""target_key_id"": ""<VALUE>"""
+71455799,test/pkg/6dace32a.tfstate,Key:UUID,0,FP (báo nhầm),0.9307,1,assignment,"""target_key_id"": ""<VALUE>"""
+71455799,test/pkg/641033fd.json,Key:UUID,0,FP (báo nhầm),0.9307,1,assignment,"""target_key_id"": ""<VALUE>"""
+71455799,test/pkg/6c3ee8a9.json,Key:UUID,0,FP (báo nhầm),0.9307,1,assignment,"""target_key_id"": ""<VALUE>"""
+6ac1fb2d,src/example/90f24111.json,UUID:Key,0,FP (báo nhầm),0.9307,1,assignment,"""KeyId"": ""<VALUE>"""
+71455799,test/pkg/6dace32a.tfstate,Key:UUID,0,FP (báo nhầm),0.9307,1,assignment,"""target_key_id"": ""<VALUE>"""
+6ac1fb2d,src/example/261cfdda.json,Token,0,FP (báo nhầm),0.9262,1,assignment,"""VerificationToken"": ""<VALUE>"""
+71455799,test/pkg/44c4dfed.go,Key:UUID,0,FP (báo nhầm),0.9194,1,token,"{KeyId: aws.String(""<VALUE>"")},"
+a8bdca79,test/src/util/1a5f2491.java,Other,0,FP (báo nhầm),0.9168,1,token,"params.put(""oauth_nonce"", ""<VALUE>"");"
+a8bdca79,test/src/util/1a5f2491.java,Other,0,FP (báo nhầm),0.9168,1,token,"params.put(""oauth_nonce"", ""<VALUE>"");"
+a8bdca79,test/src/util/1a5f2491.java,Other,0,FP (báo nhầm),0.9168,1,token,"oauthParams.put(""oauth_nonce"", ""<VALUE>"");"
+b76321b2,test/6e71e03f.js,Password,0,FP (báo nhầm),0.9081,1,assignment,"password: '<VALUE>',"
+b76321b2,test/6e71e03f.js,Password,0,FP (báo nhầm),0.9081,1,assignment,"password: '<VALUE>',"
+fc8343f4,vendor/759601b9.go,UUID,0,FP (báo nhầm),0.9057,1,token,func hvsockVsockServiceTemplate() guid.GUID { // <VALUE>
+fdbe07ac,test/vendor/285a035f.go,PEM Private Key,0,FP (báo nhầm),0.901,1,regex,PEMBytes: []byte(`<VALUE>
+fdbe07ac,test/vendor/285a035f.go,PEM Private Key,0,FP (báo nhầm),0.8992,1,regex,PEMBytes: []byte(`<VALUE>
+49b08818,fixture/python/17c30e05.py,Auth,0,FP (báo nhầm),0.8931,1,assignment,"'X-BackEndCookie': '<VALUE>',"
+49b08818,fixture/24013877.r,Auth,0,FP (báo nhầm),0.8931,1,assignment,"'X-BackEndCookie' = '<VALUE>',"
+6ac1fb2d,src/example/d2557e09.json,AWS Client ID:Key,0,FP (báo nhầm),0.8873,1,regex,"""AccessKeyId"": ""<VALUE>"","
+fc8343f4,test/src/conf/pkg/api/opt/server/f2f067d6.go,Key,0,FP (báo nhầm),0.8824,1,assignment,"`should be a domain with at least two segments separated by dots, statusKeyIDHash=""<VALUE>"", ` +"
+fc8343f4,test/src/conf/pkg/api/opt/server/f2f067d6.go,Key,0,FP (báo nhầm),0.8824,1,assignment,"`errState=<nil>, errGen=failed to encrypt DEK, error: broken, statusKeyIDHash=""<VALUE>"", ` +"
+b76321b2,test/model/dbbc0361.js,Password,0,FP (báo nhầm),0.8789,1,assignment,.to.include({password: '<VALUE>'})
+c41bb134,test/spec/68cbce99.hs,Secret:Key,0,FP (báo nhầm),0.8766,1,assignment,"let secret = Just $ encodeUtf8 [str|{""alg"":""RS256"",""e"":""AQAB"",""key_ops"":[""verify""],""kty"":""RSA"",""n"":""<VALUE>"",""use"":""sig""…"
+fc8343f4,test/src/conf/pkg/api/opt/server/f2f067d6.go,Key,0,FP (báo nhầm),0.8711,1,assignment,"`should be a domain with at least two segments separated by dots, statusKeyIDHash=""<VALUE>"", ` +"
+c41bb134,test/spec/68cbce99.hs,Secret:Key,0,FP (báo nhầm),0.8652,1,assignment,"let secret = Just $ encodeUtf8 [str|{""keys"": [{""alg"":""RS256"",""e"":""AQAB"",""key_ops"":[""verify""],""kty"":""RSA"",""n"":""<VALUE>"",""…"
+fc8343f4,test/pkg/b7933f0e.go,Key,0,FP (báo nhầm),0.8546,1,assignment,"const rsaKeyID = ""<VALUE>"""
+b76321b2,test/model/dbbc0361.js,Password,0,FP (báo nhầm),0.8542,1,assignment,return admin.save({password: '<VALUE>'});
+b76321b2,test/model/dbbc0361.js,Password,0,FP (báo nhầm),0.8542,1,assignment,return admin.save({password: '<VALUE>'});
+6ac1fb2d,src/example/e8312de5.json,Password,0,FP (báo nhầm),0.8466,1,assignment,"""PASSWORD"": ""<VALUE>"","
+6ac1fb2d,src/example/953191ef.json,UUID,0,FP (báo nhầm),0.8421,1,assignment,"""sessionLoggerArn"": ""arn:aws:workspaces-web:us-west-2:123456789012:sessionLogger/<VALUE>"""
+6ac1fb2d,src/example/953191ef.json,UUID,0,FP (báo nhầm),0.8421,1,assignment,"""sessionLoggerArn"": ""arn:aws:workspaces-web:us-west-2:123456789012:sessionLogger/<VALUE>"""
+6ac1fb2d,src/example/953191ef.json,UUID,0,FP (báo nhầm),0.8421,1,assignment,"""sessionLoggerArn"": ""arn:aws:workspaces-web:us-west-2:123456789012:sessionLogger/<VALUE>"""
+6ac1fb2d,src/example/953191ef.json,UUID,0,FP (báo nhầm),0.8421,1,assignment,"""sessionLoggerArn"": ""arn:aws:workspaces-web:us-west-2:123456789012:sessionLogger/<VALUE>"""
+6ac1fb2d,src/example/953191ef.json,UUID,0,FP (báo nhầm),0.8421,1,assignment,"""sessionLoggerArn"": ""arn:aws:workspaces-web:us-west-2:123456789012:sessionLogger/<VALUE>"""
+6ac1fb2d,src/example/953191ef.json,UUID,0,FP (báo nhầm),0.8421,1,assignment,"""sessionLoggerArn"": ""arn:aws:workspaces-web:us-west-2:123456789012:sessionLogger/<VALUE>"""
+6ac1fb2d,src/example/953191ef.json,UUID,0,FP (báo nhầm),0.8421,1,assignment,"""sessionLoggerArn"": ""arn:aws:workspaces-web:us-west-2:123456789012:sessionLogger/<VALUE>"""
+6ac1fb2d,src/example/953191ef.json,UUID,0,FP (báo nhầm),0.8421,1,assignment,"""sessionLoggerArn"": ""arn:aws:workspaces-web:us-west-2:123456789012:sessionLogger/<VALUE>"""
+6ac1fb2d,src/example/953191ef.json,UUID,0,FP (báo nhầm),0.8421,1,assignment,"""sessionLoggerArn"": ""arn:aws:workspaces-web:us-west-2:123456789012:sessionLogger/<VALUE>"""
+6ac1fb2d,src/example/953191ef.json,UUID,0,FP (báo nhầm),0.8421,1,assignment,"""sessionLoggerArn"": ""arn:aws:workspaces-web:us-west-2:123456789012:sessionLogger/<VALUE>"""
+6ac1fb2d,src/example/953191ef.json,UUID,0,FP (báo nhầm),0.8421,1,assignment,"""sessionLoggerArn"": ""arn:aws:workspaces-web:us-west-2:123456789012:sessionLogger/<VALUE>"""
+6ac1fb2d,src/example/953191ef.json,UUID,0,FP (báo nhầm),0.8421,1,assignment,"""sessionLoggerArn"": ""arn:aws:workspaces-web:us-west-2:123456789012:sessionLogger/<VALUE>"""
+6ac1fb2d,src/example/953191ef.json,UUID,0,FP (báo nhầm),0.8421,1,assignment,"""sessionLoggerArn"": ""arn:aws:workspaces-web:us-west-2:123456789012:sessionLogger/<VALUE>"""
+fc8343f4,util/vendor/4cf2897e.go,UUID:Key,0,FP (báo nhầm),0.8349,1,token,"var keyGUID = []byte(""<VALUE>"")"
+fc8343f4,test/src/conf/pkg/kube/9376ca88.go,Password,0,FP (báo nhầm),0.8198,1,assignment,"Password:      ""<VALUE>"","
+fc8343f4,test/src/conf/pkg/kube/9376ca88.go,Password,0,FP (báo nhầm),0.8198,1,assignment,"Password:      ""<VALUE>"","
+fc8343f4,test/src/conf/pkg/kube/9376ca88.go,Password,0,FP (báo nhầm),0.8198,1,assignment,"Password:      ""<VALUE>"","
+fc8343f4,test/src/conf/pkg/kube/9376ca88.go,Password,0,FP (báo nhầm),0.8198,1,assignment,"Password:      ""<VALUE>"","
+49b08818,fixture/87ca342b.m,Auth,0,FP (báo nhầm),0.818,1,assignment,'X-BackEndCookie' 'S-1-5-21-1234556-56678-12345-2345=<VALUE>'
+6ac1fb2d,src/example/d2557e09.json,AWS Client ID,0,FP (báo nhầm),0.8144,1,regex,"""AssumedRoleId"": ""<VALUE>:app1"""
+6ac1fb2d,src/example/d2557e09.json,AWS Multi,0,FP (báo nhầm),0.8144,1,regex,"""AssumedRoleId"": ""<VALUE>E:app1"""
+b76321b2,test/model/dbbc0361.js,Password,0,FP (báo nhầm),0.8079,1,assignment,"return admin.save({password: '<VALUE>'}, {patch: true});"
+fc8343f4,test/util/pkg/e47feb46.go,UUID,1,FN (bỏ sót),0.7996,1,assignment,"const defaultPath = ""/var/lib/kubelet/plugins/kubernetes.io/csi/volumeDevices/pvc-1d205234-06cd-4fe4-a7ea-0e8f3e2faf5f/d…"
+fc8343f4,test/src/client/bd8a7e5b,UUID,1,FN (bỏ sót),0.7994,1,assignment,"{""kind"":""ServiceAccountList"",""apiVersion"":""v1"",""metadata"":{""resourceVersion"":""222""},""items"":[{""metadata"":{""name"":""foobar…"
+fc8343f4,test/pkg/kube/fb2b1206.go,Auth,1,FN (bỏ sót),0.7987,1,assignment,"dockerCfg := map[string]map[string]string{""index.docker.io/v1/"": {""email"": ""passed-email"", ""auth"": ""<VALUE>""}}"
+784d78e8,cluster/template/25820bb5.j2,Password,1,FN (bỏ sót),0.798,1,assignment,adminPassword: <VALUE>
+fc8343f4,test/kube/app/1966268c.go,Key,1,FN (bỏ sót),0.7967,1,assignment,certificateKey: <VALUE>
+fc8343f4,test/4d723f8f,Key,1,FN (bỏ sót),0.796,1,assignment,key = <VALUE>
+c41bb134,test/conf/daab1f97.config,Secret,1,FN (bỏ sót),0.7954,1,regex,"jwt-secret = ""<VALUE>"""
+cfdcc4f3,_/7be6987d.yml,Password,1,FN (bỏ sót),0.7948,1,assignment,<VALUE>_password: <VALUE>
+cfdcc4f3,_/dec4b5eb.yml,Password,1,FN (bỏ sót),0.7945,1,assignment,"POSTGRES_PASSWORD: ""<VALUE>"""
+cfdcc4f3,_/7be6987d.yml,Password,1,FN (bỏ sót),0.7945,1,assignment,"password: ""<VALUE>"""
+a5c3685e,spec/cae6b4a2.rb,Auth:Key,1,FN (bỏ sót),0.7914,1,assignment,"OAuth\ oauth_consumer_key=""<VALUE>"",.*"
+fc8343f4,test/kube/app/530a57c6.go,Token,1,FN (bỏ sót),0.7913,1,assignment,- token: <VALUE>
+fc8343f4,vendor/d7f414b5.md,Key,1,FN (bỏ sót),0.791,1,assignment,[1]: https://spreadsheets.google.com/spreadsheet/viewform?formkey=<VALUE>&ndplr=1
+98a9ba4e,tool/docs/app/99d3c5a8.md,Key:API,1,FN (bỏ sót),0.791,1,assignment,"""morning_news_api_key"": ""<VALUE>""  // sample key"
+fc8343f4,test/secret/35a514ec.yaml,Password,1,FN (bỏ sót),0.7837,1,assignment,password: <VALUE>
+fc8343f4,test/conf/pkg/8fd94ef5.go,Password,1,FN (bỏ sót),0.7826,1,assignment,"Password: ""<VALUE>"","
+fc8343f4,test/src/util/026683af.go,UUID,1,FN (bỏ sót),0.7796,1,token,"95 25 7:1 / /var/lib/kubelet/pods/<VALUE>/volumes/kubernetes.io~local-volume/local-pv-test rw,relatime shared:38 - ext4 …"
+fc8343f4,src/pkg/api/server/50bae975.go,Secret,1,FN (bỏ sót),0.7777,1,assignment,secret: <VALUE>
+fc8343f4,src/pkg/api/server/55dffdf4.go,Secret,1,FN (bỏ sót),0.7777,1,assignment,secret: <VALUE>
+5504e505,fixture/spec/ef007d88,Auth:Token,1,FN (bỏ sót),0.7752,1,assignment,oauth_token=<VALUE>&oauth_token_secret=2EEfA6BG3ly3sR3RjE0IBSnlQu4ZrUzPiYKmrkVU&user_id=6253282&screen_name=twitterapi
+fc8343f4,api/kube/app/5c925db2.go,Token,1,FN (bỏ sót),0.7745,1,assignment,"//	- token: ""<VALUE>"""
+fc8343f4,api/kube/app/14126f76.go,Token,1,FN (bỏ sót),0.7745,1,assignment,"//	- token: ""<VALUE>"""
+6ea17253,src/d3374fdd.manifest,UUID,1,FN (bỏ sót),0.7741,1,assignment,"<supportedOS Id=""{<VALUE>}"" />"
+4bd9eea8,src/resource/app/4088651d.yml,Password,1,FN (bỏ sót),0.7725,1,assignment,password: <VALUE>
+c25fb835,secret/0ea8ab87.yml,Key,1,FN (bỏ sót),0.7711,1,assignment,loggedinkey: <VALUE>
+c2eb9e71,api/71bf72fd.yml,API:Key,1,FN (bỏ sót),0.7692,1,assignment,api_key: <VALUE>
+6ac1fb2d,src/example/90f24111.json,Token,1,FN (bỏ sót),0.7684,1,assignment,"""GrantToken"": ""<VALUE>"""
+6ac1fb2d,src/example/d2557e09.json,Secret:Key,1,FN (bỏ sót),0.7676,1,assignment,"""SecretAccessKey"": ""<VALUE>"","
+fc8343f4,test/src/client/9c4d659c,UUID,1,FN (bỏ sót),0.7656,1,assignment,"{""apiVersion"":""v1"",""items"":[{""apiVersion"":""v1"",""kind"":""ServiceAccount"",""metadata"":{""creationTimestamp"":""2024-09-20T17:16…"
+6ac1fb2d,src/example/90f24111.json,Secret,1,FN (bỏ sót),0.7654,1,assignment,"""SharedSecret"": ""<VALUE>"""
+c25fb835,secret/0ea8ab87.yml,Password,1,FN (bỏ sót),0.763,1,assignment,db-password: <VALUE>
+c25fb835,secret/e194e1c4.yml,Password,1,FN (bỏ sót),0.763,1,assignment,db-password: <VALUE>
+fc8343f4,resource/vendor/512dff69.go,UUID,1,FN (bỏ sót),0.7593,1,assignment,// stream:logs/main/<VALUE>'
+fc8343f4,resource/vendor/eb3cdab6.go,UUID,1,FN (bỏ sót),0.7593,1,assignment,// stream:logs/main/<VALUE>'
+fdbe07ac,test/vendor/285a035f.go,PEM Private Key,1,FN (bỏ sót),0.7573,1,regex,"""ed25519"": []byte(`<VALUE>"
+fdbe07ac,resource/docker/vendor/67a770f0.key,PEM Private Key,1,FN (bỏ sót),0.7569,1,regex,<VALUE>
+fc8343f4,test/kube/app/1966268c.go,Key,1,FN (bỏ sót),0.7562,1,assignment,"CertificateKey: ""<VALUE>"","
+6aae1316,lib/spec/0e1cae4f.rb,API:Token,1,FN (bỏ sót),0.7554,1,assignment,"""DANGER_GITLAB_API_TOKEN"" => ""<VALUE>"""
+6aae1316,spec/a21f5d95.rb,API:Token,1,FN (bỏ sót),0.7554,1,assignment,"""DANGER_GITLAB_API_TOKEN"" => ""<VALUE>"""
+6aae1316,lib/spec/0e1cae4f.rb,API:Token,1,FN (bỏ sót),0.7554,1,assignment,"""DANGER_GITLAB_API_TOKEN"" => ""<VALUE>"""
+6aae1316,spec/a21f5d95.rb,API:Token,1,FN (bỏ sót),0.7554,1,assignment,"""DANGER_GITLAB_API_TOKEN"" => ""<VALUE>"""
+c41bb134,test/37c1ec24.sh,Secret,1,FN (bỏ sót),0.7546,1,regex,"export PGRST_JWT_SECRET=""<VALUE>"""
+fc8343f4,test/src/util/026683af.go,UUID,1,FN (bỏ sót),0.7522,1,token,"228 25 0:76 / /var/lib/kubelet/pods/<VALUE>/volumes/kubernetes.io~local-volume/local-pv-8f263585 rw,relatime shared:41 -…"
+4bd9eea8,test/src/resource/app/abb8cb7f.yml,Password,1,FN (bỏ sót),0.7502,1,assignment,password: <VALUE>
+6ac1fb2d,src/example/756f925b.json,Token,1,FN (bỏ sót),0.7495,1,assignment,"""NextToken"": ""<VALUE>"","
+6ac1fb2d,src/example/eed03d1b.json,Token,1,FN (bỏ sót),0.7495,1,assignment,"""NextToken"": ""<VALUE>"","
+6ac1fb2d,src/example/bd83fc77.json,Token,1,FN (bỏ sót),0.7495,1,assignment,"""NextToken"": ""<VALUE>"","
+cfdcc4f3,_/a390b1d7.yml,Token,1,FN (bỏ sót),0.7486,1,regex,"cloudflare_token: ""<VALUE>"""
+b82c1b9d,conf/fixture/build/0dfb6fbd.yml,Password,1,FN (bỏ sót),0.7467,1,assignment,password: <VALUE>
+6ac1fb2d,test/099e89c5.php,Token,1,FN (bỏ sót),0.7465,1,assignment,"'raw' => 'X-Amz-Security-Token=<VALUE>&foo=bar',"
+cfdcc4f3,_/7e5c5a58.yml,Key,1,FN (bỏ sót),0.7426,1,assignment,"APP_KEY: ""<VALUE>"""
+fc8343f4,test/util/api/kube/app/5ced3281.go,Secret,1,FN (bỏ sót),0.7414,1,regex,"{token: ""123456.<VALUE>"", expectedError: false, bts: &BootstrapTokenString{ID: ""123456"", Secret: ""<VALUE>""}},"
+c25fb835,secret/0ea8ab87.yml,Auth:Key,1,FN (bỏ sót),0.7407,1,assignment,secureauthkey: <VALUE>
+6ac1fb2d,src/example/cf1af7f0.json,JSON Web Token:Azure Access Token,1,FN (bỏ sót),0.7398,1,assignment,"""assertion"": ""<VALUE>"","
+c25fb835,secret/0ea8ab87.yml,Auth:Key,1,FN (bỏ sót),0.737,1,assignment,authkey: <VALUE>
+a5c3685e,spec/1a188978.rb,Auth:Token,1,FN (bỏ sót),0.7366,1,assignment,"authorization_token: '<VALUE>',"
+cfdcc4f3,_/7be6987d.yml,Password,1,FN (bỏ sót),0.7348,1,assignment,"krusader_vnc_password: ""<VALUE>"""
+8c3c80e8,test/30a13d20.js,Password,1,FN (bỏ sót),0.7285,1,assignment,"password: '<VALUE>',"
+8c3c80e8,test/30a13d20.js,Password,1,FN (bỏ sót),0.7285,1,assignment,"password: '<VALUE>',"
+fc8343f4,test/src/pkg/api/server/4d55d83d.go,Credential:Key,1,FN (bỏ sót),0.7282,1,assignment,"user.CredentialIDKey: {""<VALUE>""},"
+b6263275,src/f31843d1.properties,Key,1,FN (bỏ sót),0.7275,1,assignment,tgc.signing.key=<VALUE>
+c25fb835,secret/0298c785.yml,Password,1,FN (bỏ sót),0.7245,1,assignment,rootPassword: <VALUE>
+c41bb134,test/476936d5.py,Secret,1,FN (bỏ sót),0.7243,1,regex,"SECRET = ""<VALUE>"""
+6ac1fb2d,src/example/6afa54fa.php,Token,1,FN (bỏ sót),0.7179,1,assignment,"return [ 'version' => '1.0', 'examples' => [ 'GetExecutionPreview' => [ [ 'input' => [ 'ExecutionPreviewId' => '<VALUE>'…"
+71455799,test/pkg/87378121.tfstate,Password,1,FN (bỏ sót),0.7126,1,assignment,"""password"": ""<VALUE>"","
+b6263275,src/resource/app/b204a7df.properties,Password:Key,1,FN (bỏ sót),0.7093,1,assignment,#server.ssl.key-password=<VALUE>
+4db30bbe,test/5e0052de.txt,Token,1,FN (bỏ sót),0.7077,1,regex,"select a.id, b.category as catid, b.state as stateid, b.county as countyid from t1 a, t2 b where (a.token = '<VALUE>') a…"
+71455799,test/pkg/23621a2f.json,UUID,1,FN (bỏ sót),0.7061,1,assignment,"""kms_key_id"": ""arn:aws:kms:eu-west-3:929327065333:key/<VALUE>"","
+4db30bbe,test/5e0052de.txt,Token,1,FN (bỏ sót),0.7047,1,regex,"select a.id, b.category as catid, b.state as stateid, b.county as countyid from t1 as a, t2 as b where a.token = '<VALUE…"
+4db30bbe,test/5e0052de.txt,Token,1,FN (bỏ sót),0.7047,1,regex,"select a.id, b.category as catid, b.state as stateid, b.county as countyid from t1 a, t2 b ignore index (primary) where …"
+4db30bbe,test/5e0052de.txt,Token,1,FN (bỏ sót),0.7047,1,regex,"select a.id, b.category as catid, b.state as stateid, b.county as countyid from t1 as a, t2 as b ignore index (`primary`…"
+6ac1fb2d,src/example/dfc4bf62.json,UUID,1,FN (bỏ sót),0.7023,1,assignment,"""url"": ""https://prod-us-west-2-uploads.s3-us-west-2.amazonaws.com/arn%3Aaws%3Adevicefarm%3Aus-west-2%3A123456789101%3Apr…"
+d2d68c6f,test/src/sample/resource/lang/app/106c3d5b.j,API:Key,1,FN (bỏ sót),0.702,1,assignment,"var request = [CPURLRequest requestWithURL:""http://www.flickr.com/services/rest/?method=flickr.interestingness.getList&p…"
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/8c046d10001a8ef8dd0acfa5-artsy-eigen-114-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/3f191b100051057adc73bfa5-artsy-eigen-113-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/40d81b100051057a8463bfa5-artsy-eigen-106-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/4f191b100051057aec73bfa5-artsy-eigen-114-0?X-Am…"
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/c2d81b100051057a2563bfa5-artsy-eigen-108-0?X-Am…"
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/dfc81b100051057a5463bfa5-artsy-eigen-104-0?X-Am…"
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/f3d81b100051057a7563bfa5-artsy-eigen-109-0?X-Am…"
+6ac1fb2d,src/example/cf1af7f0.json,Token,1,FN (bỏ sót),0.7017,1,assignment,"""accessToken"": ""<VALUE>"","
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/34d36d10001a8ef85ff9cfa5-artsy-eigen-112-0?X-Am…"
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/a1a36d10001a8ef802f9cfa5-artsy-eigen-107-0?X-Am…"
+6ac1fb2d,src/example/cf1af7f0.json,Token,1,FN (bỏ sót),0.7017,1,assignment,"""accessToken"": ""<VALUE>"","
+6ac1fb2d,src/example/cf1af7f0.json,Token,1,FN (bỏ sót),0.7017,1,assignment,"""accessToken"": ""<VALUE>"","
+6ac1fb2d,src/example/cf1af7f0.json,Token,1,FN (bỏ sót),0.7017,1,assignment,"""accessToken"": ""<VALUE>"","
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/3d936d10001a8ef8f0f9cfa5-artsy-eigen-103-0?X-Am…"
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/25a36d10001a8ef8e2f9cfa5-artsy-eigen-111-0?X-Am…"
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/15a36d10001a8ef8e2f9cfa5-artsy-eigen-110-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/50291b100051057a3d73bfa5-artsy-eigen-117-0?X-Am…"
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/8f191b100051057a0d73bfa5-artsy-eigen-116-0?X-Am…"
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/a6f81b100051057a3073bfa5-artsy-eigen-112-0?X-Am…"
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/b5d81b100051057aa563bfa5-artsy-eigen-110-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/f3d81b100051057a7563bfa5-artsy-eigen-109-0?X-Am…"
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/14a36d10001a8ef8a2f9cfa5-artsy-eigen-109-0?X-Am…"
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/00a36d10001a8ef8a1f9cfa5-artsy-eigen-106-0?X-Am…"
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/6fc81b100051057a2463bfa5-artsy-eigen-103-0?X-Am…"
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/ffc81b100051057a5463bfa5-artsy-eigen-105-0?X-Am…"
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/6ec81b100051057a8363bfa5-artsy-eigen-102-0?X-Am…"
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/61d81b100051057ae463bfa5-artsy-eigen-107-0?X-Am…"
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/78c81b100051057a0263bfa5-artsy-eigen-0-0?X-Amz-…"
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/f5d81b100051057aa563bfa5-artsy-eigen-111-0?X-Am…"
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/cd046d10001a8ef8fd0acfa5-artsy-eigen-115-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/8f191b100051057a0d73bfa5-artsy-eigen-116-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/a6f81b100051057a3073bfa5-artsy-eigen-112-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/ffc81b100051057a5463bfa5-artsy-eigen-105-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/61d81b100051057ae463bfa5-artsy-eigen-107-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/5f191b100051057a0d73bfa5-artsy-eigen-115-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/1ac81b100051057a9263bfa5-artsy-eigen-101-0?X-Am…"
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/be936d10001a8ef821f9cfa5-artsy-eigen-105-0?X-Am…"
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/fd936d10001a8ef821f9cfa5-artsy-eigen-104-0?X-Am…"
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/db046d10001a8ef8cd0acfa5-artsy-eigen-113-0?X-Am…"
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/e5936d10001a8ef81fe9cfa5-artsy-eigen-0-0?X-Amz-…"
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/f0146d10001a8ef84e0acfa5-artsy-eigen-117-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/6ec81b100051057a8363bfa5-artsy-eigen-102-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/f5d81b100051057aa563bfa5-artsy-eigen-111-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/6fc81b100051057a2463bfa5-artsy-eigen-103-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/78c81b100051057a0263bfa5-artsy-eigen-0-0?X-Amz-…"
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/72a36d10001a8ef832f9cfa5-artsy-eigen-108-0?X-Am…"
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/ae046d10001a8ef8fd0acfa5-artsy-eigen-116-0?X-Am…"
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/7b936d10001a8ef830f9cfa5-artsy-eigen-102-0?X-Am…"
+6aae1316,fixture/spec/build/22ac2671.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/37936d10001a8ef86fe9cfa5-artsy-eigen-101-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/b5d81b100051057aa563bfa5-artsy-eigen-110-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/c2d81b100051057a2563bfa5-artsy-eigen-108-0?X-Am…"
+6aae1316,fixture/spec/build/e038314c.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/dfc81b100051057a5463bfa5-artsy-eigen-104-0?X-Am…"
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/1ac81b100051057a9263bfa5-artsy-eigen-101-0?X-Am…"
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/50291b100051057a3d73bfa5-artsy-eigen-117-0?X-Am…"
+6ac1fb2d,src/example/cf1af7f0.json,Token,1,FN (bỏ sót),0.7017,1,assignment,"""accessToken"": ""<VALUE>"","
+6ac1fb2d,src/example/cf1af7f0.json,Token,1,FN (bỏ sót),0.7017,1,assignment,"""accessToken"": ""<VALUE>"","
+6ac1fb2d,src/example/cf1af7f0.json,Token,1,FN (bỏ sót),0.7017,1,assignment,"""subjectToken"": ""<VALUE>"","
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/3f191b100051057adc73bfa5-artsy-eigen-113-0?X-Am…"
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/40d81b100051057a8463bfa5-artsy-eigen-106-0?X-Am…"
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/4f191b100051057aec73bfa5-artsy-eigen-114-0?X-Am…"
+6aae1316,fixture/spec/build/a9ce2831.json,AWS Client ID,1,FN (bỏ sót),0.7017,1,regex,"""output_url"" : ""https://circle-production-action-output.s3.amazonaws.com/5f191b100051057a0d73bfa5-artsy-eigen-115-0?X-Am…"
+71455799,test/pkg/f9312afb.tf,Password,1,FN (bỏ sót),0.7016,1,assignment,"password             = ""<VALUE>"""
+71455799,test/resource/pkg/004bbc21.tf,Password,1,FN (bỏ sót),0.7016,1,assignment,"password             = ""<VALUE>"""
+c25fb835,secret/c0c412f9.yml,Password,1,FN (bỏ sót),0.7016,1,assignment,password: <VALUE>
+c25fb835,secret/0298c785.yml,Password,1,FN (bỏ sót),0.7016,1,assignment,password: <VALUE>
+fc8343f4,test/0c4b4dbd.go,Secret,1,FN (bỏ sót),0.6996,1,assignment,"oldSecret    = ""<VALUE>"""
+fc8343f4,test/util/api/kube/app/5ced3281.go,Secret,1,FN (bỏ sót),0.6991,1,regex,"{id: ""123456"", secret: ""<VALUE>"", expectedError: false, bts: &BootstrapTokenString{ID: ""123456"", Secret: ""<VALUE>""}},"
+fdbe07ac,test/client/vendor/43adee96.go,Password,1,FN (bỏ sót),0.6974,1,assignment,"var clientPassword = ""<VALUE>"""
+8bc560cd,lib/spec/9e8b926c.rb,OTP / 2FA Secret:Secret,1,FN (bỏ sót),0.6967,1,assignment,.to eq 'otpauth://totp/mark%40percival?secret=<VALUE>'
+fc8343f4,api/kube/app/fuzz/36e47938.go,Secret,1,FN (bỏ sót),0.6956,1,regex,"obj.Token = &bootstraptokenv1.BootstrapTokenString{ID: ""uvxdac"", Secret: ""<VALUE>""}"
+cfdcc4f3,_/7e5c5a58.yml,Password,1,FN (bỏ sót),0.6918,1,assignment,"MYSQL_PASSWORD: ""<VALUE>"""
+cfdcc4f3,_/7e5c5a58.yml,Password,1,FN (bỏ sót),0.6918,1,assignment,"DB_PASSWORD: ""<VALUE>"""
+6ac1fb2d,src/example/2284eb1e.json,UUID,1,FN (bỏ sót),0.6904,1,assignment,"""instructionsUrl"": ""https://catalog.us-east-1.prod.workshops.aws/workshops/<VALUE>/en-US/2-foundation/lab1-create"","
+6ac1fb2d,src/example/e8312de5.json,UUID,1,FN (bỏ sót),0.6884,1,assignment,"""KMSKeyID"": ""arn:aws:kms:us-east-1:767671399759:key/<VALUE>"","
+71455799,test/pkg/d5838101.json,UUID,1,FN (bỏ sót),0.688,1,assignment,"""arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+71455799,test/pkg/ecba24d2.tfstate,UUID,1,FN (bỏ sót),0.688,1,assignment,"""arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+71455799,test/pkg/2f5ec5c9.json,UUID,1,FN (bỏ sót),0.688,1,assignment,"""arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+fc8343f4,test/conf/pkg/8fd94ef5.go,Auth,1,FN (bỏ sót),0.6867,1,assignment,"expect: []byte(`{""username"":""foo"",""password"":""bar"",""email"":""foo@example.com"",""auth"":""<VALUE>""}`),"
+43e1f4ea,test/src/conf/resource/78c35381.json,Auth,1,FN (bỏ sót),0.6851,1,assignment,"""auth"": ""<VALUE>"""
+6ac1fb2d,src/example/f4ccf252.json,Token,1,FN (bỏ sót),0.682,1,assignment,"""NextToken"": ""<VALUE>"""
+fc8343f4,test/src/util/026683af.go,UUID,1,FN (bỏ sót),0.6786,1,token,"56 25 252:0 /mnt/disks/vol1 /var/lib/kubelet/pods/<VALUE>/volumes/kubernetes.io~local-volume/local-pv-test rw,relatime s…"
+fc8343f4,test/src/pkg/api/server/4d55d83d.go,Credential:Key,1,FN (bỏ sót),0.6759,1,assignment,"user.CredentialIDKey: {""<VALUE>""},"
+fc8343f4,test/src/pkg/api/server/4d55d83d.go,Credential:Key,1,FN (bỏ sót),0.6759,1,assignment,"user.CredentialIDKey: {""<VALUE>""},"
+784d78e8,docs/8762af8b.md,Password,1,FN (bỏ sót),0.674,1,assignment,+ 1.使用 `kubectl create secret docker-registry harborkey1 --docker-server=harbor.test.com --docker-username=admin --docke…
+c41bb134,test/conf/8a3fd767.config,Secret,1,FN (bỏ sót),0.6729,1,regex,"jwt-secret = ""<VALUE>"""
+c41bb134,test/conf/573f06b5.config,Secret,1,FN (bỏ sót),0.6729,1,regex,"jwt-secret = ""<VALUE>"""
+8bc560cd,doc/9beec570.html,Secret:OTP / 2FA Secret,1,FN (bỏ sót),0.6713,1,assignment,"<pre class=""code""><span class='hotp identifier id'>hotp</span><span class='dot token'>.</span><span class='provisioning_…"
+8bc560cd,doc/aa120f99.html,Secret:OTP / 2FA Secret,1,FN (bỏ sót),0.6713,1,assignment,"<pre class=""code""><span class='hotp identifier id'>hotp</span><span class='dot token'>.</span><span class='provisioning_…"
+fc8343f4,test/src/pkg/api/ef65a18f.go,Key,1,FN (bỏ sót),0.6704,1,assignment,"input: Set{""Key"": ""<VALUE>""},"
+cfdcc4f3,_/7e5c5a58.yml,Password,1,FN (bỏ sót),0.6693,1,assignment,"MYSQL_ROOT_PASSWORD: ""<VALUE>"""
+fc8343f4,test/59ac16d4.go,UUID,1,FN (bỏ sót),0.6651,1,token,//	/var/lib/kubelet/pods/<VALUE>/volumeDevices/kubernetes.io~aws-ebs/pvc-5f9f80f5-c90b-4586-9966-83f91711e1c0
+fc8343f4,test/util/api/kube/app/5ced3281.go,Secret,1,FN (bỏ sót),0.6604,1,regex,"{`""123456.<VALUE>""`, &BootstrapTokenString{ID: ""123456"", Secret: ""<VALUE>""}, false},"
+784d78e8,docs/cluster/dca0818e.md,Password,1,FN (bỏ sót),0.6598,1,assignment,password: <VALUE>
+784d78e8,cluster/cfeff289.yaml,Password,1,FN (bỏ sót),0.6598,1,assignment,password: <VALUE>
+43e1f4ea,test/src/modul/a6f3081b.java,Password,1,FN (bỏ sót),0.6596,1,assignment,"private static final String ELASTICSEARCH_PASSWORD = ""<VALUE>"";"
+fc8343f4,test/src/resource/pkg/88753679.go,Password,1,FN (bỏ sót),0.6593,1,assignment,DB_PASSWORD: <VALUE>
+5504e505,spec/82f3200a.rb,Secret,1,FN (bỏ sót),0.6574,1,assignment,"'consumer_secret' => '<VALUE>',"
+5504e505,spec/82f3200a.rb,Secret,1,FN (bỏ sót),0.6574,1,assignment,"'consumer_secret' => '<VALUE>',"
+49b08818,fixture/341ddfa2.ex,Password,1,FN (bỏ sót),0.6565,1,assignment,"body: ~s|{""userName"":""username123"",""password"":""<VALUE>"", ""authLoginDomain"":""local""}|"
+fc8343f4,test/util/conf/kube/init/app/a317b100.yaml,Token,1,FN (bỏ sót),0.6551,1,assignment,"- token: ""<VALUE>"""
+fc8343f4,test/util/conf/kube/init/app/7b899772.yaml,Token,1,FN (bỏ sót),0.6551,1,assignment,"- token: ""<VALUE>"""
+fc8343f4,test/util/conf/kube/init/app/7b899772.yaml,Token,1,FN (bỏ sót),0.6551,1,assignment,"- token: ""<VALUE>"""
+49b08818,fixture/python/ed043ee1.py,Password,1,FN (bỏ sót),0.654,1,assignment,"data = '{""userName"":""username123"",""password"":""<VALUE>"", ""authLoginDomain"":""local""}'"
+71455799,test/pkg/ecba24d2.tfstate,UUID,1,FN (bỏ sót),0.6528,1,assignment,"""arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+71455799,test/pkg/2f5ec5c9.json,UUID,1,FN (bỏ sót),0.6528,1,assignment,"""arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+71455799,test/pkg/d5838101.json,UUID,1,FN (bỏ sót),0.6528,1,assignment,"""arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+49b08818,fixture/22a38fb8.txt,Password,1,FN (bỏ sót),0.6506,1,assignment,"curl -v -H ""Content-Type: application/json"" -H ""X-API-Version: 200"" -d '{""userName"":""username123"",""password"":""<VALUE>"", …"
+00408ef6,lib/8a4d2e16.c,Nonce,1,FN (bỏ sót),0.6493,1,assignment,"nonce=""<VALUE>"", uri=""/64"", response=""<VALUE>"""
+fc8343f4,test/src/util/426e46b9.go,UUID,1,FN (bỏ sót),0.6493,1,token,698 186 0:41 /tmp1/dir1 /var/lib/kubelet/pods/<VALUE>/volume-subpaths/vol1/subpath1/0 rw shared:26 - tmpfs tmpfs rw
+c41bb134,test/fixture/e9d57348.sql,Secret,1,FN (bỏ sót),0.6441,1,regex,ALTER ROLE postgrest_test_authenticator IN DATABASE :DBNAME SET pgrst.jwt_secret = '<VALUE>';
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret:Secret,1,FN (bỏ sót),0.6428,1,assignment,expect(uri.to_s).to eq 'otpauth://hotp/alice%40google.com?secret=<VALUE>&counter=17'
+5504e505,fixture/spec/4e6a9de0,Auth:Token,1,FN (bỏ sót),0.6412,1,assignment,oauth_token=<VALUE>&oauth_token_secret=Kd75W4OQfb2oJTV0vzGzeXftVAwgMnEK9MumzYcM&oauth_callback_confirmed=true
+5504e505,fixture/spec/dcf5e142,Secret,1,FN (bỏ sót),0.6396,1,assignment,consumer_secret: <VALUE>
+5504e505,fixture/spec/dcf5e142,Secret,1,FN (bỏ sót),0.6396,1,assignment,consumer_secret: <VALUE>
+5504e505,fixture/spec/4b4c548d,Secret,1,FN (bỏ sót),0.6396,1,assignment,consumer_secret: <VALUE>
+6ac1fb2d,src/example/30f07a2d.json,UUID,1,FN (bỏ sót),0.6349,1,assignment,"""KmsKeyId"": ""arn:aws:kms:us-east-1:012345678912:key/<VALUE>"","
+6ac1fb2d,src/example/30f07a2d.json,UUID,1,FN (bỏ sót),0.6349,1,assignment,"""KmsKeyId"": ""arn:aws:kms:us-east-1:012345678912:key/<VALUE>"","
+6ac1fb2d,src/example/30f07a2d.json,UUID,1,FN (bỏ sót),0.6349,1,assignment,"""KmsKeyId"": ""arn:aws:kms:us-east-1:012345678912:key/<VALUE>"","
+cfdcc4f3,_/1d286840.yml,Password,1,FN (bỏ sót),0.6343,1,assignment,miniflux_admin_password: <VALUE>
+fc8343f4,test/src/pkg/api/server/4d55d83d.go,Credential:Key,1,FN (bỏ sót),0.6314,1,assignment,"user.CredentialIDKey: {""<VALUE>""},"
+fc8343f4,test/conf/pkg/8fd94ef5.go,Auth,1,FN (bỏ sót),0.6236,1,assignment,"input: []byte(`{""username"": ""foo"", ""password"": ""bar"", ""auth"": ""<VALUE>"", ""email"": ""foo@example.com""}`),"
+6ac1fb2d,src/example/security/63240134.json,Token,1,FN (bỏ sót),0.6176,1,assignment,"""NextToken"": ""<VALUE>"""
+fc8343f4,api/kube/app/5c925db2.go,Token,1,FN (bỏ sót),0.6139,1,assignment,"//	- token: ""<VALUE>"""
+fc8343f4,api/kube/app/14126f76.go,Token,1,FN (bỏ sót),0.6139,1,assignment,"//	- token: ""<VALUE>"""
+fc8343f4,test/src/resource/pkg/88753679.go,Password,1,FN (bỏ sót),0.6117,1,assignment,DB_PASSWORD: <VALUE>
+680ef0c1,test/610be7a1.go,Password,1,FN (bỏ sót),0.6108,1,assignment,"String password = ""<VALUE>"";"
+f06251db,src/resource/app/c3ca6306.properties,Password:Auth,1,FN (bỏ sót),0.6108,1,assignment,auth.password=<VALUE>
+49b08818,fixture/python/0fa02ca1.py,Password:Auth,1,FN (bỏ sót),0.6084,1,assignment,"'auth_pwd': '<VALUE>',"
+71455799,test/pkg/23621a2f.json,UUID,1,FN (bỏ sót),0.6084,1,assignment,"""performance_insights_kms_key_id"": ""arn:aws:kms:eu-west-3:929327065333:key/<VALUE>"","
+49b08818,fixture/cf5e135b.json,Password:Auth,1,FN (bỏ sót),0.6084,1,assignment,"""auth_pwd"": ""<VALUE>"","
+fc8343f4,test/util/pkg/b629d1a5.go,UUID,1,FN (bỏ sót),0.6062,1,token,"`840 60 8:0 / /var/lib/kubelet/pods/<VALUE>/volumes/kubernetes.io~iscsi/mypv rw,relatime shared:421 - ext4 /dev/sda rw,c…"
+6aae1316,lib/spec/server/31cb2a2e.rb,Auth:Basic Authorization,1,FN (bỏ sót),0.6014,1,assignment,":headers => {'Accept'=>'*/*', 'Accept-Encoding'=>'gzip;q=1.0,deflate;q=0.6,identity;q=0.3', 'Authorization'=>'Basic <VAL…"
+fc8343f4,test/src/util/026683af.go,UUID,1,FN (bỏ sót),0.6014,1,token,"62 25 7:1 / /var/lib/kubelet/pods/<VALUE>/volumes/kubernetes.io~local-volume/local-pv-test rw,relatime shared:38 - ext4 …"
+fc8343f4,test/src/util/026683af.go,UUID,1,FN (bỏ sót),0.6014,1,token,"62 25 7:1 / /var/lib/kubelet/pods/<VALUE>/volumes/kubernetes.io~local-volume/local-pv-test rw,relatime shared:38 - ext4 …"
+c41bb134,test/conf/other/505b2696.config,Secret,1,FN (bỏ sót),0.5995,1,regex,"jwt-secret = ""<VALUE>"""
+43e1f4ea,test/src/modul/905e446c.java,Password,1,FN (bỏ sót),0.596,1,assignment,"private String password = ""<VALUE>"";"
+46a1f50f,lib/65081627.rb,Token,1,FN (bỏ sót),0.5922,1,assignment,":access_token => '<VALUE>',"
+2035b073,_/2f5f759c.py,Password,1,FN (bỏ sót),0.5906,1,regex,"password = ""<VALUE>"""
+fc8343f4,test/src/pkg/api/server/4d55d83d.go,Credential:Key,1,FN (bỏ sót),0.5903,1,assignment,"user.CredentialIDKey: {""<VALUE>""},"
+6ac1fb2d,src/example/e8312de5.json,UUID,1,FN (bỏ sót),0.5864,1,assignment,"""KMSKeyID"": ""arn:aws:kms:us-east-1:123456789012:key/<VALUE>"","
+fc8343f4,test/util/conf/kube/app/2c4fb397.go,Token,1,FN (bỏ sót),0.5858,1,assignment,token: <VALUE>
+fc8343f4,test/util/conf/kube/app/2c4fb397.go,Token,1,FN (bỏ sót),0.5858,1,assignment,token: <VALUE>
+c2eb9e71,api/71bf72fd.yml,Password,1,FN (bỏ sót),0.575,1,assignment,password: <VALUE>
+c2eb9e71,api/71bf72fd.yml,Password,1,FN (bỏ sót),0.575,1,assignment,password: <VALUE>
+c2eb9e71,api/71bf72fd.yml,Password,1,FN (bỏ sót),0.575,1,assignment,password: <VALUE>
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret:Secret,1,FN (bỏ sót),0.5738,1,assignment,expect(uri.to_s).to eq 'otpauth://totp/Alice_Smith?secret=<VALUE>'
+fc8343f4,test/util/api/kube/app/5ced3281.go,Secret,1,FN (bỏ sót),0.5721,1,regex,"{id: ""123456"", secret: ""<VALUE>"", expectedError: true, bts: nil}, // invalid token secret"
+c41bb134,test/conf/setting/9279daa5.config,Secret,1,FN (bỏ sót),0.5713,1,regex,"jwt-secret = ""<VALUE>"""
+8bc560cd,lib/spec/451af7c5.rb,Secret:OTP / 2FA Secret,1,FN (bỏ sót),0.5694,1,assignment,expect(uri.to_s).to eq 'otpauth://totp/alice%40google.com?secret=<VALUE>&period=35'
+4f40bf46,app/3b3ed452.json,Firebase Domain,1,FN (bỏ sót),0.5691,1,assignment,"""firebase_url"": ""https://<VALUE>"","
+c41bb134,test/28ae4445.hs,Password,1,FN (bỏ sót),0.5655,1,assignment,"[json| { ""password"": ""<VALUE>"" } |]"
+c41bb134,test/30516eac.hs,Password,1,FN (bỏ sót),0.5655,1,assignment,"[json| { ""password"": ""<VALUE>"" } |]"
+49b08818,fixture/013e55dd.r,Password:Auth,1,FN (bỏ sót),0.5637,1,assignment,"`auth_pwd` = '<VALUE>',"
+0401c075,conf/0795adfe.ini,Password,1,FN (bỏ sót),0.5625,1,assignment,password=<VALUE>
+fc8343f4,test/conf/pkg/8fd94ef5.go,Auth,1,FN (bỏ sót),0.5603,1,assignment,"input: []byte(`{""auth"": ""<VALUE>"", ""email"": ""foo@example.com""}`),"
+cfdcc4f3,docs/app/c0060087.md,Password,1,FN (bỏ sót),0.5582,1,assignment,"password: ""<VALUE>"""
+71455799,test/pkg/d5838101.json,UUID,1,FN (bỏ sót),0.556,1,assignment,"""arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+71455799,test/pkg/ecba24d2.tfstate,UUID,1,FN (bỏ sót),0.556,1,assignment,"""arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+71455799,test/pkg/2f5ec5c9.json,UUID,1,FN (bỏ sót),0.556,1,assignment,"""arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret:Secret,1,FN (bỏ sót),0.5537,1,assignment,expect(uri.to_s).to eq 'otpauth://totp/%20%20alice%40google.com?secret=<VALUE>'
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret:Secret,1,FN (bỏ sót),0.5537,1,assignment,expect(uri.to_s).to eq 'otpauth://totp/alice%40google.com?secret=<VALUE>'
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret:Secret,1,FN (bỏ sót),0.5537,1,assignment,expect(uri.to_s).to eq 'otpauth://totp/alice%2B1234%40google.com?secret=<VALUE>'
+43e1f4ea,test/src/server/modul/b5ec5339.java,Password,1,FN (bỏ sót),0.5534,1,regex,"static final String DEFAULT_PASSWORD = ""<VALUE>"";"
+fc8343f4,test/src/util/026683af.go,UUID,1,FN (bỏ sót),0.5511,1,token,"196 25 0:76 / /var/lib/kubelet/pods/<VALUE>/volumes/kubernetes.io~local-volume/local-pv-8f263585 rw,relatime shared:41 -…"
+cfdcc4f3,template/71fd10b0.conf,Password,1,FN (bỏ sót),0.5451,1,regex,"# password = ""<VALUE>"""
+4aaa1466,_/d150e692.properties,Key:Password,1,FN (bỏ sót),0.5439,1,assignment,key.alias.password=<VALUE>
+4aaa1466,_/1b7605a4.properties,Key:Password,1,FN (bỏ sót),0.5439,1,assignment,key.store.password=<VALUE>
+4aaa1466,_/1b7605a4.properties,Key:Password,1,FN (bỏ sót),0.5439,1,assignment,key.alias.password=<VALUE>
+4aaa1466,_/d150e692.properties,Key:Password,1,FN (bỏ sót),0.5439,1,assignment,key.store.password=<VALUE>
+92f440ce,test/8d704628.php,Password,1,FN (bỏ sót),0.5431,1,assignment,private const PASSWORD = '<VALUE>';
+fc8343f4,test/src/util/026683af.go,UUID,1,FN (bỏ sót),0.5419,1,token,"77 25 252:0 /mnt/disks/vol2 /var/lib/kubelet/pods/<VALUE>/volumes/kubernetes.io~local-volume/local-pv-1fb30a1c rw,relati…"
+fc8343f4,test/src/pkg/client/60fb642a.go,Password,1,FN (bỏ sót),0.5418,1,assignment,"config.Password = ""<VALUE>"""
+fc8343f4,test/pkg/d001c809.go,Key,1,FN (bỏ sót),0.5404,1,assignment,"wantKeyset: `<VALUE>`,"
+fc8343f4,test/pkg/d001c809.go,Key,1,FN (bỏ sót),0.5404,1,assignment,"wantKeyset: `<VALUE>`,"
+fc8343f4,test/pkg/d001c809.go,Key,1,FN (bỏ sót),0.5404,1,assignment,"wantKeyset: `<VALUE>`,"
+fc8343f4,test/pkg/d001c809.go,Key,1,FN (bỏ sót),0.5404,1,assignment,"wantKeyset:      `<VALUE>`,"
+43e1f4ea,test/src/modul/37a088c2.java,Password,1,FN (bỏ sót),0.5374,1,assignment,"private String adminPassword = ""<VALUE>"";"
+fc8343f4,test/src/client/cbf683bc.go,Key,1,FN (bỏ sót),0.5264,1,assignment,"key:  ""<VALUE>"","
+784d78e8,docker/46c9c020,Password,1,FN (bỏ sót),0.5245,1,assignment,"PASS=""<VALUE>"""
+fc8343f4,test/src/util/426e46b9.go,UUID,1,FN (bỏ sót),0.5227,1,token,903 103 8:1 /var/lib/kubelet/pods/<VALUE>/volumes/kubernetes.io~empty-dir/vol2/dir1 /var/lib/kubelet/pods/<VALUE>/volume…
+fc8343f4,test/src/util/426e46b9.go,UUID,1,FN (bỏ sót),0.5227,1,token,902 102 8:1 /var/lib/kubelet/pods/<VALUE>/volumes/kubernetes.io~empty-dir/vol1/dir1 /var/lib/kubelet/pods/<VALUE>/volume…
+d2d68c6f,test/src/sample/resource/lang/app/106c3d5b.j,API:Key,1,FN (bỏ sót),0.5175,1,assignment,"""&media=photos&machine_tag_mode=any&per_page=20&format=json&api_key=<VALUE>""];"
+6ac1fb2d,src/example/90f24111.json,UUID,1,FN (bỏ sót),0.5129,1,assignment,"""KeyArn"": ""arn:aws:kms:us-east-2:111122223333:key/<VALUE>"","
+43e1f4ea,test/src/example/conf/resource/modul/8a248cc4.yaml,Key:Password,1,FN (bỏ sót),0.5113,1,assignment,key_password: <VALUE>
+784d78e8,docs/cluster/dca0818e.md,Password,1,FN (bỏ sót),0.5107,1,assignment,password: <VALUE>
+b6263275,src/9eef4790.properties,Key:Secret,1,FN (bỏ sót),0.5085,1,assignment,# ticket.signing.secretkey=<VALUE>
+6ac1fb2d,src/example/security/63240134.json,Token,1,FN (bỏ sót),0.506,1,assignment,"""NextToken"": ""<VALUE>"","
+6ac1fb2d,src/example/d2557e09.json,Token,1,FN (bỏ sót),0.5058,1,assignment,"""WebIdentityToken"": ""<VALUE>"""
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret:Secret,1,FN (bỏ sót),0.5035,1,assignment,expect(uri.to_s).to eq 'otpauth://totp/alice%40google.com?secret=<VALUE>&digits=8'
+0ce78112,docker/6bc48d10.yml,Password,1,FN (bỏ sót),0.4924,1,assignment,password:  <VALUE>
+43e1f4ea,test/src/example/conf/resource/modul/8a248cc4.yaml,Password,1,FN (bỏ sót),0.4905,1,assignment,truststore_password: <VALUE>
+6ac1fb2d,src/example/30f07a2d.json,UUID,1,FN (bỏ sót),0.4893,1,assignment,"""KmsKeyId"": ""arn:aws:fsx:us-east-1:012345678912:key/<VALUE>"","
+6aae1316,_/3ab46ee2.yml,Token,1,FN (bỏ sót),0.4873,1,assignment,TOKEN+='<VALUE>'
+4bd9eea8,src/resource/app/4088651d.yml,Password,1,FN (bỏ sót),0.4838,1,assignment,#login-password: <VALUE>
+5504e505,fixture/spec/dcf5e142,Token,1,FN (bỏ sót),0.4827,1,assignment,token: <VALUE>
+5504e505,fixture/spec/4b4c548d,Token,1,FN (bỏ sót),0.4827,1,assignment,token: <VALUE>
+5504e505,fixture/spec/dcf5e142,Token,1,FN (bỏ sót),0.4827,1,assignment,token: <VALUE>
+784d78e8,cluster/cfeff289.yaml,Password,1,FN (bỏ sót),0.4805,1,assignment,password: <VALUE>
+784d78e8,docs/cluster/dca0818e.md,Password,1,FN (bỏ sót),0.4805,1,assignment,password: <VALUE>
+f5e5719b,test/internal/9ebaf615.go,Secret,1,FN (bỏ sót),0.4795,1,token,"secret := splitHexString(""<VALUE>"")"
+c41bb134,test/30516eac.hs,Password,1,FN (bỏ sót),0.479,1,assignment,"[json| { ""password"": ""<VALUE>"" } |]"
+43e1f4ea,test/src/example/conf/resource/modul/8a248cc4.yaml,Password,1,FN (bỏ sót),0.4789,1,assignment,# truststore_password: <VALUE>
+b6263275,src/resource/app/b204a7df.properties,Password:Key,1,FN (bỏ sót),0.4768,1,assignment,#server.ssl.key-store-password=<VALUE>
+43e1f4ea,test/src/modul/a49832bc.java,Password,1,FN (bỏ sót),0.4718,1,assignment,"private static final String PASSWORD = ""<VALUE>"";"
+b6263275,src/f31843d1.properties,Key:Password,1,FN (bỏ sót),0.4693,1,assignment,# cas.webflow.keypassword=<VALUE>
+fc8343f4,test/src/util/426e46b9.go,UUID,1,FN (bỏ sót),0.4678,1,token,"818 77 8:40 / /var/lib/kubelet/pods/<VALUE>/volumes/kubernetes.io~gce-pd/vol1 rw,relatime shared:290 - ext4 /dev/sdc rw,…"
+fc8343f4,test/src/util/426e46b9.go,UUID,1,FN (bỏ sót),0.4678,1,token,"819 78 8:48 / /var/lib/kubelet/pods/<VALUE>/volumes/kubernetes.io~gce-pd/vol1 rw,relatime shared:290 - ext4 /dev/sdd rw,…"
+fc8343f4,test/src/util/426e46b9.go,UUID,1,FN (bỏ sót),0.464,1,token,"901 101 8:1 /dir1 /var/lib/kubelet/pods/<VALUE>/volume-subpaths/vol1/subpath1/1 rw,relatime shared:290 - ext4 /dev/sdd r…"
+fc8343f4,test/src/util/426e46b9.go,UUID,1,FN (bỏ sót),0.464,1,token,"900 100 8:48 /dir1 /var/lib/kubelet/pods/<VALUE>/volume-subpaths/vol1/subpath1/0 rw,relatime shared:290 - ext4 /dev/sdd …"
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret:Secret,1,FN (bỏ sót),0.4618,1,assignment,expect(uri.to_s).to eq 'otpauth://totp/Provider1:Alice%20Smith?secret=<VALUE>&issuer=Provider1'
+fc8343f4,test/pkg/kube/96772dcc.go,UUID,1,FN (bỏ sót),0.4587,1,assignment,"checkpointContent: `{""Data"":""{\""kind\"":\""DRACheckpoint\"",\""apiVersion\"":\""checkpoint.dra.kubelet.k8s.io/v1\"",\""ClaimInfo…"
+fc8343f4,test/pkg/kube/96772dcc.go,UUID,1,FN (bỏ sót),0.4587,1,assignment,"checkpointContent: `{""Data"":""{\""kind\"":\""DRACheckpoint\"",\""apiVersion\"":\""checkpoint.dra.kubelet.k8s.io/v0\"",\""ClaimInfo…"
+fc8343f4,test/24738c01.go,Token,1,FN (bỏ sót),0.4438,1,assignment,"token := ""<VALUE>"" // Fake token for testing."
+fc8343f4,test/24738c01.go,Token,1,FN (bỏ sót),0.4438,1,assignment,"token := ""<VALUE>"" // Fake token for testing."
+55aa4858,conf/app/7506d301.conf,Password,1,FN (bỏ sót),0.4427,1,assignment,# http.proxyPassword = <VALUE>
+55aa4858,resource/app/build/8214a561.conf,Password,1,FN (bỏ sót),0.4427,1,assignment,# http.proxyPassword = <VALUE>
+ffea718f,example/10a4ff6a.cs,Password,1,FN (bỏ sót),0.4421,1,assignment,"//    Password = ""<VALUE>"","
+71455799,test/pkg/6dace32a.tfstate,UUID,1,FN (bỏ sót),0.4374,1,assignment,"""target_key_arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+71455799,test/pkg/6dace32a.tfstate,UUID,1,FN (bỏ sót),0.4374,1,assignment,"""target_key_arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+71455799,test/pkg/6c3ee8a9.json,UUID,1,FN (bỏ sót),0.4374,1,assignment,"""target_key_arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+71455799,test/pkg/641033fd.json,UUID,1,FN (bỏ sót),0.4374,1,assignment,"""target_key_arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+71455799,test/pkg/641033fd.json,UUID,1,FN (bỏ sót),0.4374,1,assignment,"""target_key_arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+71455799,test/pkg/641033fd.json,UUID,1,FN (bỏ sót),0.4374,1,assignment,"""target_key_arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+71455799,test/pkg/6c3ee8a9.json,UUID,1,FN (bỏ sót),0.4374,1,assignment,"""target_key_arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+71455799,test/pkg/6dace32a.tfstate,UUID,1,FN (bỏ sót),0.4374,1,assignment,"""target_key_arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+71455799,test/pkg/6c3ee8a9.json,UUID,1,FN (bỏ sót),0.4374,1,assignment,"""target_key_arn"": ""arn:aws:kms:eu-west-3:047081014315:key/<VALUE>"","
+fc8343f4,_/35c41f50.md,UUID,1,FN (bỏ sót),0.4366,1,token,"* I0109 11:17:59.430113       1 vsphere.go:1334] The canonical volume path for the newly created vSphere volume is ""[vsa…"
+fc8343f4,test/0c4b4dbd.go,Secret,1,FN (bỏ sót),0.4364,1,assignment,"oldSecretVal = ""<VALUE>"""
+b6263275,src/f31843d1.properties,Password:Key,1,FN (bỏ sót),0.4313,1,assignment,# cas.webflow.keystore.password=<VALUE>
+43e1f4ea,test/src/example/conf/resource/modul/8a248cc4.yaml,Key:Password,1,FN (bỏ sót),0.43,1,assignment,keystore_password: <VALUE>
+43e1f4ea,test/src/example/conf/resource/modul/8a248cc4.yaml,Key:Password,1,FN (bỏ sót),0.43,1,assignment,keystore_password: <VALUE>
+43e1f4ea,test/src/example/conf/resource/modul/8a248cc4.yaml,Key:Password,1,FN (bỏ sót),0.43,1,assignment,keystore_password: <VALUE>
+b76321b2,docker/e45e45ba.yml,Password,1,FN (bỏ sót),0.4292,1,assignment,MYSQL_ALLOW_EMPTY_PASSWORD: <VALUE>
+fdbe07ac,vendor/fa3932ec.yml,Password,1,FN (bỏ sót),0.4237,1,assignment,- docker run -d -p 127.0.0.1:3307:3306 --name mysqld -e MYSQL_DATABASE=gotest -e MYSQL_USER=gotest -e MYSQL_PASSWORD=<VA…
+fdbe07ac,vendor/979c6430.yml,Password,1,FN (bỏ sót),0.4237,1,assignment,- docker run -d -p 127.0.0.1:3307:3306 --name mysqld -e MYSQL_DATABASE=gotest -e MYSQL_USER=gotest -e MYSQL_PASSWORD=<VA…
+fdbe07ac,vendor/979c6430.yml,Password,1,FN (bỏ sót),0.4237,1,assignment,- docker run -d -p 127.0.0.1:3307:3306 --name mysqld -e MYSQL_DATABASE=gotest -e MYSQL_USER=gotest -e MYSQL_PASSWORD=<VA…
+fdbe07ac,vendor/979c6430.yml,Password,1,FN (bỏ sót),0.4237,1,assignment,- docker run -d -p 127.0.0.1:3307:3306 --name mysqld -e MYSQL_DATABASE=gotest -e MYSQL_USER=gotest -e MYSQL_PASSWORD=<VA…
+fdbe07ac,vendor/979c6430.yml,Password,1,FN (bỏ sót),0.4237,1,assignment,- docker run -d -p 127.0.0.1:3307:3306 --name mysqld -e MYSQL_DATABASE=gotest -e MYSQL_USER=gotest -e MYSQL_PASSWORD=<VA…
+fdbe07ac,vendor/fa3932ec.yml,Password,1,FN (bỏ sót),0.4237,1,assignment,- docker run -d -p 127.0.0.1:3307:3306 --name mysqld -e MYSQL_DATABASE=gotest -e MYSQL_USER=gotest -e MYSQL_PASSWORD=<VA…
+fdbe07ac,vendor/fa3932ec.yml,Password,1,FN (bỏ sót),0.4237,1,assignment,- docker run -d -p 127.0.0.1:3307:3306 --name mysqld -e MYSQL_DATABASE=gotest -e MYSQL_USER=gotest -e MYSQL_PASSWORD=<VA…
+fdbe07ac,vendor/fa3932ec.yml,Password,1,FN (bỏ sót),0.4237,1,assignment,- docker run -d -p 127.0.0.1:3307:3306 --name mysqld -e MYSQL_DATABASE=gotest -e MYSQL_USER=gotest -e MYSQL_PASSWORD=<VA…
+c41bb134,test/fixture/e9d57348.sql,Auth:Secret,1,FN (bỏ sót),0.4144,1,regex,ALTER ROLE other_authenticator SET pgrst.jwt_secret = '<VALUE>';
+6ac1fb2d,src/example/90f24111.json,UUID,1,FN (bỏ sót),0.4044,1,assignment,"""KeyArn"": ""arn:aws:kms:us-east-2:111122223333:key/<VALUE>"","
+4f40bf46,app/34c598c9.json,Firebase Domain,1,FN (bỏ sót),0.3999,1,assignment,"""firebase_url"": ""https://<VALUE>"","
+a8bdca79,test/src/util/1a5f2491.java,Auth:Nonce,1,FN (bỏ sót),0.3986,1,token,"assertEquals(""OAuth oauth_nonce=\""<VALUE>\"", oauth_signature=\""%2BL5Jq%2FTaKubge04cWw%2B4yfjFlaU%3D\"", oauth_callback=\""…"
+b88a4e51,setting/37a6d23b.py,Password,1,FN (bỏ sót),0.3965,1,assignment,INCEPTION_REMOTE_BACKUP_PASSWORD = '<VALUE>'
+0ce78112,docker/e4acf921.yml,Password,1,FN (bỏ sót),0.3949,1,assignment,- POSTGRES_PASSWORD=<VALUE>
+6ac1fb2d,src/example/90f24111.json,UUID,1,FN (bỏ sót),0.3935,1,assignment,"""KeyArn"": ""arn:aws:kms:us-east-2:111122223333:key/<VALUE>"","
+df70e863,test/pkg/384d8831.go,Auth:Token,1,FN (bỏ sót),0.3929,1,assignment,oauth_token: <VALUE>
+df70e863,test/pkg/384d8831.go,Auth:Token,1,FN (bỏ sót),0.3929,1,assignment,oauth_token: <VALUE>
+df70e863,test/pkg/384d8831.go,Auth:Token,1,FN (bỏ sót),0.3929,1,assignment,oauth_token: <VALUE>
+df70e863,test/pkg/384d8831.go,Auth:Token,1,FN (bỏ sót),0.3929,1,assignment,oauth_token: <VALUE>
+df70e863,test/pkg/384d8831.go,Auth:Token,1,FN (bỏ sót),0.3929,1,assignment,oauth_token: <VALUE>
+df70e863,test/pkg/384d8831.go,Auth:Token,1,FN (bỏ sót),0.3929,1,assignment,oauth_token: <VALUE>
+df70e863,test/pkg/384d8831.go,Auth:Token,1,FN (bỏ sót),0.3929,1,assignment,oauth_token: <VALUE>
+df70e863,test/pkg/384d8831.go,Auth:Token,1,FN (bỏ sót),0.3929,1,assignment,oauth_token: <VALUE>
+df70e863,test/pkg/384d8831.go,Auth:Token,1,FN (bỏ sót),0.3929,1,assignment,oauth_token: <VALUE>
+df70e863,test/pkg/384d8831.go,Auth:Token,1,FN (bỏ sót),0.3929,1,assignment,oauth_token: <VALUE>
+df70e863,test/pkg/384d8831.go,Auth:Token,1,FN (bỏ sót),0.3929,1,assignment,oauth_token: <VALUE>
+a8bdca79,test/src/util/1a5f2491.java,Auth:Nonce,1,FN (bỏ sót),0.3889,1,token,"assertEquals(""OAuth oauth_verifier=\""<VALUE>\"", oauth_nonce=\""<VALUE>\"", oauth_signature=\""9i0lmWgvphtkl2KcCO9VyZ3K2%2F0…"
+a8bdca79,test/src/util/1a5f2491.java,Auth:Nonce,1,FN (bỏ sót),0.3886,1,token,"assertEquals(""OAuth oauth_nonce=\""<VALUE>\"", oauth_signature=\""yHHq2J1W5QLAO8gGipnY1V%2Bzxqk%3D\"", oauth_token=\""<VALUE>…"
+fc8343f4,test/src/conf/rest/client/a9119ede.go,Password,1,FN (bỏ sót),0.3883,1,assignment,"Password:    ""<VALUE>"","
+fc8343f4,test/src/conf/rest/client/a9119ede.go,Password,1,FN (bỏ sót),0.3883,1,assignment,"Password:    ""<VALUE>"","
+cfdcc4f3,_/c805e326.yml,Password,1,FN (bỏ sót),0.3872,1,assignment,"MYSQL_PASSWORD: ""<VALUE>"""
+fc8343f4,test/59ac16d4.go,UUID,1,FN (bỏ sót),0.3812,1,token,//	/var/lib/kubelet/pods/<VALUE>/volumes/kubernetes.io~secret/default-token-rphdt
+c41bb134,test/fixture/e9d57348.sql,Auth:Secret,1,FN (bỏ sót),0.3766,1,regex,ALTER ROLE postgrest_test_authenticator SET pgrst.jwt_secret = '<VALUE>';
+6aae1316,lib/spec/f43bde42.rb,Token,1,FN (bỏ sót),0.3682,1,assignment,"expect(url).to eq(""https://gitlab.com/api/v4/projects/1/repository/files/Dangerfile/raw?ref=master&private_token=<VALUE>…"
+6aae1316,lib/spec/f43bde42.rb,Token,1,FN (bỏ sót),0.3682,1,assignment,"expect(url).to eq(""https://gitlab.com/api/v4/projects/1/repository/files/Dangerfile/raw?ref=master&private_token=<VALUE>…"
+fc8343f4,test/src/pkg/api/server/cea53d7f.go,Secret,1,FN (bỏ sót),0.3672,1,assignment,"in:   apiserver.Key{Name: ""foo"", Secret: ""<VALUE>""},"
+fdbe07ac,test/vendor/285a035f.go,Key,1,FN (bỏ sót),0.3633,1,assignment,"EncryptionKey: ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,1,FN (bỏ sót),0.3626,1,assignment,"""KeyArn"": ""arn:aws:kms:us-east-2:111122223333:key/<VALUE>"","
+cfdcc4f3,_/c805e326.yml,Password,1,FN (bỏ sót),0.3542,1,assignment,"MYSQL_ROOT_PASSWORD: ""<VALUE>"""
+f5e5719b,test/internal/a8ac38a1.go,Token,1,FN (bỏ sót),0.3512,1,assignment,"Expect(p.String()).To(Equal(""&wire.TransportParameters{OriginalDestinationConnectionID: deadbeef, InitialSourceConnectio…"
+6ac1fb2d,src/example/90f24111.json,UUID,1,FN (bỏ sót),0.3392,1,assignment,"""KeyArn"": ""arn:aws:kms:us-east-2:111122223333:key/<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,1,FN (bỏ sót),0.3392,1,assignment,"""KeyArn"": ""arn:aws:kms:us-east-2:111122223333:key/<VALUE>"","
+6aae1316,lib/spec/f43bde42.rb,Token,1,FN (bỏ sót),0.3284,1,assignment,"expect(url).to eq(""https://gitlab.com/api/v4/projects/1/repository/files/path%2FDangerfile/raw?ref=develop&private_token…"
+f5e5719b,test/internal/77ef818c.go,Token,1,FN (bỏ sót),0.3264,1,assignment,"Expect(buf.String()).To(ContainSubstring(""\t<- &wire.NewConnectionIDFrame{SequenceNumber: 42, ConnectionID: deadbeef, St…"
+6ac1fb2d,src/example/d2557e09.json,Token,1,FN (bỏ sót),0.3263,1,assignment,"""SessionToken"": ""<VALUE>"""
+b6263275,src/9eef4790.properties,Key,1,FN (bỏ sót),0.3212,1,assignment,webflow.encryption.key=<VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/b7fa2191.yaml,Secret,1,FN (bỏ sót),0.3171,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/98f18019.yaml,Secret,1,FN (bỏ sót),0.3171,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/98f18019.yaml,Secret,1,FN (bỏ sót),0.3171,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/secret/pkg/api/opt/server/aa6e1ad7.yaml,Secret,1,FN (bỏ sót),0.3171,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/secret/pkg/api/opt/server/aa6e1ad7.yaml,Secret,1,FN (bỏ sót),0.3171,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/dea86a23.yaml,Secret,1,FN (bỏ sót),0.3171,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/dea86a23.yaml,Secret,1,FN (bỏ sót),0.3171,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/b7fa2155.yaml,Secret,1,FN (bỏ sót),0.3171,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/b7fa2155.yaml,Secret,1,FN (bỏ sót),0.3171,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/214d6b90.yaml,Secret,1,FN (bỏ sót),0.3171,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/214d6b90.yaml,Secret,1,FN (bỏ sót),0.3171,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/6367a50f.yaml,Secret,1,FN (bỏ sót),0.3171,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/6367a50f.yaml,Secret,1,FN (bỏ sót),0.3171,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/bb9e4104.yaml,Secret,1,FN (bỏ sót),0.3171,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/bb9e4104.yaml,Secret,1,FN (bỏ sót),0.3171,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/b7fa2191.yaml,Secret,1,FN (bỏ sót),0.3171,1,assignment,secret: <VALUE>
+fc8343f4,test/src/util/426e46b9.go,UUID,1,FN (bỏ sót),0.3162,1,token,"134 23 0:58 / /var/lib/kubelet/pods/<VALUE>/volumes/kubernetes.io~nfs/nfs1 rw,relatime shared:89 - nfs4 172.18.4.223:/sr…"
+8bc560cd,lib/spec/451af7c5.rb,Secret:OTP / 2FA Secret,1,FN (bỏ sót),0.3159,1,assignment,expect(uri.to_s).to eq'otpauth://totp/ACME%20Co:john.doe%40email.com?secret=<VALUE>&issuer=ACME%20Co&algorithm=SHA512&di…
+c41bb134,test/21b750a7.hs,JSON Web Token,1,FN (bỏ sót),0.3148,1,token,"let auth = authHeaderJWT ""<VALUE>"""
+c41bb134,test/21b750a7.hs,JSON Web Token,1,FN (bỏ sót),0.3148,1,token,"let auth = authHeaderJWT ""<VALUE>"" in"
+c41bb134,test/21b750a7.hs,JSON Web Token,1,FN (bỏ sót),0.3148,1,token,"let auth = authHeaderJWT ""<VALUE>"" in"
+c41bb134,test/21b750a7.hs,JSON Web Token,1,FN (bỏ sót),0.3148,1,token,"let auth = authHeaderJWT ""<VALUE>"" in"
+8c3c80e8,_/6b688a3f.lua,Secret,1,FN (bỏ sót),0.3138,1,assignment,"--	component_secret = ""<VALUE>"""
+c2eb9e71,template/fabf1c08.html,Password,1,FN (bỏ sót),0.3129,1,assignment,"curl -X POST -d ""email=new_user@mydomail.com"" -d ""password=<VALUE>"" https://{{hostname}}/admin/mail/users/add"
+a8bdca79,_/f94e9c95.md,Token,1,FN (bỏ sót),0.3117,1,assignment,"Note, that since [v1.14.0](https://gitee.com/yadong.zhang/JustAuth/releases/v1.14.0) JustAuth has been integrated by def…"
+6a132a15,test/5f9c3c9a.js,Password,1,FN (bỏ sót),0.307,1,assignment,"password: '<VALUE>',"
+fc8343f4,test/src/rest/client/2e9a5251.go,Password,1,FN (bỏ sót),0.3069,1,assignment,"Password: ""<VALUE>"","
+fc8343f4,test/src/rest/client/2e9a5251.go,Password,1,FN (bỏ sót),0.3069,1,assignment,"Password: ""<VALUE>"","
+fc8343f4,test/src/rest/client/2e9a5251.go,Password,1,FN (bỏ sót),0.3069,1,assignment,"Password: ""<VALUE>"","
+fc8343f4,test/src/rest/client/2e9a5251.go,Password,1,FN (bỏ sót),0.3069,1,assignment,"Password: ""<VALUE>"","
+fc8343f4,test/src/rest/client/2e9a5251.go,Password,1,FN (bỏ sót),0.3069,1,assignment,"Password: ""<VALUE>"","
+cfdcc4f3,_/f91dce9f.yml,Password,1,FN (bỏ sót),0.305,1,regex,"nextcloud_sql_root_password: ""<VALUE>"""
+6ac1fb2d,src/example/d2557e09.json,Token,1,FN (bỏ sót),0.3043,1,assignment,"""SessionToken"": ""<VALUE>"""
+5504e505,spec/82f3200a.rb,Secret,1,FN (bỏ sót),0.3015,1,assignment,"'secret' => '<VALUE>',"
+5504e505,spec/82f3200a.rb,Secret,1,FN (bỏ sót),0.3015,1,assignment,"'secret' => '<VALUE>',"
+6aae1316,lib/spec/f43bde42.rb,Token,1,FN (bỏ sót),0.2994,1,assignment,"expect(url).to eq(""https://gitlab.com/api/v4/projects/group%2Fsecret_project/repository/files/Dangerfile/raw?ref=master&…"
+fc8343f4,test/src/util/426e46b9.go,UUID,1,FN (bỏ sót),0.2986,1,token,"188 24 0:58 / /var/lib/kubelet/pods/<VALUE>/volume-subpaths/nfs1/subpath1/0 rw,relatime shared:89 - nfs4 172.18.4.223:/s…"
+fc8343f4,test/pkg/kube/96772dcc.go,UUID,1,FN (bỏ sót),0.2971,1,assignment,"expectedCheckpointContent: `{""Data"":""{\""kind\"":\""DRACheckpoint\"",\""apiVersion\"":\""checkpoint.dra.kubelet.k8s.io/v1\"",\""C…"
+fc8343f4,test/pkg/kube/96772dcc.go,UUID,1,FN (bỏ sót),0.2971,1,assignment,"checkpointContent: `{""Data"":""{\""kind\"":\""DRACheckpoint\"",\""apiVersion\"":\""checkpoint.dra.kubelet.k8s.io/v1\"",\""Entries\""…"
+fc8343f4,test/pkg/kube/96772dcc.go,UUID,1,FN (bỏ sót),0.2971,1,assignment,"checkpointContent: `{""Data"":""{\""kind\"":\""DRACheckpoint\"",\""apiVersion\"":\""checkpoint.dra.kubelet.k8s.io/v1\"",\""ClaimInfo…"
+43e1f4ea,test/src/conf/resource/c0b5ffb3.json,Auth,1,FN (bỏ sót),0.2883,1,assignment,"""auth"": ""<VALUE>"""
+43e1f4ea,test/src/conf/resource/7aef3c2b.json,Auth,1,FN (bỏ sót),0.2883,1,assignment,"""auth"": ""<VALUE>"""
+b6263275,src/64c83f9f.java,Key,1,FN (bỏ sót),0.2874,1,assignment,"String aesKey = ""<VALUE>"";"
+b6263275,src/2483a0a8.java,Key,1,FN (bỏ sót),0.2874,1,assignment,"String aesKey = ""<VALUE>"";"
+b6263275,src/2a92f882.java,Key,1,FN (bỏ sót),0.2874,1,assignment,"String aesKey = ""<VALUE>"";"
+b6263275,src/9a2542c8.java,Key,1,FN (bỏ sót),0.2874,1,assignment,"String aesKey = ""<VALUE>"";"
+f5e5719b,test/9d9c3767.go,Token,1,FN (bỏ sót),0.287,1,assignment,"""stateless_reset_token"": ""<VALUE>"","
+fc8343f4,test/pkg/kube/96772dcc.go,UUID,1,FN (bỏ sót),0.2829,1,assignment,"checkpointContent: `{""Data"":""{\""kind\"":\""DRACheckpoint\"",\""apiVersion\"":\""checkpoint.dra.kubelet.k8s.io/v1\"",\""ClaimInfo…"
+fc8343f4,test/pkg/kube/96772dcc.go,UUID,1,FN (bỏ sót),0.2829,1,assignment,"expectedCheckpointContent: `{""Data"":""{\""kind\"":\""DRACheckpoint\"",\""apiVersion\"":\""checkpoint.dra.kubelet.k8s.io/v1\"",\""C…"
+b82c1b9d,internal/2950491b.go,Password,1,FN (bỏ sót),0.2791,1,assignment,"Password:     <VALUE>,"
+6ac1fb2d,test/ef382249.php,Secret,1,FN (bỏ sót),0.2784,1,assignment,"""clientSecret"" => ""<VALUE>"","
+6ac1fb2d,test/ef382249.php,Secret,1,FN (bỏ sót),0.2784,1,assignment,"""clientSecret"" => ""<VALUE>"","
+fdbe07ac,doc/94dfa401.md,Password,1,FN (bỏ sót),0.2764,1,assignment,"--<VALUE>=""<VALUE>"" \"
+fc8343f4,test/conf/kube/951ced58.go,Auth,1,FN (bỏ sót),0.2745,1,assignment,"- ""Authorization: <VALUE>"""
+680ef0c1,test/client/0402e6b2.go,API:Password,1,FN (bỏ sót),0.2714,1,assignment,"clientConfig.Net.SASL.GSSAPI.Password = ""<VALUE>"""
+680ef0c1,test/client/0402e6b2.go,API:Password,1,FN (bỏ sót),0.2714,1,assignment,"clientConfig.Net.SASL.GSSAPI.Password = ""<VALUE>"""
+6aae1316,lib/spec/7add020c.rb,Token,1,FN (bỏ sót),0.2702,1,assignment,"download_url_custom = ""https://gitlab.com/api/v4/projects/1/repository/files/path%2Fto%2FDangerfile/raw?private_token=<V…"
+fc8343f4,test/pkg/kube/96772dcc.go,UUID,1,FN (bỏ sót),0.2685,1,assignment,"checkpointContent: `{""Data"":""{\""kind\"":\""DRACheckpoint\"",\""apiVersion\"":\""checkpoint.dra.kubelet.k8s.io/v1\"",\""ClaimInfo…"
+fc8343f4,test/pkg/kube/96772dcc.go,UUID,1,FN (bỏ sót),0.2685,1,assignment,"expectedCheckpointContent: `{""Data"":""{\""kind\"":\""DRACheckpoint\"",\""apiVersion\"":\""checkpoint.dra.kubelet.k8s.io/v1\"",\""C…"
+cfdcc4f3,_/c805e326.yml,Password,1,FN (bỏ sót),0.2614,1,assignment,"DB_PASSWD: ""<VALUE>"""
+fc8343f4,test/src/conf/secret/pkg/api/opt/server/aa6e1ad7.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/dea86a23.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/dea86a23.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/secret/5e347550.go,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/bb9e4104.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/6367a50f.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/214d6b90.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/214d6b90.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/b7fa2155.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/secret/pkg/api/opt/server/aa6e1ad7.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/858d7960.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/util/b35209d3.go,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/98f18019.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/util/b35209d3.go,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/98f18019.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/b7fa2191.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/bb9e4104.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/cf16f4f8.go,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/b7fa2191.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/secret/5e347550.go,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/c9a5e69c.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/b7fa2155.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+fc8343f4,test/src/conf/pkg/api/opt/server/6367a50f.yaml,Secret,1,FN (bỏ sót),0.259,1,assignment,secret: <VALUE>
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret:Secret,1,FN (bỏ sót),0.2583,1,assignment,expect(uri.to_s).to eq 'otpauth://totp/Example:alice%40google.com?secret=<VALUE>&issuer=Example'
+fc8343f4,api/kube/app/14126f76.go,Key,1,FN (bỏ sót),0.255,1,assignment,"//	certificateKey: ""<VALUE>"""
+fc8343f4,api/kube/app/5c925db2.go,Key,1,FN (bỏ sót),0.255,1,assignment,"//	certificateKey: ""<VALUE>"""
+cfdcc4f3,_/dec4b5eb.yml,URL Credentials,1,FN (bỏ sót),0.2538,1,url,"DATABASE_URL: ""postgres://miniflux:<VALUE>@db/miniflux?sslmode=disable"""
+0ce78112,_/b3356305.md,Password,1,FN (bỏ sót),0.2506,1,assignment,docker run --network haknet --name msfdb -e POSTGRES_PASSWORD=<VALUE> -d postgres
+0ce78112,docker/2b56a3f9.md,Password,1,FN (bỏ sót),0.2506,1,assignment,docker run --network haknet --name msfdb -e POSTGRES_PASSWORD=<VALUE> -d postgres
+0ce78112,docker/2b56a3f9.md,Password,1,FN (bỏ sót),0.2506,1,assignment,docker run --network haknet --name msfdb -e POSTGRES_PASSWORD=<VALUE> -d postgres
+fc8343f4,test/pkg/bc8a0587.go,Key,1,FN (bỏ sót),0.2497,1,assignment,"key:       ""<VALUE>"","
+fc8343f4,test/pkg/bc8a0587.go,Key,1,FN (bỏ sót),0.2497,1,assignment,"key:       ""<VALUE>"","
+fc8343f4,test/pkg/bc8a0587.go,Key,1,FN (bỏ sót),0.2497,1,assignment,"key:       ""<VALUE>"","
+49b08818,fixture/python/17c30e05.py,Key,1,FN (bỏ sót),0.2492,1,assignment,"'cadataKey': '<VALUE>',"
+49b08818,fixture/24013877.r,Key,1,FN (bỏ sót),0.2492,1,assignment,"'cadataKey' = '<VALUE>',"
+fc8343f4,src/pkg/api/server/55dffdf4.go,Secret,1,FN (bỏ sót),0.249,1,assignment,secret: <VALUE>
+fc8343f4,src/pkg/api/server/50bae975.go,Secret,1,FN (bỏ sót),0.249,1,assignment,secret: <VALUE>
+fc8343f4,test/src/pkg/kube/52a9cfae.go,UUID,1,FN (bỏ sót),0.2456,1,assignment,"testJSON := `'{""kind"":""SerializedReference"",""apiVersion"":""v1"",""reference"":{""kind"":""ReplicationController"",""namespace"":""d…"
+4bd9eea8,test/src/resource/app/abb8cb7f.yml,Password,1,FN (bỏ sót),0.2388,1,assignment,password: <VALUE>
+43e1f4ea,docs/c3312677.html,Token,1,FN (bỏ sót),0.2314,1,assignment,<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon=…
+4bd9eea8,src/resource/app/4088651d.yml,Password,1,FN (bỏ sót),0.23,1,assignment,password: <VALUE>
+fc8343f4,test/conf/kube/951ced58.go,Auth,1,FN (bỏ sót),0.2239,1,assignment,"- ""Authorization: <VALUE>"""
+6ac1fb2d,src/example/d2557e09.json,Token,1,FN (bỏ sót),0.2231,1,assignment,"""SessionToken"": ""<VALUE>"""
+6ac1fb2d,src/example/d2557e09.json,Token,1,FN (bỏ sót),0.2231,1,assignment,"""SessionToken"": ""<VALUE>"""
+6ac1fb2d,src/example/affa5301.php,Token,1,FN (bỏ sót),0.218,1,assignment,"return [ 'version' => '1.0', 'examples' => [ 'DescribeServices' => [ [ 'input' => [ 'FormatVersion' => 'aws_v1', 'MaxRes…"
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret:Secret,1,FN (bỏ sót),0.2177,1,assignment,expect(uri.to_s).to eq 'otpauth://totp/Big_Corporation:alice%40bigco.com?secret=<VALUE>&issuer=Big_Corporation'
+ffea718f,example/10a4ff6a.cs,Password,1,FN (bỏ sót),0.2093,1,assignment,"//proxyServer.CertificateManager.<VALUE> = ""<VALUE>"";"
+fc8343f4,_/549522f6.md,UUID,1,FN (bỏ sót),0.2085,1,token,* Node's providerID will now follow the Azure resource ID format (`azure:///subscriptions/<id>/resourceGroups/<rg>/provi…
+0064e882,test/d841edb7.cs,Password,1,FN (bỏ sót),0.2068,1,assignment,"private const string CertificatePassword = ""<VALUE>"";"
+cfdcc4f3,_/f91dce9f.yml,Password,1,FN (bỏ sót),0.2016,1,assignment,"nextcloud_sql_password: ""<VALUE>"""
+680ef0c1,test/1914ca3b.go,API:Password,1,FN (bỏ sót),0.1898,1,assignment,"conf.Net.SASL.GSSAPI.Password = ""<VALUE>"""
+49b08818,fixture/4625057a.txt,Password:Auth,1,FN (bỏ sót),0.1855,1,assignment,"curl -s 'https://cmdb.litop.local/webservices/rest.php' -d 'version=1.2' -d ""auth_user=fdgxf"" -d ""auth_pwd=<VALUE>"" -d '…"
+fc8343f4,test/src/pkg/api/server/e2a26d16.go,Key,1,FN (bỏ sót),0.1812,1,assignment,"keyWithoutAuds := ""<VALUE>"""
+fc8343f4,test/src/util/426e46b9.go,UUID,1,FN (bỏ sót),0.1777,1,token,"347 60 0:71 / /var/lib/kubelet/pods/<VALUE>/volumes/kubernetes.io~nfs/vol2 rw,relatime shared:170 - nfs 172.17.0.3:/expo…"
+b82c1b9d,conf/fixture/build/0dfb6fbd.yml,URL Credentials,1,FN (bỏ sót),0.1748,1,token,"url: {{envOr ""DATABASE_URL"" ""<VALUE>://<VALUE>:<VALUE>@127.0.0.1:<VALUE>?sslmode=disable""}}"
+fc8343f4,test/4d723f8f,Key,1,FN (bỏ sót),0.1623,1,assignment,key = <VALUE>
+fdbe07ac,test/vendor/285a035f.go,Key,1,FN (bỏ sót),0.1617,1,assignment,"EncryptionKey: ""<VALUE>"","
+fc8343f4,test/src/conf/pkg/kube/9376ca88.go,Password,1,FN (bỏ sót),0.1604,1,assignment,password: <VALUE>
+fc8343f4,test/src/conf/pkg/kube/9376ca88.go,Password,1,FN (bỏ sót),0.1604,1,assignment,password: <VALUE>
+fc8343f4,test/src/conf/pkg/kube/9376ca88.go,Password,1,FN (bỏ sót),0.1604,1,assignment,password: <VALUE>
+fc8343f4,test/src/conf/pkg/kube/9376ca88.go,Password,1,FN (bỏ sót),0.1604,1,assignment,password: <VALUE>
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret,1,FN (bỏ sót),0.1575,1,assignment,"otp = ROTP::TOTP.new('<VALUE>', digest: '<VALUE>')"
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret,1,FN (bỏ sót),0.1575,1,assignment,"otp = ROTP::TOTP.new('<VALUE>', digest: '<VALUE>')"
+6ac1fb2d,src/example/d2557e09.json,Token,1,FN (bỏ sót),0.1488,1,assignment,"""SessionToken"": ""<VALUE>"""
+49b08818,fixture/100a3d7b.yml,Password,1,FN (bỏ sót),0.1439,1,assignment,url_<VALUE>: <VALUE>
+fc8343f4,test/src/conf/pkg/kube/9376ca88.go,Key,1,FN (bỏ sót),0.1436,1,assignment,client-key-data: <VALUE>
+fc8343f4,test/src/conf/pkg/kube/9376ca88.go,Key,1,FN (bỏ sót),0.1436,1,assignment,client-key-data: <VALUE>
+fdbe07ac,vendor/fa3932ec.yml,SQL Password,1,FN (bỏ sót),0.141,1,assignment,"- mysql -uroot -e 'CREATE USER gotest IDENTIFIED BY ""<VALUE>""'"
+fdbe07ac,vendor/979c6430.yml,SQL Password,1,FN (bỏ sót),0.141,1,assignment,"- mysql -uroot -e 'CREATE USER gotest IDENTIFIED BY ""<VALUE>""'"
+fc8343f4,lib/etc/cb1b0cba.sh,Key,1,FN (bỏ sót),0.1407,1,assignment,"curl -fs -X POST ""${KUBE_INTEGRATION_ETCD_URL}/v3/kv/put"" -d '{""key"": ""<VALUE>"", ""value"": """"}'"
+c41bb134,test/21b750a7.hs,JSON Web Token,1,FN (bỏ sót),0.14,1,token,"let auth = authHeaderJWT ""<VALUE>"" in"
+c41bb134,test/21b750a7.hs,JSON Web Token,1,FN (bỏ sót),0.14,1,token,"let auth = authHeaderJWT ""<VALUE>"" in"
+6aae1316,lib/spec/f43bde42.rb,Token,1,FN (bỏ sót),0.1368,1,assignment,":headers => {'Accept'=>'application/json', 'Accept-Encoding'=>'gzip;q=1.0,deflate;q=0.6,identity;q=0.3', 'Content-Type'=…"
+680ef0c1,test/1914ca3b.go,Password,1,FN (bỏ sót),0.1356,1,assignment,"conf.Net.SASL.Password = ""<VALUE>"""
+680ef0c1,test/1914ca3b.go,Password,1,FN (bỏ sót),0.1356,1,assignment,"conf.Net.SASL.Password = ""<VALUE>"""
+680ef0c1,test/1914ca3b.go,Token,1,FN (bỏ sót),0.1342,1,regex,"tokProvider:          newTokenProvider(&AccessToken{Token: ""<VALUE>""}, ErrTokenFailure),"
+5f75c372,test/example/38773716.go,Password,1,FN (bỏ sót),0.1315,1,assignment,"<VALUE> := ""<VALUE>"""
+a5c3685e,spec/fe4d8de1.rb,Password,1,FN (bỏ sót),0.1315,1,assignment,CLOUDFOUNDRY_PASSWORD: '<VALUE>'
+c41bb134,test/21b750a7.hs,JSON Web Token,1,FN (bỏ sót),0.1256,1,token,"let auth = authHeaderJWT ""<VALUE>"""
+c41bb134,test/21b750a7.hs,JSON Web Token,1,FN (bỏ sót),0.1256,1,token,"let auth = authHeaderJWT ""<VALUE>"""
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret,1,FN (bỏ sót),0.1215,1,assignment,"otp = ROTP::TOTP.new('<VALUE>', issuer: '<VALUE>')"
+b82c1b9d,conf/fixture/build/0dfb6fbd.yml,URL Credentials,1,FN (bỏ sót),0.1193,1,url,"url: {{envOr ""TEST_DATABASE_URL"" ""<VALUE>://<VALUE>:<VALUE>@127.0.0.1:5432/coke_test?sslmode=disable""}}"
+5f75c372,example/04a02b14.tf,Password,1,FN (bỏ sót),0.1172,1,assignment,"<VALUE> = ""<VALUE>"""
+71455799,_/b3356305.md,Token,1,FN (bỏ sót),0.1168,1,assignment,"<img src=""https://codecov.io/gh/cloudskiff/driftctl/branch/main/graph/badge.svg?token=<VALUE>""/>"
+c41bb134,test/b155aa73.hs,JSON Web Token,1,FN (bỏ sót),0.1143,1,token,"request methodPost ""/rpc/get_guc_value"" [authHeaderJWT ""<VALUE>""]"
+49b08818,fixture/f12dd9ee.txt,Password,1,FN (bỏ sót),0.1101,1,assignment,curl -X POST -F 'username=davidwalsh' -F 'password=<VALUE>' http://domain.tld/post-to-me.php
+6ac1fb2d,src/example/41a32939.json,Key:Product Activation Key,1,FN (bỏ sót),0.1096,1,assignment,"""ActivationKey"": ""<VALUE>"","
+6ac1fb2d,src/example/90f24111.json,UUID,1,FN (bỏ sót),0.1077,1,assignment,"""KeyArn"": ""arn:aws:kms:us-east-2:111122223333:key/<VALUE>"","
+b82c1b9d,docker/14fa99bf.build,SQL Password,1,FN (bỏ sót),0.1018,1,assignment,"su -c ""psql -c \""ALTER USER <VALUE>  WITH PASSWORD '<VALUE>';\"""" - <VALUE>"
+fc8343f4,test/src/pkg/api/server/e77bcab2.go,Token,1,FN (bỏ sót),0.1002,1,assignment,"token: ""<VALUE>"","
+fc8343f4,test/src/pkg/api/server/e77bcab2.go,Token,1,FN (bỏ sót),0.1002,1,assignment,"token: ""<VALUE>"","
+fc8343f4,test/src/pkg/api/server/348a3e28.go,Token,1,FN (bỏ sót),0.1002,1,assignment,"token: ""<VALUE>"","
+fc8343f4,test/src/pkg/api/server/348a3e28.go,Token,1,FN (bỏ sót),0.1002,1,assignment,"token: ""<VALUE>"","
+fc8343f4,test/src/pkg/api/server/e77bcab2.go,Token,1,FN (bỏ sót),0.1002,1,assignment,"token: ""<VALUE>"","
+fc8343f4,test/src/pkg/api/server/e77bcab2.go,Token,1,FN (bỏ sót),0.1002,1,assignment,"token: ""<VALUE>"","
+fc8343f4,test/src/pkg/api/server/348a3e28.go,Token,1,FN (bỏ sót),0.1002,1,assignment,"token: ""<VALUE>"","
+fc8343f4,test/src/pkg/api/server/348a3e28.go,Token,1,FN (bỏ sót),0.1002,1,assignment,"token: ""<VALUE>"","
+df70e863,test/pkg/1a7980f0.go,Password,1,FN (bỏ sót),0.1001,1,assignment,password=<VALUE>
+df70e863,test/pkg/1a7980f0.go,Password,1,FN (bỏ sót),0.1001,1,assignment,password=<VALUE>
+df70e863,test/pkg/1a7980f0.go,Password,1,FN (bỏ sót),0.1001,1,assignment,password=<VALUE>
+df70e863,test/pkg/1a7980f0.go,Password,1,FN (bỏ sót),0.1001,1,assignment,password=<VALUE>
+49b08818,fixture/00a89c86.yml,Password,1,FN (bỏ sót),0.0948,1,assignment,<VALUE>: <VALUE>
+c41bb134,test/21b750a7.hs,JSON Web Token,1,FN (bỏ sót),0.0944,1,token,"let auth = authHeaderJWT ""<VALUE>"""
+c41bb134,test/b032808b.hs,JSON Web Token,1,FN (bỏ sót),0.0944,1,token,"[ authHeaderJWT ""<VALUE>"", (""Prefer"", ""return=representation"") ]"
+c41bb134,test/b032808b.hs,JSON Web Token,1,FN (bỏ sót),0.0944,1,token,"[ authHeaderJWT ""<VALUE>"", (""Prefer"", ""return=representation"") ]"
+c41bb134,test/21b750a7.hs,JSON Web Token,1,FN (bỏ sót),0.0944,1,token,"let auth = authHeaderJWT ""<VALUE>"""
+b6263275,src/9eef4790.properties,Key:Secret,1,FN (bỏ sót),0.094,1,assignment,# ticket.encryption.secretkey=<VALUE>
+680ef0c1,test/1914ca3b.go,Token,1,FN (bỏ sót),0.0931,1,regex,"Token:      ""<VALUE>"","
+cfdcc4f3,_/d188fa98.yml,Auth:Password,1,FN (bỏ sót),0.0905,1,assignment,"n8n_basic_auth_password: ""<VALUE>"""
+6aae1316,lib/spec/7add020c.rb,Token,1,FN (bỏ sót),0.0905,1,assignment,"download_url = ""https://gitlab.com/api/v4/projects/1/repository/files/Dangerfile/raw?private_token=<VALUE>&ref=master"""
+8c3c80e8,_/6b688a3f.lua,Password,1,FN (bỏ sót),0.0902,1,assignment,"--sql = { driver = ""PostgreSQL"", database = ""prosody"", username = ""prosody"", password = ""<VALUE>"", host = ""localhost"" }"
+fc8343f4,src/pkg/api/server/de8a853b.go,Token,1,FN (bỏ sót),0.089,1,assignment,"//	      ""access_token"": ""<VALUE>"""
+fdbe07ac,test/vendor/84760b8a.go,Password,1,FN (bỏ sót),0.0828,1,assignment,"&Config{User: ""user"", Passwd: ""<VALUE>"", Net: ""tcp"", Addr: ""[de:ad:be:ef::ca:fe]:80"", DBName: ""dbname"", Collation: ""utf8…"
+5504e505,fixture/spec/4b4c548d,Secret,1,FN (bỏ sót),0.0813,1,assignment,secret: <VALUE>
+5504e505,fixture/spec/dcf5e142,Secret,1,FN (bỏ sót),0.0813,1,assignment,secret: <VALUE>
+5504e505,fixture/spec/dcf5e142,Secret,1,FN (bỏ sót),0.0813,1,assignment,secret: <VALUE>
+8c3c80e8,_/6b688a3f.lua,Password,1,FN (bỏ sót),0.0807,1,assignment,"--sql = { driver = ""MySQL"", database = ""prosody"", username = ""prosody"", password = ""<VALUE>"", host = ""localhost"" }"
+fdbe07ac,test/vendor/2b6903fb.go,Password,1,FN (bỏ sót),0.0796,1,assignment,"&Config{User: ""user"", Passwd: ""<VALUE>"", Net: ""tcp"", Addr: ""[de:ad:be:ef::ca:fe]:80"", DBName: ""dbname"", Collation: ""utf8…"
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret,1,FN (bỏ sót),0.0789,1,assignment,otp = <VALUE>('<VALUE>')
+b6263275,src/9eef4790.properties,Password,1,FN (bỏ sót),0.0756,1,assignment,# http.client.truststore.psw=<VALUE>
+b6263275,src/f31843d1.properties,Password,1,FN (bỏ sót),0.0756,1,assignment,# http.client.truststore.psw=<VALUE>
+b6263275,src/9eef4790.properties,Secret,1,FN (bỏ sót),0.0754,1,assignment,# cas.radius.client.sharedsecret=<VALUE>
+92f440ce,test/8078b294.php,Password,1,FN (bỏ sót),0.0712,1,assignment,"'password' => '<VALUE>',"
+fc8343f4,test/kube/app/f706fd7c.go,Auth,1,FN (bỏ sót),0.0694,1,assignment,certificate-authority-data: <VALUE>
+c41bb134,test/b155aa73.hs,JSON Web Token:Bearer Authorization,1,FN (bỏ sót),0.0693,1,token,"[json|""Bearer <VALUE>""|]"
+6a132a15,test/fixture/afd27e84.json,UUID,1,FN (bỏ sót),0.0679,1,assignment,"""body"": ""![scdl](https://cloud.githubusercontent.com/assets/10487353/5695887/<VALUE>.png)\r\n\r\n\r\nTraceback (most rec…"
+fdbe07ac,test/vendor/2b6903fb.go,Password,1,FN (bỏ sót),0.0678,1,assignment,"&Config{User: ""user"", Passwd: ""<VALUE>"", Net: ""tcp"", Addr: ""127.0.0.1:3306"", Collation: ""utf8mb4_general_ci"", Loc: time.…"
+fdbe07ac,test/vendor/84760b8a.go,Password,1,FN (bỏ sót),0.0668,1,assignment,"&Config{User: ""user"", Passwd: ""<VALUE>"", Net: ""tcp"", Addr: ""127.0.0.1:3306"", Collation: ""utf8mb4_general_ci"", Loc: time.…"
+fc8343f4,test/conf/kube/951ced58.go,Auth,1,FN (bỏ sót),0.0654,1,assignment,"""kubelet-api-support"": {""Authorization: <VALUE>"", ""X-Custom-Header: 987""},"
+d2d68c6f,test/src/92d5842b.kt,Password,1,FN (bỏ sót),0.0643,1,assignment,"val line = ""<VALUE>""<VALUE>\"""""
+49b08818,fixture/4b49490b.m,Password:Auth,1,FN (bỏ sót),0.0601,1,assignment,"body = 'version=1.2&auth_user=fdgxf&auth_pwd=<VALUE>&json_data={ ""operation"": ""core/get"", ""class"": ""Software"", ""key"": ""k…"
+f37dd3b3,src/init/script/6be06a4a.ts,Password,1,FN (bỏ sót),0.06,1,assignment,"export const  BO_ADMIN =  { id: USER_ID++, fullname: '<VALUE>', email: '<VALUE>@rap2.com', password: '<VALUE>' }"
+680ef0c1,test/conf/4bb821df.go,API:Password,1,FN (bỏ sót),0.058,1,assignment,"cfg.Net.SASL.GSSAPI.Password = ""<VALUE>"""
+680ef0c1,test/conf/4bb821df.go,API:Password,1,FN (bỏ sót),0.058,1,assignment,"cfg.Net.SASL.GSSAPI.Password = ""<VALUE>"""
+680ef0c1,test/conf/4bb821df.go,API:Password,1,FN (bỏ sót),0.058,1,assignment,"cfg.Net.SASL.GSSAPI.Password = ""<VALUE>"""
+680ef0c1,test/conf/4bb821df.go,API:Password,1,FN (bỏ sót),0.058,1,assignment,"cfg.Net.SASL.GSSAPI.Password = ""<VALUE>"""
+680ef0c1,test/conf/4bb821df.go,API:Password,1,FN (bỏ sót),0.058,1,assignment,"cfg.Net.SASL.GSSAPI.Password = ""<VALUE>"""
+fc8343f4,test/util/kube/app/c5c5b69d.go,Auth,1,FN (bỏ sót),0.0565,1,assignment,"certificateAuthorityData: ""<VALUE>"","
+fc8343f4,test/src/conf/rest/client/a9119ede.go,Secret,1,FN (bỏ sót),0.0533,1,assignment,"Config: map[string]string{""secret"": ""<VALUE>""},"
+fc8343f4,test/src/rest/client/2e9a5251.go,Secret,1,FN (bỏ sót),0.0533,1,assignment,"Config: map[string]string{""secret"": ""<VALUE>""},"
+fc8343f4,test/secret/f9d90627.yaml,Key:BASE64 encoded PEM Private Key,1,FN (bỏ sót),0.0533,1,assignment,tls.key: <VALUE>
+fc8343f4,test/src/conf/rest/client/a9119ede.go,Secret,1,FN (bỏ sót),0.0533,1,assignment,"Config: map[string]string{""secret"": ""<VALUE>""},"
+c41bb134,test/b032808b.hs,Secret,1,FN (bỏ sót),0.0521,1,assignment,"[json| { ""secret"": ""<VALUE>"" } |]"
+784d78e8,template/629fa222.j2,Password,1,FN (bỏ sót),0.051,1,assignment,#     password: <VALUE>
+f37dd3b3,src/init/script/6be06a4a.ts,Password,1,FN (bỏ sót),0.0509,1,assignment,"export const BO_MOZHI = { id: USER_ID++, fullname: '墨智', email: '<VALUE>@rap2.com', password: '<VALUE>' }"
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret,1,FN (bỏ sót),0.0509,1,assignment,otp = <VALUE>('<VALUE>')
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret,1,FN (bỏ sót),0.0509,1,assignment,otp = <VALUE>('<VALUE>')
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret,1,FN (bỏ sót),0.0509,1,assignment,otp = <VALUE>('<VALUE>')
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret,1,FN (bỏ sót),0.0509,1,assignment,otp = <VALUE>('<VALUE>')
+fc8343f4,test/src/util/426e46b9.go,UUID,1,FN (bỏ sót),0.05,1,token,"187 23 0:58 / /var/lib/kubelet/pods/<VALUE>/volumes/kubernetes.io~nfs/nfs2 rw,relatime shared:96 - nfs4 172.18.4.223:/sr…"
+a5c3685e,_/d5aa232b.yml,Password,1,FN (bỏ sót),0.048,1,assignment,password: <VALUE>
+fc8343f4,util/api/kube/client/app/4a8949ee.go,Auth,1,FN (bỏ sót),0.0473,1,assignment,certificate-authority-data: <VALUE>
+c41bb134,test/b032808b.hs,Secret,1,FN (bỏ sót),0.0448,1,assignment,"[json| { ""secret"": ""<VALUE>"", ""owner"": ""hacker"" } |]"
+00408ef6,lib/eee97fd2.c,URL Credentials,1,FN (bỏ sót),0.0431,1,url,* ftp://user:<VALUE>@ftp.my.site:8021/README */
+0401c075,src/a1676f19.c,URL Credentials,1,FN (bỏ sót),0.0431,1,url,* ftp://user:<VALUE>@ftp.my.site:8021/README */
+784d78e8,template/629fa222.j2,Password,1,FN (bỏ sót),0.0425,1,assignment,#     password: <VALUE>
+c41bb134,test/b032808b.hs,Secret,1,FN (bỏ sót),0.0416,1,assignment,"[json|[{""owner"":""jroe"",""secret"":""<VALUE>""}]|]"
+fc8343f4,test/conf/kube/951ced58.go,Auth,1,FN (bỏ sót),0.0413,1,assignment,"- ""Authorization: <VALUE>"""
+fc8343f4,test/conf/kube/951ced58.go,Auth,1,FN (bỏ sót),0.0413,1,assignment,"- ""Authorization: <VALUE>"""
+00408ef6,lib/8a4d2e16.c,Nonce,1,FN (bỏ sót),0.0409,1,assignment,"WWW-Authenticate: Digest realm=""testrealm"", nonce=""<VALUE>"""
+8bc560cd,lib/spec/9e8b926c.rb,OTP / 2FA Secret,1,FN (bỏ sót),0.0377,1,assignment,let(:totp)  { ROTP:<VALUE> '<VALUE>' }
+0401c075,test/src/6489c9cc.cpp,Key,1,FN (bỏ sót),0.0376,1,token,"cipher2.SetKey(""<VALUE>"");"
+fdbe07ac,test/example/vendor/453cc59c.go,Password,1,FN (bỏ sót),0.0373,1,assignment,"if c.User() == ""<VALUE>"" && string(pass) == ""<VALUE>"" {"
+00408ef6,lib/8a4d2e16.c,Nonce,1,FN (bỏ sót),0.0363,1,assignment,"Proxy-Authenticate: Digest realm=""testrealm"", nonce=""<VALUE>"""
+fc8343f4,test/4bb370c1.sh,Key,1,FN (bỏ sót),0.0347,1,assignment,"kube::test::if_has_string ""${output_message}"" 'key1: <VALUE>'"
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret,1,FN (bỏ sót),0.0332,1,assignment,"otp = <VALUE>('<VALUE>', issuer: 'Example')"
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret,1,FN (bỏ sót),0.0328,1,assignment,"otp = <VALUE>('<VALUE>', digits: 8)"
+fc8343f4,test/conf/kube/951ced58.go,Auth,1,FN (bỏ sót),0.0319,1,assignment,"""custom-static-pod"":   {""Authorization: <VALUE>"", ""X-Custom-Header: 345""},"
+680ef0c1,_/879d7ff8.go,Password,1,FN (bỏ sót),0.0319,1,assignment,//   passwd    = <VALUE> ; MUST accept up to 255 octets
+c41bb134,test/21b750a7.hs,JSON Web Token,1,FN (bỏ sót),0.0301,1,token,"let auth = authHeaderJWT ""<VALUE>"""
+0401c075,test/src/6489c9cc.cpp,Key,1,FN (bỏ sót),0.03,1,token,"cipher2.SetKey(""<VALUE>"");"
+0401c075,test/src/6489c9cc.cpp,Key,1,FN (bỏ sót),0.03,1,token,"cipher1.SetKey(""<VALUE>"");"
+0401c075,test/src/6489c9cc.cpp,Key,1,FN (bỏ sót),0.03,1,token,"cipher->SetKey(""<VALUE>"");"
+2c47a91c,conf/e7c9e707.js,Password:URL Credentials,1,FN (bỏ sót),0.0297,1,url,"connectionString: 'postgres://user:<VALUE>@localhost:5432', // if default port"
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret,1,FN (bỏ sót),0.0295,1,assignment,"otp = <VALUE>('<VALUE>', interval: 35)"
+fc8343f4,test/conf/cb41bace.go,Auth:BASE64 encoded PEM Private Key,1,FN (bỏ sót),0.0278,1,token,"""auth"": ""<VALUE>"
+fc8343f4,test/33732320.go,Auth:BASE64 encoded PEM Private Key,1,FN (bỏ sót),0.0278,1,token,"""auth"": ""<VALUE>"
+784d78e8,_/d38b4b1e.yaml,Secret,1,FN (bỏ sót),0.0269,1,assignment,# ImagePullSecret: <VALUE>
+784d78e8,_/d38b4b1e.yaml,Secret,1,FN (bỏ sót),0.0269,1,assignment,# ImagePullSecret: <VALUE>
+49b08818,fixture/ca1b7084.txt,Key,1,FN (bỏ sót),0.0265,1,assignment,curl 'https://localhost/api/service.svc?action=CreateItem&ID=-37&AC=1' -H 'Cookie: <VALUE>; ClientId=LoremIupsum; Privat…
+4f40bf46,app/0c8dd11e.json,Firebase Domain,1,FN (bỏ sót),0.0261,1,assignment,"""firebase_url"": ""https://<VALUE>"","
+4f40bf46,app/601b257a.json,Firebase Domain,1,FN (bỏ sót),0.0261,1,assignment,"""firebase_url"": ""https://<VALUE>"","
+c41bb134,test/21b750a7.hs,JSON Web Token,1,FN (bỏ sót),0.0261,1,token,"let auth = authHeaderJWT ""<VALUE>"""
+4f40bf46,server/08243e5a.inc,Password,1,FN (bỏ sót),0.0221,1,assignment,"$password=""<VALUE>"";"
+2c47a91c,test/conf/194590ed.json,Password,1,FN (bỏ sót),0.0189,1,assignment,"""client_pwd"": ""<VALUE>"","
+2c47a91c,sample/conf/fc5f13dd.js,Password,1,FN (bỏ sót),0.018,1,assignment,"client_pwd: '<VALUE>',"
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret,1,FN (bỏ sót),0.0169,1,assignment,"otp = <VALUE>('<VALUE>', issuer: '  Big Corporation  ')"
+a5c3685e,_/7a32a448,Password,1,FN (bỏ sót),0.0164,1,assignment,run deis register $controller --username=dpl-user --password=<VALUE> --email=dpl-test@travis-ci.com
+c41bb134,test/b032808b.hs,Secret,1,FN (bỏ sót),0.0164,1,assignment,"[json|[{""owner"":""jdoe"",""secret"":""<VALUE>""}]|]"
+49b08818,fixture/69676072.ex,Key,1,FN (bỏ sót),0.016,1,assignment,options: [hackney: [cookies: [~s|X-BackEndCookie=S-1-5-21-1234556-56678-12345-2345=alphanumericstring12345/anotheralphan…
+49b08818,fixture/fb4b2b48.java,Key,1,FN (bỏ sót),0.016,1,assignment,"httpConn.setRequestProperty(""Cookie"", ""X-BackEndCookie=S-1-5-21-1234556-56678-12345-2345=alphanumericstring12345/another…"
+49b08818,fixture/c647c1a0.java,Auth:Password,1,FN (bỏ sót),0.0157,1,assignment,"writer.write(""version=1.2&auth_user=fdgxf&auth_pwd=<VALUE>&json_data={ \""operation\"": \""core/get\"", \""class\"": \""Softwar…"
+fc8343f4,test/etc/1083ad1d.go,Key,1,FN (bỏ sót),0.0148,1,assignment,"Stub:              `{""data"": {""key"": ""<VALUE>""}, ""metadata"": {""name"": ""secret1""}}`,"
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret,1,FN (bỏ sót),0.0139,1,assignment,"otp = <VALUE>('<VALUE>', issuer: 'Big:Corporation')"
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret,1,FN (bỏ sót),0.0139,1,assignment,"otp = <VALUE>('<VALUE>', issuer: 'Big Corporation')"
+2c47a91c,sample/conf/fc5f13dd.js,Password:URL Credentials,1,FN (bỏ sót),0.0133,1,url,"connectionString: 'postgres://user:<VALUE>@localhost:5432', // if default port"
+fc8343f4,test/757c6bfc.go,Secret,1,FN (bỏ sót),0.0131,1,assignment,"wantPrefixForSecrets := ""<VALUE>"""
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret:Secret,1,FN (bỏ sót),0.0129,1,assignment,expect(uri.to_s).to eq 'otpauth://totp/Big%20Corporation:%20alice%40bigco.com?secret=<VALUE>&issuer=Big%20Corporation'
+8bc560cd,lib/spec/451af7c5.rb,OTP / 2FA Secret:Secret,1,FN (bỏ sót),0.0129,1,assignment,expect(uri.to_s).to eq 'otpauth://totp/Big%20Corporation:%20alice%40bigco.com?secret=<VALUE>&issuer=Big%20Corporation'
+784d78e8,template/629fa222.j2,Password,1,FN (bỏ sót),0.0129,1,assignment,#     password: <VALUE>
+784d78e8,template/629fa222.j2,Password,1,FN (bỏ sót),0.0126,1,assignment,#     password: <VALUE>
+d2d68c6f,test/src/sample/resource/lang/2b7fdeaa.m,Token,1,FN (bỏ sót),0.0126,1,assignment,CGDisplayFadeReservationToken token = <VALUE>;
+784d78e8,docs/aedd861e.md,Password,1,FN (bỏ sót),0.0124,1,assignment,dataSource.password = <VALUE>
+a8bdca79,_/f94e9c95.md,Token,1,FN (bỏ sót),0.0107,1,assignment,"<img src=""https://codecov.io/gh/justauth/JustAuth/branch/master/graph/badge.svg?token=<VALUE>"" />"
+a8bdca79,_/b3356305.md,Token,1,FN (bỏ sót),0.0107,1,assignment,"<img src=""https://codecov.io/gh/justauth/JustAuth/branch/master/graph/badge.svg?token=<VALUE>"" />"
+5504e505,spec/c32456d4.rb,Secret,1,FN (bỏ sót),0.0107,1,assignment,"secret: '<VALUE>',"
+5504e505,spec/c32456d4.rb,Secret,1,FN (bỏ sót),0.0107,1,assignment,"secret: '<VALUE>',"
+5504e505,spec/c32456d4.rb,Secret,1,FN (bỏ sót),0.0107,1,assignment,"secret: '<VALUE>',"
+5504e505,spec/c32456d4.rb,Secret,1,FN (bỏ sót),0.0107,1,assignment,"secret: '<VALUE>',"
+fc8343f4,test/conf/pkg/8fd94ef5.go,Auth,1,FN (bỏ sót),0.0104,1,url,"inputDockerconfigJSONFile := ""{ \""auths\"": { \""http://foo.example.com\"":{\""auth\"":\""<VALUE>\"",\""email\"":\""foo@example.co…"
+6ac1fb2d,src/example/9bc0386d.php,Key:Product Activation Key,1,FN (bỏ sót),0.0099,1,assignment,"return [ 'version' => '1.0', 'examples' => [ 'ActivateGateway' => [ [ 'input' => [ 'ActivationKey' => '<VALUE>', 'Gatewa…"
+5504e505,spec/c32456d4.rb,Secret,1,FN (bỏ sót),0.0056,1,assignment,"consumer_secret: '<VALUE>',"
+5504e505,spec/c32456d4.rb,Secret,1,FN (bỏ sót),0.0056,1,assignment,"consumer_secret: '<VALUE>',"
+5504e505,spec/c32456d4.rb,Secret,1,FN (bỏ sót),0.0056,1,assignment,"consumer_secret: '<VALUE>',"
+5504e505,spec/c32456d4.rb,Secret,1,FN (bỏ sót),0.0056,1,assignment,"consumer_secret: '<VALUE>',"
+49b08818,fixture/python/197c2ce6.py,Secret,1,FN (bỏ sót),0.0051,1,assignment,'secret': '<VALUE>'
+fdbe07ac,test/build/script/73f8ac38,SQL Password,1,FN (bỏ sót),0.0046,1,assignment,"<VALUE>-test-mysql-master -uroot -e ""create user '<VALUE>'@'%' identified by '<VALUE>'"""
+6a132a15,test/fixture/afd27e84.json,Password,1,FN (bỏ sót),0.0046,1,assignment,"""body"": ""I'm using Ubuntu 12.04 server, Django 1.5.5, pyodbc-3.0.7 and I am trying to connect to a MSSQL 2005 server. I'…"
+6a132a15,test/fixture/afd27e84.json,UUID,1,FN (bỏ sót),0.0039,1,assignment,"""body"": ""<VALUE>""svg\"" src=\""./diagram.svg\"" /></p>\r\n```\r\n\r\nHowever I get a broken image as seen below\r\n\r\n![im…"
+6a132a15,test/fixture/afd27e84.json,UUID,1,FN (bỏ sót),0.0039,1,assignment,"""body"": ""<VALUE>""),  I get this error:\r\n\r\n![image](https://cloud.githubusercontent.com/assets/6802820/13383200/<VALU…"
+fc8343f4,test/src/conf/rest/client/a9119ede.go,Key,1,FN (bỏ sót),0.0033,1,assignment,"`&rest.Config{Host:""<VALUE>"", APIPath:""v1"", ContentConfig:rest.ContentConfig{AcceptContentTypes:""application/json"", Cont…"
+fc8343f4,test/src/pkg/api/server/b912a00b.json,UUID,1,FN (bỏ sót),0.0026,1,assignment,"""fieldsV1"": {""f:<VALUE>"":{""f:generateName"":{},""f:labels"":{""."":{},""f:app"":{},""f:pod-template-hash"":{}},""f:ownerReferences…"
+680ef0c1,test/913ab04f.go,Key,1,FN (bỏ sót),0.0025,1,assignment,"msg.Key = <VALUE>(""<VALUE>"")"
+680ef0c1,test/913ab04f.go,Key,1,FN (bỏ sót),0.0025,1,assignment,"msg.Key = <VALUE>(""<VALUE>"")"
+6a132a15,test/fixture/afd27e84.json,UUID,1,FN (bỏ sót),0.0025,1,assignment,"""body"": ""<VALUE>""I'm attaching a screenshot of the error. I have uninstalled and reinstalled python(x,y) a couple of tim…"
+6a132a15,test/fixture/afd27e84.json,UUID,1,FN (bỏ sót),0.0025,1,assignment,"""body"": ""When using readthedocs theme, search shows \""no results\"" for a few seconds while search is being performed, an…"
+f5e5719b,test/0204df43.go,Token,1,FN (bỏ sót),0.0021,1,assignment,"Token: <VALUE>{<VALUE>},"
+b6263275,src/4126f97d.java,Password,1,FN (bỏ sót),0.0,0,,"ksFactory.setPassword(""<VALUE>"");"
+b6263275,src/4126f97d.java,Password:Key,1,FN (bỏ sót),0.0,0,,"bufferedBlockCipherBean.setKeyPassword(""<VALUE>"");"
+f5e5719b,internal/init/b535c2ca.go,Salt,1,FN (bỏ sót),0.0,0,,quicSaltDraft34 = []byte{<VALUE>}
+0401c075,test/src/6489c9cc.cpp,Key,1,FN (bỏ sót),0.0,0,,"cipher->SetKey(""<VALUE>"");"
+fc8343f4,test/src/pkg/kube/ab652502.go,Password,1,FN (bỏ sót),0.0,0,,"""password"": []byte(""<VALUE>""),"
+f5e5719b,internal/init/b535c2ca.go,Salt,1,FN (bỏ sót),0.0,0,,quicSaltOld     = []byte{<VALUE>}
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fc8343f4,test/util/pkg/e47feb46.go,UUID,1,FN (bỏ sót),0.0,0,,"return fmt.Sprintf(""%s%s"", ""/var/lib/kubelet/plugins/kubernetes.io/csi/volumeDevices/pvc-1d205234-06cd-4fe4-a7ea-0e8f3e2…"
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+4db30bbe,test/server/69692dad.go,Salt,1,FN (bỏ sót),0.0,0,,salt := []byte{<VALUE>}
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+4db30bbe,test/server/69692dad.go,Salt,1,FN (bỏ sót),0.0,0,,salt := []byte{<VALUE>}
+49b08818,fixture/python/fbad69af.py,Password,1,FN (bỏ sót),0.0,0,,"'password': (None, '<VALUE>'),"
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>
+fdbe07ac,test/vendor/35658be4.go,Auth,1,FN (bỏ sót),0.0,0,,authData := []byte{<VALUE>

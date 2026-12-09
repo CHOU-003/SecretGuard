@@ -19,7 +19,10 @@ from src.regex_scanner import PATTERNS
 KNOWN_PREFIXES = ('AKIA', 'ghp_', 'gho_', 'ghu_', 'ghs_', 'sk-', 'xox', 'AIza')
 
 # Từ khóa nghi vấn xuất hiện trên dòng chứa candidate
-SUSPICIOUS_KEYWORDS = ['key', 'secret', 'token', 'password', 'passwd', 'api', 'auth']
+SUSPICIOUS_KEYWORDS = [
+    'key', 'secret', 'token', 'password', 'passwd', 'passphrase', 'pass', 'pwd',
+    'credential', 'api', 'auth',
+]
 
 # Token trong đường dẫn cho thấy đây là file test/mock/mẫu (hay chứa key giả).
 # So khớp theo TỪNG THÀNH PHẦN đường dẫn, không so chuỗi con, để tránh nhầm
@@ -41,6 +44,19 @@ def is_test_path_fn(file_path: str) -> bool:
 _KEY_BEFORE_VALUE = re.compile(
     r"""([A-Za-z_][\w.\-\[\]]*)['"`\]]*\s*(?:=>|:=|==|=|:)\s*(?:[A-Za-z_][\w.:]*\()?['"`]*\s*$"""
 )
+_SECRET_CALL_BEFORE_VALUE = re.compile(
+    r"""(?i)\b([A-Za-z_$][\w.$]*(?:Credential|Password|Secret|Token))\s*\([^()\r\n]*,\s*$"""
+)
+_ENV_CALL_BEFORE_VALUE = re.compile(
+    r"""(?i)\b(?:getenv|lookupEnv|getEnvironmentVariable)\s*\(\s*['"`]"""
+    r"""([^'"`]*(?:password|passwd|passphrase|pwd|secret|token|credential)[^'"`]*)['"`]\s*,\s*$"""
+)
+_SECRET_OPTION_BEFORE_VALUE = re.compile(
+    r"""(?i)(--(?:password|passwd|passphrase|pwd|secret|token|credential))\s+$"""
+)
+_SECRET_CLAUSE_BEFORE_VALUE = re.compile(
+    r"""(?i)\b(password|passwd|passphrase|identified\s+by)\s+$"""
+)
 KEY_SECRET_TOKENS = {
     "pass", "passwd", "password", "passphrase", "pwd", "secret", "token", "key", "apikey", "auth",
     "credential", "credentials", "cred", "creds", "private", "salt", "bearer", "jwt",
@@ -61,8 +77,18 @@ def _key_before(line_content: str, start):
     """Tên khoá ngay trước giá trị, hoặc '' nếu không có ngữ cảnh gán."""
     if start is None or start <= 0:
         return ""
-    m = _KEY_BEFORE_VALUE.search(line_content[:start][-100:])
-    return m.group(1) if m else ""
+    prefix = line_content[:start][-200:]
+    for rx in (
+        _KEY_BEFORE_VALUE,
+        _SECRET_CALL_BEFORE_VALUE,
+        _ENV_CALL_BEFORE_VALUE,
+        _SECRET_OPTION_BEFORE_VALUE,
+        _SECRET_CLAUSE_BEFORE_VALUE,
+    ):
+        m = rx.search(prefix)
+        if m:
+            return m.group(1)
+    return ""
 
 
 def _longest_run_ratio(text: str) -> float:

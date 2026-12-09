@@ -133,7 +133,19 @@ Chạy `python -m src.check_dataset`. Kết quả (nguồn CredData, đã lưu t
 
 Chia theo repo bảo đảm không trùng repo nhưng **không** bảo đảm không trùng dòng: nhiều dòng mẫu (cấu hình mặc định, chú thích) lặp lại giữa các dự án. Với CredData, 551/7.438 dòng test (7,4%) có văn bản trùng một dòng của train, vượt ngưỡng cảnh báo 5%, nên kết quả trên tập test đã loại các dòng trùng được báo cáo bổ sung và nêu trong phần hạn chế. Trùng nội bộ trong từng tập cũng cao (khoảng 35 đến 38% số dòng).
 
-Với CredData, 7,4% dòng test trùng văn bản với train (551/7.438), vượt ngưỡng 5%, nên báo cáo bổ sung kết quả trên tập test đã loại các dòng trùng và nêu rõ trong phần hạn chế. Ngoài ra, trùng nội bộ trong từng tập cũng cao (khoảng 35 đến 38% số dòng), cho thấy nhiều dòng lặp lại giữa các dự án.
+Với CredData, 7,4% dòng test trùng văn bản với train (551/7.438), vượt ngưỡng 5%. Kết quả phân tích độ nhạy trên tập đã xử lý bổ sung được trình bày ở mục 6.1 và trong `EXPERIMENTS.md`; đây không phải đánh giá độc lập vì test đã từng được xem. Ngoài ra, trùng nội bộ trong từng tập cũng cao (khoảng 35 đến 38% số dòng), cho thấy nhiều dòng lặp lại giữa các dự án.
+
+### 6.1 Rà soát và tạo bản dữ liệu giảm rò rỉ
+
+Tạo thí nghiệm riêng `creddata_dedup_v1`, không sửa các file CredData, model production hoặc kết quả trước. Khóa so khớp được chuẩn hóa bằng Unicode NFKC, CRLF/CR thành LF, bỏ khoảng trắng đầu/cuối; giữ nguyên chữ hoa/thường và khoảng trắng bên trong. Chỉ khóa so khớp được đổi, văn bản gốc được giữ khi trích feature.
+
+Phân tích lại cho thấy trùng nội bộ train/validation/test lần lượt là 35,84% / 34,69% / 37,87%. Overlap train→validation là 322 dòng/133 văn bản; train→test 551/200; validation→test 215/31. Có 98 văn bản xuất hiện với cả hai nhãn, tổng cộng 1.392 dòng (1.214 train, 96 validation, 82 test). Không thể phân xử nhãn tự động chỉ từ nội dung giống nhau, nên loại mọi dòng thuộc 98 nhóm này.
+
+Sau khi loại xung đột, giữ một dòng cho mỗi khóa văn bản trong từng tập; bỏ khỏi train mọi nội dung có ở validation/test gốc; bỏ khỏi test nội dung có ở train gốc hoặc validation. Bộ sạch có 28.564 dòng train (234 repo), 7.668 validation (50 repo) và 4.406 test (51 repo). Mọi cặp tập đều không trùng nội dung/repository. Chi tiết từng bước nằm trong [báo cáo rà soát và đánh giá](secret-detector/reports/creddata_dedup_v1_final/creddata_dedup_v1.md).
+
+Model được huấn luyện lại riêng với cùng cấu hình pipeline; XGBoost + isotonic được chọn bằng validation. Ngưỡng tối đa F1 trên validation sạch là 0,3118. Trên test con đã làm sạch, model trước/sau cho F1 78,03% / 77,99% tại ngưỡng này; chênh lệch ghép cặp −0,04 điểm phần trăm, CI bootstrap theo repo 95% [−2,00; +1,14]. Tất cả CI paired cho precision, recall, F1, FPR và PR-AUC đều chứa 0; chưa có bằng chứng model sạch tốt hơn. Test đã được xem trước đó nên kết quả chỉ thăm dò, không so trực tiếp với test đầy đủ 7.438 dòng.
+
+Hiện không có bộ dữ liệu độc lập có nhãn và repository riêng trong thư mục dự án để xác nhận không trùng CredData. Bước kiểm chứng tổng quát hóa độc lập còn chờ bộ dữ liệu mới; không dùng dữ liệu tổng hợp làm thay thế.
 
 ## 7. Dữ liệu tổng hợp
 
