@@ -113,12 +113,17 @@ def make_mini_repo(texts, n_files=20, lines_per_file=200):
     return root, n_files
 
 
-def run_wall(cmd, repeat, cwd=None):
+def run_wall(cmd, repeat, cwd=None, allowed_returncodes=(0,)):
     """Đo thời gian chạy một lệnh ngoài: 1 lần khởi động rồi repeat lần. Trả về (danh sách giây, stdout lần cuối)."""
     def once():
         t = time.perf_counter()
-        p = subprocess.run(cmd, capture_output=True, text=True, cwd=cwd)
-        return time.perf_counter() - t, p
+        p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=cwd)
+        elapsed = time.perf_counter() - t
+        if p.returncode not in allowed_returncodes:
+            raise RuntimeError(
+                f"Lệnh đo thất bại (mã {p.returncode}): {' '.join(cmd)}\n{p.stderr.strip()[-1000:]}"
+            )
+        return elapsed, p
     once()
     times, last = [], None
     for _ in range(repeat):
@@ -149,13 +154,15 @@ def main():
     parser.add_argument("--repeat", type=int, default=3)
     parser.add_argument("--file-lines", type=int, default=200, help="Cỡ file điển hình khi đo độ trễ một file")
     parser.add_argument("--repo-path", default=None, help="Thư mục repo thật để đo end-to-end (mặc định: repo nhỏ dựng tự động)")
+    parser.add_argument("--output", default=None, help="Đường dẫn JSON kết quả (mặc định: reports/timing.json)")
     parser.add_argument("--gitleaks", default=None)
     parser.add_argument("--trufflehog", default=None)
     args = parser.parse_args()
 
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     reports_dir = os.path.join(base_dir, "reports")
-    os.makedirs(reports_dir, exist_ok=True)
+    output_path = os.path.abspath(args.output or os.path.join(reports_dir, "timing.json"))
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
 
     texts, paths = load_lines(os.path.join(base_dir, "data"), args.source, args.split, args.max_lines)
     n = len(texts)
@@ -212,11 +219,16 @@ def main():
     end_to_end = {}
     try:
         main_py = os.path.join(base_dir, "main.py")
-        cmd = [sys.executable, main_py, "--path", repo, "--mode", "full", "--no-report", "--model", args.model]
+        cmd = [sys.executable, "-X", "utf8", main_py, "--path", repo, "--mode", "full", "--no-report", "--model", args.model]
         print("đang đo: main.py end-to-end...")
-        times, last = run_wall(cmd, args.repeat)
+        times, last = run_wall(cmd, args.repeat, allowed_returncodes=(0, 1))
         m = re.search(r"Đã quét (\d+) file, (\d+) dòng", last.stdout or "")
-        scanned = {"files": int(m.group(1)), "lines": int(m.group(2))} if m else {}
+        if not m:
+            raise RuntimeError(
+                f"main.py không hoàn tất lần quét hoặc không in được số liệu:\n"
+                f"{(last.stdout or '')[-1000:]}\n{(last.stderr or '')[-1000:]}"
+            )
+        scanned = {"files": int(m.group(1)), "lines": int(m.group(2))}
         end_to_end["main.py (Python, gồm khởi động và nạp mô hình)"] = {**summarize(times, scanned.get("lines", 1)), "scanned": scanned}
 
         report_tmp = os.path.join(tempfile.gettempdir(), "sg_gitleaks_timing.json")
@@ -239,7 +251,7 @@ def main():
               "throughput": throughput, "pipeline_phases": phases, "pipeline_consistent": bool(consistent),
               "file_latency": file_latency, "model_load_s": {"min": min(load_times), "median": statistics.median(load_times)},
               "end_to_end": end_to_end, "end_to_end_target": args.repo_path or f"repo nhỏ tự dựng ({n_files} file x ~200 dòng)"}
-    with open(os.path.join(reports_dir, "timing.json"), "w", encoding="utf-8") as f:
+    with open(output_path, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
 
     # ------------------------------------------------------------ in kết quả
@@ -265,7 +277,7 @@ def main():
     for name, s in end_to_end.items():
         extra = f"  (quét {s['scanned']['files']} file, {s['scanned']['lines']} dòng)" if "scanned" in s and s["scanned"] else ""
         print(f"  {name:<58}{s['median_s']:>7.2f} s{extra}")
-    print(f"\n✅ Đã lưu reports/timing.json")
+    print(f"\n✅ Đã lưu {output_path}")
 
 
 if __name__ == "__main__":

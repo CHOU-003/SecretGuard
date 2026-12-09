@@ -1,0 +1,1058 @@
+{
+  "model": "creddata_candidate_v3",
+  "threshold": 0.8,
+  "results": {
+    "creddata": {
+      "n_lines": 11775,
+      "n_repos": 50,
+      "prevalence": 0.15906581740976644,
+      "ml_name": "ML (ngưỡng 0.8)",
+      "metrics": {
+        "Regex": {
+          "precision": 0.7530864197530864,
+          "recall": 0.09770421783235451,
+          "f1": 0.1729678638941399,
+          "fpr": 0.0060593819430418095,
+          "tp": 183,
+          "fp": 60,
+          "fn": 1690,
+          "tn": 9842
+        },
+        "Regex + Entropy": {
+          "precision": 0.88,
+          "recall": 0.03523758675920982,
+          "f1": 0.0677618069815195,
+          "fpr": 0.0009089072914562715,
+          "tp": 66,
+          "fp": 9,
+          "fn": 1807,
+          "tn": 9893
+        },
+        "Chỉ trích candidate (không ML)": {
+          "precision": 0.171543994482215,
+          "recall": 0.9295248264815803,
+          "f1": 0.2896356679421061,
+          "fpr": 0.8491213896182589,
+          "tp": 1741,
+          "fp": 8408,
+          "fn": 132,
+          "tn": 1494
+        },
+        "ML (ngưỡng 0.8)": {
+          "precision": 0.7401433691756273,
+          "recall": 0.4410037373198078,
+          "f1": 0.5526932084309134,
+          "fpr": 0.02928701272470208,
+          "tp": 826,
+          "fp": 290,
+          "fn": 1047,
+          "tn": 9612
+        }
+      },
+      "probabilistic": {
+        "roc_auc": 0.8759589573118213,
+        "pr_auc": 0.6937401611967472,
+        "n_lines_with_score": 10149,
+        "ece_lines_with_candidate": 0.051729894756143584,
+        "brier_lines_with_candidate": 0.08490242464547236
+      },
+      "confidence_intervals": {
+        "roc_auc_ci": [
+          0.8410582019092172,
+          0.9136327595206016
+        ],
+        "pr_auc_ci": [
+          0.6257344188184536,
+          0.849093271947455
+        ],
+        "n_valid_boot": 500,
+        "recall_ci_wilson": [
+          0.4186611641268572,
+          0.4635878226816193
+        ],
+        "fpr_ci_wilson": [
+          0.026144124018423483,
+          0.032794997317819166
+        ]
+      },
+      "funnel": {
+        "dong_secret": 1873,
+        "co_candidate": 1741,
+        "bi_canh_bao": 826
+      },
+      "sweep": {
+        "0.3": {
+          "precision": 0.6243016759776536,
+          "recall": 0.7159636946075815,
+          "f1": 0.6669982591395176,
+          "fpr": 0.08149868713391234,
+          "tp": 1341,
+          "fp": 807,
+          "fn": 532,
+          "tn": 9095
+        },
+        "0.4": {
+          "precision": 0.650761421319797,
+          "recall": 0.6844634276561665,
+          "f1": 0.6671870934166015,
+          "fpr": 0.06948091294687941,
+          "tp": 1282,
+          "fp": 688,
+          "fn": 591,
+          "tn": 9214
+        },
+        "0.5": {
+          "precision": 0.6557377049180327,
+          "recall": 0.6193272824345969,
+          "f1": 0.6370126304228445,
+          "fpr": 0.061502726721874366,
+          "tp": 1160,
+          "fp": 609,
+          "fn": 713,
+          "tn": 9293
+        },
+        "0.6": {
+          "precision": 0.6494464944649446,
+          "recall": 0.5638013881473571,
+          "f1": 0.60360102886539,
+          "fpr": 0.05756412845889719,
+          "tp": 1056,
+          "fp": 570,
+          "fn": 817,
+          "tn": 9332
+        },
+        "0.7": {
+          "precision": 0.6439290586630286,
+          "recall": 0.5040042712226375,
+          "f1": 0.5654387541179994,
+          "fpr": 0.052716622904463745,
+          "tp": 944,
+          "fp": 522,
+          "fn": 929,
+          "tn": 9380
+        },
+        "0.8": {
+          "precision": 0.7401433691756273,
+          "recall": 0.4410037373198078,
+          "f1": 0.5526932084309134,
+          "fpr": 0.02928701272470208,
+          "tp": 826,
+          "fp": 290,
+          "fn": 1047,
+          "tn": 9612
+        },
+        "0.9": {
+          "precision": 0.853448275862069,
+          "recall": 0.2642819006940737,
+          "f1": 0.40358744394618834,
+          "fpr": 0.00858412441930923,
+          "tp": 495,
+          "fp": 85,
+          "fn": 1378,
+          "tn": 9817
+        }
+      },
+      "precision_at_prevalence": {
+        "0.01": {
+          "ML": 0.13202052488857582,
+          "ML (FPR cận trên 95%)": 0.11958747300501091,
+          "Regex": 0.1400610588323136,
+          "Regex + Entropy": 0.28140674955595024
+        },
+        "0.02": {
+          "ML": 0.2350681785352589,
+          "ML (FPR cận trên 95%)": 0.21533820852180857,
+          "Regex": 0.24759444523238192,
+          "Regex + Entropy": 0.44171744309829164
+        },
+        "0.05": {
+          "ML": 0.44212807826811873,
+          "ML (FPR cận trên 95%)": 0.41443486269154084,
+          "Regex": 0.4590663053044548,
+          "Regex + Entropy": 0.6711048813172934
+        },
+        "0.1": {
+          "ML": 0.625904011928144,
+          "ML (FPR cận trên 95%)": 0.5990606773024351,
+          "Regex": 0.6417832424173522,
+          "Regex + Entropy": 0.8115939869232345
+        }
+      },
+      "errors_by_type": [
+        {
+          "label": 1,
+          "type": "Password",
+          "so_mau": 387,
+          "loi_ML": 339,
+          "loi_Regex": 377
+        },
+        {
+          "label": 0,
+          "type": "UUID",
+          "so_mau": 1386,
+          "loi_ML": 170,
+          "loi_Regex": 0
+        },
+        {
+          "label": 1,
+          "type": "NTLM Token:Bearer Authorization:Auth",
+          "so_mau": 104,
+          "loi_ML": 104,
+          "loi_Regex": 104
+        },
+        {
+          "label": 1,
+          "type": "UUID",
+          "so_mau": 312,
+          "loi_ML": 97,
+          "loi_Regex": 312
+        },
+        {
+          "label": 1,
+          "type": "URL Credentials",
+          "so_mau": 100,
+          "loi_ML": 93,
+          "loi_Regex": 100
+        },
+        {
+          "label": 1,
+          "type": "Key",
+          "so_mau": 158,
+          "loi_ML": 54,
+          "loi_Regex": 158
+        },
+        {
+          "label": 1,
+          "type": "JWK",
+          "so_mau": 76,
+          "loi_ML": 47,
+          "loi_Regex": 76
+        },
+        {
+          "label": 1,
+          "type": "JSON Web Token",
+          "so_mau": 35,
+          "loi_ML": 32,
+          "loi_Regex": 35
+        },
+        {
+          "label": 0,
+          "type": "Key",
+          "so_mau": 2451,
+          "loi_ML": 29,
+          "loi_Regex": 1
+        },
+        {
+          "label": 1,
+          "type": "Token",
+          "so_mau": 81,
+          "loi_ML": 26,
+          "loi_Regex": 65
+        },
+        {
+          "label": 1,
+          "type": "Secret",
+          "so_mau": 45,
+          "loi_ML": 23,
+          "loi_Regex": 26
+        },
+        {
+          "label": 0,
+          "type": "Password",
+          "so_mau": 2483,
+          "loi_ML": 22,
+          "loi_Regex": 10
+        },
+        {
+          "label": 1,
+          "type": "Nonce",
+          "so_mau": 36,
+          "loi_ML": 20,
+          "loi_Regex": 36
+        },
+        {
+          "label": 1,
+          "type": "NTLM Token",
+          "so_mau": 18,
+          "loi_ML": 18,
+          "loi_Regex": 18
+        },
+        {
+          "label": 1,
+          "type": "NKEY Seed",
+          "so_mau": 58,
+          "loi_ML": 18,
+          "loi_Regex": 58
+        },
+        {
+          "label": 0,
+          "type": "JSON Web Token",
+          "so_mau": 41,
+          "loi_ML": 18,
+          "loi_Regex": 0
+        },
+        {
+          "label": 1,
+          "type": "CURL Options",
+          "so_mau": 17,
+          "loi_ML": 17,
+          "loi_Regex": 17
+        },
+        {
+          "label": 0,
+          "type": "UUID:Key",
+          "so_mau": 17,
+          "loi_ML": 16,
+          "loi_Regex": 0
+        },
+        {
+          "label": 1,
+          "type": "AWS Client ID",
+          "so_mau": 33,
+          "loi_ML": 13,
+          "loi_Regex": 0
+        },
+        {
+          "label": 1,
+          "type": "Dropbox App secret",
+          "so_mau": 14,
+          "loi_ML": 13,
+          "loi_Regex": 14
+        },
+        {
+          "label": 1,
+          "type": "UUID:Token",
+          "so_mau": 11,
+          "loi_ML": 11,
+          "loi_Regex": 11
+        },
+        {
+          "label": 0,
+          "type": "URL Credentials",
+          "so_mau": 88,
+          "loi_ML": 10,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Grafana Provisioned API Key",
+          "so_mau": 14,
+          "loi_ML": 9,
+          "loi_Regex": 0
+        },
+        {
+          "label": 1,
+          "type": "AWS S3 Bucket",
+          "so_mau": 10,
+          "loi_ML": 9,
+          "loi_Regex": 10
+        },
+        {
+          "label": 1,
+          "type": "Auth:Basic Authorization",
+          "so_mau": 9,
+          "loi_ML": 9,
+          "loi_Regex": 9
+        },
+        {
+          "label": 1,
+          "type": "AWS Client ID:Key",
+          "so_mau": 18,
+          "loi_ML": 8,
+          "loi_Regex": 0
+        },
+        {
+          "label": 1,
+          "type": "Auth",
+          "so_mau": 15,
+          "loi_ML": 7,
+          "loi_Regex": 15
+        },
+        {
+          "label": 1,
+          "type": "SQL Password",
+          "so_mau": 7,
+          "loi_ML": 7,
+          "loi_Regex": 7
+        },
+        {
+          "label": 1,
+          "type": "PEM Private Key",
+          "so_mau": 42,
+          "loi_ML": 7,
+          "loi_Regex": 5
+        },
+        {
+          "label": 1,
+          "type": "CMD Password",
+          "so_mau": 6,
+          "loi_ML": 6,
+          "loi_Regex": 6
+        },
+        {
+          "label": 1,
+          "type": "Basic Authorization",
+          "so_mau": 6,
+          "loi_ML": 6,
+          "loi_Regex": 6
+        },
+        {
+          "label": 1,
+          "type": "AWS Multi",
+          "so_mau": 15,
+          "loi_ML": 6,
+          "loi_Regex": 0
+        },
+        {
+          "label": 1,
+          "type": "Auth:Password",
+          "so_mau": 6,
+          "loi_ML": 6,
+          "loi_Regex": 6
+        },
+        {
+          "label": 0,
+          "type": "Auth",
+          "so_mau": 685,
+          "loi_ML": 6,
+          "loi_Regex": 1
+        },
+        {
+          "label": 1,
+          "type": "Key:Secret",
+          "so_mau": 18,
+          "loi_ML": 5,
+          "loi_Regex": 18
+        },
+        {
+          "label": 1,
+          "type": "Password:URL Credentials",
+          "so_mau": 4,
+          "loi_ML": 4,
+          "loi_Regex": 4
+        },
+        {
+          "label": 1,
+          "type": "Key:Password",
+          "so_mau": 4,
+          "loi_ML": 4,
+          "loi_Regex": 4
+        },
+        {
+          "label": 0,
+          "type": "AWS Client ID",
+          "so_mau": 13,
+          "loi_ML": 4,
+          "loi_Regex": 12
+        },
+        {
+          "label": 1,
+          "type": "Token:Auth",
+          "so_mau": 8,
+          "loi_ML": 3,
+          "loi_Regex": 5
+        },
+        {
+          "label": 1,
+          "type": "Password:Secret",
+          "so_mau": 3,
+          "loi_ML": 3,
+          "loi_Regex": 3
+        },
+        {
+          "label": 1,
+          "type": "Auth:Nonce",
+          "so_mau": 15,
+          "loi_ML": 3,
+          "loi_Regex": 15
+        },
+        {
+          "label": 1,
+          "type": "Secret:Key",
+          "so_mau": 13,
+          "loi_ML": 3,
+          "loi_Regex": 13
+        },
+        {
+          "label": 0,
+          "type": "Secret",
+          "so_mau": 307,
+          "loi_ML": 2,
+          "loi_Regex": 8
+        },
+        {
+          "label": 1,
+          "type": "Auth:Token",
+          "so_mau": 13,
+          "loi_ML": 2,
+          "loi_Regex": 3
+        },
+        {
+          "label": 1,
+          "type": "Credential",
+          "so_mau": 2,
+          "loi_ML": 2,
+          "loi_Regex": 2
+        },
+        {
+          "label": 1,
+          "type": "Bearer Authorization:Auth",
+          "so_mau": 2,
+          "loi_ML": 2,
+          "loi_Regex": 2
+        },
+        {
+          "label": 1,
+          "type": "Auth:Bearer Authorization",
+          "so_mau": 2,
+          "loi_ML": 2,
+          "loi_Regex": 2
+        },
+        {
+          "label": 1,
+          "type": "API",
+          "so_mau": 7,
+          "loi_ML": 1,
+          "loi_Regex": 7
+        },
+        {
+          "label": 0,
+          "type": "PEM Private Key",
+          "so_mau": 8,
+          "loi_ML": 1,
+          "loi_Regex": 2
+        },
+        {
+          "label": 1,
+          "type": "JSON Web Token:Bearer Authorization",
+          "so_mau": 1,
+          "loi_ML": 1,
+          "loi_Regex": 1
+        },
+        {
+          "label": 1,
+          "type": "Password:Auth",
+          "so_mau": 1,
+          "loi_ML": 1,
+          "loi_Regex": 1
+        },
+        {
+          "label": 1,
+          "type": "Firebase Domain",
+          "so_mau": 1,
+          "loi_ML": 1,
+          "loi_Regex": 1
+        },
+        {
+          "label": 0,
+          "type": "API",
+          "so_mau": 1236,
+          "loi_ML": 1,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "AWS Multi",
+          "so_mau": 2,
+          "loi_ML": 1,
+          "loi_Regex": 1
+        },
+        {
+          "label": 0,
+          "type": "Auth:UUID",
+          "so_mau": 1,
+          "loi_ML": 1,
+          "loi_Regex": 0
+        },
+        {
+          "label": 1,
+          "type": "Auth:JSON Web Token:Bearer Authorization",
+          "so_mau": 1,
+          "loi_ML": 1,
+          "loi_Regex": 1
+        },
+        {
+          "label": 1,
+          "type": "Auth:Key",
+          "so_mau": 15,
+          "loi_ML": 1,
+          "loi_Regex": 15
+        },
+        {
+          "label": 1,
+          "type": "Secret:Token",
+          "so_mau": 6,
+          "loi_ML": 1,
+          "loi_Regex": 6
+        },
+        {
+          "label": 1,
+          "type": "NKEY Seed:Key",
+          "so_mau": 1,
+          "loi_ML": 1,
+          "loi_Regex": 1
+        },
+        {
+          "label": 1,
+          "type": "Key:BASE64 Private Key",
+          "so_mau": 1,
+          "loi_ML": 1,
+          "loi_Regex": 1
+        },
+        {
+          "label": 1,
+          "type": "Secret:Auth",
+          "so_mau": 5,
+          "loi_ML": 1,
+          "loi_Regex": 1
+        },
+        {
+          "label": 1,
+          "type": "Key:Product Activation Key",
+          "so_mau": 1,
+          "loi_ML": 1,
+          "loi_Regex": 1
+        },
+        {
+          "label": 1,
+          "type": "PEM Private Key:Key",
+          "so_mau": 1,
+          "loi_ML": 1,
+          "loi_Regex": 0
+        },
+        {
+          "label": 1,
+          "type": "CMD Secret",
+          "so_mau": 1,
+          "loi_ML": 1,
+          "loi_Regex": 1
+        },
+        {
+          "label": 1,
+          "type": "BASE64 Private Key",
+          "so_mau": 1,
+          "loi_ML": 1,
+          "loi_Regex": 1
+        },
+        {
+          "label": 1,
+          "type": "Azure Access Token:JSON Web Token",
+          "so_mau": 3,
+          "loi_ML": 1,
+          "loi_Regex": 3
+        },
+        {
+          "label": 1,
+          "type": "JSON Web Token:Token",
+          "so_mau": 12,
+          "loi_ML": 1,
+          "loi_Regex": 12
+        },
+        {
+          "label": 1,
+          "type": "API:Password:Salt",
+          "so_mau": 1,
+          "loi_ML": 1,
+          "loi_Regex": 1
+        },
+        {
+          "label": 1,
+          "type": "API:Key",
+          "so_mau": 10,
+          "loi_ML": 1,
+          "loi_Regex": 4
+        },
+        {
+          "label": 0,
+          "type": "Password:Key:Secret",
+          "so_mau": 1,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Password:URL Credentials",
+          "so_mau": 10,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Salt:Password",
+          "so_mau": 1,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Secret:Key",
+          "so_mau": 5,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "URL Credentials:Password",
+          "so_mau": 17,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Secret:Token",
+          "so_mau": 1,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Token",
+          "so_mau": 690,
+          "loi_ML": 0,
+          "loi_Regex": 17
+        },
+        {
+          "label": 0,
+          "type": "Token:Auth:Secret",
+          "so_mau": 2,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "SQL Password",
+          "so_mau": 3,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Salt",
+          "so_mau": 4,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Key:Password",
+          "so_mau": 4,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Key:Secret",
+          "so_mau": 31,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Auth:Token",
+          "so_mau": 110,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Auth:Secret:Token",
+          "so_mau": 3,
+          "loi_ML": 0,
+          "loi_Regex": 3
+        },
+        {
+          "label": 0,
+          "type": "CMD Password",
+          "so_mau": 6,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "CMD Token",
+          "so_mau": 1,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Credential",
+          "so_mau": 81,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "CURL Options",
+          "so_mau": 8,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Dropbox App secret",
+          "so_mau": 16,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "JWK",
+          "so_mau": 3,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "API:Key",
+          "so_mau": 32,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "API:Secret",
+          "so_mau": 7,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Auth:Secret",
+          "so_mau": 2,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Auth:Salt",
+          "so_mau": 1,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Auth:Credential",
+          "so_mau": 1,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "API:Password",
+          "so_mau": 32,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "API:Key:Secret",
+          "so_mau": 1,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "API:Token",
+          "so_mau": 12,
+          "loi_ML": 0,
+          "loi_Regex": 1
+        },
+        {
+          "label": 0,
+          "type": "Auth:Key",
+          "so_mau": 2,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Auth:Password",
+          "so_mau": 5,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Password:Key",
+          "so_mau": 2,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Key:Token",
+          "so_mau": 8,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Nonce:Auth",
+          "so_mau": 2,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Password:API",
+          "so_mau": 25,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Password:Auth",
+          "so_mau": 4,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Password:Credential",
+          "so_mau": 1,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Key:AWS Multi:AWS Client ID",
+          "so_mau": 2,
+          "loi_ML": 0,
+          "loi_Regex": 2
+        },
+        {
+          "label": 0,
+          "type": "Key:AWS Client ID",
+          "so_mau": 2,
+          "loi_ML": 0,
+          "loi_Regex": 2
+        },
+        {
+          "label": 0,
+          "type": "Key:Nonce",
+          "so_mau": 1,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Key:Dropbox App secret",
+          "so_mau": 14,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Key:API:Secret",
+          "so_mau": 1,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 0,
+          "type": "Nonce",
+          "so_mau": 16,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 1,
+          "type": "CURL User Password",
+          "so_mau": 1,
+          "loi_ML": 0,
+          "loi_Regex": 1
+        },
+        {
+          "label": 1,
+          "type": "Dropbox App secret:Password",
+          "so_mau": 17,
+          "loi_ML": 0,
+          "loi_Regex": 17
+        },
+        {
+          "label": 1,
+          "type": "Key:AWS Client ID",
+          "so_mau": 2,
+          "loi_ML": 0,
+          "loi_Regex": 2
+        },
+        {
+          "label": 1,
+          "type": "Key:Auth",
+          "so_mau": 11,
+          "loi_ML": 0,
+          "loi_Regex": 11
+        },
+        {
+          "label": 1,
+          "type": "Key:NKEY Seed",
+          "so_mau": 1,
+          "loi_ML": 0,
+          "loi_Regex": 1
+        },
+        {
+          "label": 1,
+          "type": "Salt",
+          "so_mau": 1,
+          "loi_ML": 0,
+          "loi_Regex": 1
+        },
+        {
+          "label": 1,
+          "type": "Postman Credentials",
+          "so_mau": 1,
+          "loi_ML": 0,
+          "loi_Regex": 1
+        },
+        {
+          "label": 1,
+          "type": "Tencent WeChat API App ID",
+          "so_mau": 4,
+          "loi_ML": 0,
+          "loi_Regex": 4
+        },
+        {
+          "label": 1,
+          "type": "Token:Secret",
+          "so_mau": 6,
+          "loi_ML": 0,
+          "loi_Regex": 0
+        },
+        {
+          "label": 1,
+          "type": "Token:UUID",
+          "so_mau": 57,
+          "loi_ML": 0,
+          "loi_Regex": 52
+        }
+      ],
+      "by_path_context": {
+        "thư mục test/mẫu": {
+          "so_dong": 3220,
+          "ti_le_secret": 0.35403726708074534,
+          "precision": 0.8725868725868726,
+          "recall": 0.39649122807017545,
+          "f1": 0.5452352231604343,
+          "fpr": 0.03173076923076923,
+          "tp": 452,
+          "fp": 66,
+          "fn": 688,
+          "tn": 2014
+        },
+        "thư mục khác": {
+          "so_dong": 8555,
+          "ti_le_secret": 0.08568088836937464,
+          "precision": 0.6254180602006689,
+          "recall": 0.5102319236016372,
+          "f1": 0.5619834710743801,
+          "fpr": 0.028637177192533878,
+          "tp": 374,
+          "fp": 224,
+          "fn": 359,
+          "tn": 7598
+        }
+      }
+    }
+  }
+}

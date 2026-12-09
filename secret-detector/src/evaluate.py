@@ -362,12 +362,13 @@ def plot_precision_vs_prevalence(results, path):
 
 # ------------------------------------------------------------- báo cáo
 def write_report(path, tag, threshold, results, split="test"):
+    split_label = "validation" if split == "val" else "test"
     L = [f"# Báo cáo đánh giá cấp dòng ({'VALIDATION' if split == 'val' else 'TEST'}) — model `{tag}`", "",
          f"Ngưỡng cảnh báo: {threshold}. Điểm của dòng = điểm cao nhất của các candidate trong dòng.", ""]
     for src, r in results.items():
         ml, ci, pr = r["metrics"][r["ml_name"]], r["confidence_intervals"], r["probabilistic"]
         f = r["funnel"]
-        L += [f"## {SOURCE_LABELS[src]} (test: {r['n_lines']} dòng, {r['n_repos']} repo, {fmt_pct(r['prevalence'])} là secret)", "",
+        L += [f"## {SOURCE_LABELS[src]} ({split_label}: {r['n_lines']} dòng, {r['n_repos']} repo, {fmt_pct(r['prevalence'])} là secret)", "",
               "| Phương pháp | Precision | Recall | F1 | FPR | FP | FN |", "|---|---|---|---|---|---|---|"]
         for name, m in r["metrics"].items():
             L.append(f"| {name} | {fmt_pct(m['precision'])} | {fmt_pct(m['recall'])} | {fmt_pct(m['f1'])} | "
