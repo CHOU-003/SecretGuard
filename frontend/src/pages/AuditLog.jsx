@@ -4,9 +4,7 @@ import { useAuditLog } from '../hooks/useAuditLog';
 import DashboardLayout from '../components/layout/DashboardLayout.jsx';
 
 const ACTIONS = {
-
   threshold_changed: 'Đổi ngưỡng chặn',
-
 };
 
 const selectCls =
@@ -16,10 +14,12 @@ const btnCls =
   'rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-white ' +
   'transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40';
 
+
 const VALUE_TONE = {
   high: 'bg-red-500/15 text-red-300 border-red-500/40',
   medium: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
 };
+
 
 function ValueBadge({ value }) {
   if (value == null || value === '') return <span className="text-white/40">—</span>;
