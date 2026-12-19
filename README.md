@@ -1,11 +1,13 @@
-# SecretGuard 🔐
+# SecretGuard
 
-Hệ thống **tự động phát hiện và ngăn chặn rò rỉ secret** (API key, token, mật khẩu, khóa riêng tư, chuỗi kết nối...) trong mã nguồn **trước khi triển khai** theo hướng DevSecOps: chặn ngay ở Git hook, chặn lại ở CI, và chỉ cho phép deploy khi bước quét thành công.
+SecretGuard là hệ thống phát hiện secret trong mã nguồn, tích hợp vào Git pre-commit hook và GitHub Actions. Python scanning engine trích xuất candidate, tính feature và chấm điểm bằng mô hình ML; backend Node.js lưu lịch sử quét vào SQL Server và cung cấp API cho dashboard React.
+
+> **Phạm vi:** hệ thống phát hiện theo heuristic/ML, không xác minh secret còn hiệu lực và không thay thế quy trình quản lý secret. Hook có thể bị bỏ qua; để bắt buộc kiểm tra khi merge cần cấu hình branch protection trên GitHub.
 
 ## Mục lục
 
 - [Kiến trúc hệ thống](#kiến-trúc-hệ-thống)
-- [Kết quả chính](#kết-quả-chính)
+- [Kết quả đánh giá](#kết-quả-đánh-giá)
 - [Công nghệ sử dụng](#công-nghệ-sử-dụng)
 - [Cấu trúc thư mục](#cấu-trúc-thư-mục)
 - [Cài đặt](#cài-đặt)
@@ -41,21 +43,21 @@ Hệ thống **tự động phát hiện và ngăn chặn rò rỉ secret** (API
 
 **Nguyên tắc thiết kế.** Quyết định chặn luôn do Scanning Engine đưa ra tại chỗ, không phụ thuộc backend hay mạng. Backend chỉ ghi nhận lịch sử và phục vụ dashboard. Hook cục bộ có thể bị bỏ qua bằng `git commit --no-verify`, nên điểm chặn bắt buộc là bước `secret-scan` trong CI kết hợp branch protection.
 
-## Kết quả chính
+## Kết quả đánh giá
 
-Đánh giá ở mức **dòng mã** trên CredData (dữ liệu thật), chia theo repository. Số liệu **validation** (dùng để chọn mô hình và ngưỡng); số liệu **test** điền sau khi chạy đánh giá cuối.
+Kết quả dưới đây lấy từ báo cáo **test** đã lưu trong repository, trên CredData ở mức dòng mã (7.438 dòng, 51 repository; 22,30% dòng mang nhãn secret). Ngưỡng cảnh báo là 0,5 và ngưỡng chặn là 0,8.
 
-|Phương pháp|Precision|Recall|F1|FPR|
-|---|---|---|---|---|
-|Regex|73,9%|8,9%|15,9%|0,60%|
-|Gitleaks 8.30.1|89,6%|20,7%|33,6%|0,45%|
-|TruffleHog 3.99.7 (không xác minh)|24,7%|1,1%|2,2%|0,65%|
-|**SecretGuard, mức cảnh báo (≥ 0,5)**|64,8%|56,0%|60,1%|5,75%|
-|**SecretGuard, mức chặn (≥ 0,8)**|78,5%|36,4%|49,7%|1,89%|
+| Phương pháp | Precision | Recall | F1 | FPR |
+| --- | --- :|---:|---:|---:|
+| Regex | 87,20% | 17,24% | 28,79% | 0,73% |
+| Gitleaks 8.30.1 | 92,16% | 25,50% | 39,94% | 0,62% |
+| TruffleHog 3.99.7 (tắt xác minh) | 38,46% | 1,21% | 2,34% | 0,55% |
+| **SecretGuard, cảnh báo (điểm ≥ 0,5)** | 82,30% | 64,20% | 72,13% | 3,96% |
+| **SecretGuard, chặn (điểm ≥ 0,8)** | 87,84% | 48,34% | 62,36% | 1,92% |
 
-Số liệu test: 【TEST: điền từ `reports/production/evaluation_report.md` và `reports/tool_benchmark.md`】.
+Đây là kết quả trên tập test của CredData; tỷ lệ secret trong tập này không đại diện cho mọi repository. FPR cao hơn có thể dẫn đến nhiều cảnh báo giả khi áp dụng ở môi trường có tỷ lệ secret thấp. Các công cụ được chạy với cấu hình mặc định; TruffleHog dùng `--no-verification`, Gitleaks dùng `--redact`. Không nên diễn giải đây là so sánh toàn diện trên mọi loại secret/dữ liệu. Đây là kết quả production ban đầu; sau khi xem lỗi test và điều chỉnh candidate/training, model `creddata_candidate_v3` cũng được chạy trên cùng test với mục đích thăm dò. Kết quả sau điều chỉnh không còn là đánh giá độc lập; cần holdout mới để xác nhận phiên bản sau điều chỉnh.
 
-Đọc kết quả một cách thận trọng: Gitleaks chính xác hơn nhưng bắt ít hơn nhiều; mô hình được huấn luyện trên cùng phân phối dữ liệu còn hai công cụ kia thì không; TruffleHog bị tắt bước xác minh. Chi tiết và các hạn chế ở [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
+Báo cáo chi tiết, khoảng tin cậy và giao thức đánh giá: [secret-detector/reports/production/evaluation_report.md](secret-detector/reports/production/evaluation_report.md), [secret-detector/reports/tool_benchmark.md](secret-detector/reports/tool_benchmark.md) và [EXPERIMENTS.md](EXPERIMENTS.md).
 
 ## Công nghệ sử dụng
 
@@ -67,51 +69,42 @@ Số liệu test: 【TEST: điền từ `reports/production/evaluation_report.md
 |Frontend|React + Vite|
 |Authentication|JWT (access token) + refresh token cho quản trị viên; API key riêng cho engine|
 |CI/CD|GitHub Actions|
-|Triển khai|AWS EC2 (Ubuntu) + Nginx + PM2|
+|Triển khai|AWS EC2 (Ubuntu), Nginx và PM2 (qua GitHub Actions; cần cấu hình máy chủ trước)|
 
 ## Cấu trúc thư mục
 
 ```bash
 secret-guard/
-├── .github/workflows/         devsecops-ci.yml: secret-scan, rồi deploy (needs: secret-scan)
-├── backend/                   REST API (Node.js + Express), schema SQL
-├── frontend/                  Dashboard quản trị (React)
-├── deploy/                    secretguard-nginx.conf, setup.sh (dựng máy chủ EC2)
-├── docs/                      DATASET.md, EXPERIMENTS.md, CI_CD_DEMO.md
-├── .secretguardignore         (tùy chọn) file/thư mục được loại khỏi quét
-└── secret-detector/           Scanning Engine
-    ├── main.py                điểm vào của hook và CI
-    ├── install_hook.py        cài Git hook pre-commit
-    ├── requirements.txt       thư viện đã ghim phiên bản
-    ├── models/                secret_ml_model.pkl, feature_columns.pkl, model_card.json
-    │   └── experiments/       các thí nghiệm huấn luyện (không commit)
-    ├── data/                  dữ liệu tổng hợp; external/ (CredData) và features/ không commit
-    ├── reports/               kết quả đánh giá (không commit)
-    └── src/
-        ├── regex_scanner.py, entropy_scanner.py     thuật toán nền, dùng làm đối chứng
-        ├── candidate.py                              trích candidate (4 nguồn)
-        ├── feature_extractor.py                      36 feature
-        ├── scoring.py                                chấm điểm cấp dòng, dùng chung
-        ├── build_dataset.py, import_external.py      dữ liệu tổng hợp, nạp CredData
-        ├── check_dataset.py                          kiểm tra overlap dữ liệu
-        ├── build_features.py, train_ml.py            trích feature, huấn luyện
-        └── evaluate.py, benchmark_tools.py, measure_time.py   đánh giá, so sánh, đo thời gian
+├── .github/workflows/secret-scan.yml  quét CI và deploy phụ thuộc vào bước quét
+├── backend/                           API Express và mã truy cập SQL Server
+├── frontend/                          giao diện React + Vite
+├── deploy/                            setup.sh và secret-security.conf
+├── secret-detector/                   scanning engine Python
+│   ├── main.py, requirements*.txt     CLI và dependencies
+│   ├── models/                         mô hình production, model card và thí nghiệm
+│   ├── reports/                        báo cáo đánh giá/benchmark đang có trong repo
+│   ├── src/                            trích candidate, feature, train, evaluate
+│   └── tests/                          kiểm thử Python
+├── DATASET.md, EXPERIMENTS.md          tài liệu dữ liệu và thực nghiệm (ở thư mục gốc)
+└── .gitignore
+
+`.secretguardignore` là file tùy chọn do người dùng tạo ở thư mục gốc; file này không có sẵn trong repository.
 ```
 
 ## Cài đặt
 
 ### Yêu cầu hệ thống
 
-- Python (dùng **cùng phiên bản** với phiên bản đã huấn luyện mô hình; xem `models/model_card.json` và `requirements.txt`, vì mô hình lưu bằng pickle gắn với phiên bản thư viện)
-- Node.js 18+ (khuyến nghị 20)
-- SQL Server 2019+ (bật **Mixed Mode Authentication** và **TCP/IP**)
+- Python 3.14 (phiên bản đang dùng trong GitHub Actions; xem `secret-detector/requirements.txt` và model card)
+- Node.js `^20.19.0` hoặc `>=22.12.0` và npm (theo yêu cầu của Vite trong lockfile; script triển khai cài Node.js 20.x)
+- SQL Server (máy triển khai mẫu cài SQL Server 2022)
 - Git
 
 ### 1. Clone repository
 
 ```bash
-git clone <repo-url>
-cd secret-guard
+git clone https://github.com/CHOU-003/SecretGuard.git
+cd SecretGuard
 ```
 
 ### 2. Scanning Engine
@@ -119,10 +112,13 @@ cd secret-guard
 ```bash
 cd secret-detector
 python -m venv venv
-venv\Scripts\activate          # Windows
-# source venv/bin/activate     # Linux, macOS
+.\venv\Scripts\Activate.ps1    # Windows PowerShell
+# Linux/macOS: source venv/bin/activate
+python --version               # cần là Python 3.14
 pip install -r requirements.txt
 ```
+
+Lệnh tiếp theo chạy từ thư mục gốc repository (mở terminal mới hoặc chạy `cd ..` trước).
 
 ### 3. Backend
 
@@ -140,13 +136,13 @@ npm install
 
 ### 5. Cơ sở dữ liệu
 
-Chạy file `schema.sql` (trong `backend/`) trên SQL Server để tạo các bảng: `projects`, `scans`, `findings`, `audit_log`, `users`, `refresh_tokens`.
+Backend cần SQL Server, bật SQL authentication (Mixed Mode) và TCP/IP, cùng các bảng mà API sử dụng. **Repository hiện không có file `schema.sql`/migration và backend không tự tạo bảng khi khởi động**; cần chuẩn bị database với schema tương thích trước khi chạy backend. Không có đủ cơ sở để hướng dẫn chạy một lệnh SQL khởi tạo từ repository hiện tại.
 
 ## Cấu hình môi trường
 
 Không commit các file `.env`. Dùng giá trị ngẫu nhiên riêng, **không dùng lại giá trị trong ví dụ**.
 
-`backend/.env`:
+Tạo `backend/.env`:
 
 ```dotenv
 DB_USER=secretguard_app
@@ -164,7 +160,7 @@ SERVICE_API_KEY=<chuỗi ngẫu nhiên, dùng chung với engine>
 FRONTEND_URL=http://localhost:5173
 ```
 
-`secret-detector/.env` (để engine ghi kết quả về backend):
+Các biến SMTP/email là tùy chọn. Tạo `secret-detector/.env` nếu muốn engine gửi kết quả quét đến backend:
 
 ```dotenv
 BACKEND_URL=http://localhost:3000
@@ -173,22 +169,40 @@ SERVICE_API_KEY=<cùng giá trị với backend>
 
 Tạo chuỗi ngẫu nhiên: `python -c "import secrets; print(secrets.token_hex(32))"`.
 
-## Chạy dự án
-
-### Backend và frontend
+Sau khi đã tạo database/schema và cấu hình `backend/.env`, tạo tài khoản quản trị một lần:
 
 ```bash
-cd backend && npm run dev
-cd frontend && npm run dev
+cd backend
+node src/scripts/seedAdmin.js USERNAME PASSWORD
+```
+
+Thay `USERNAME` và `PASSWORD` bằng giá trị bạn chọn. Lệnh nhận mật khẩu qua tham số dòng lệnh; tránh dùng mật khẩu thật trong shell có lưu lịch sử.
+
+## Chạy dự án
+
+Mở hai terminal từ thư mục gốc repository.
+
+### Backend
+
+```bash
+cd backend
+npm start
+```
+
+### Frontend
+
+```bash
+cd frontend
+npm run dev
 ```
 
 ### Cài Git hook pre-commit (chặn secret tại máy lập trình viên)
 
 ```bash
-python secret-detector/install_hook.py
+python secret-detector/src/install_hook.py
 ```
 
-Hook nằm trong `.git/hooks` nên không được Git theo dõi; **mỗi máy chạy lệnh này một lần**. Hook gọi Python của `secret-detector/venv`, hủy commit khi có phát hiện vượt ngưỡng chặn, và nói rõ lý do (mã 1: bị chặn; mã 2: engine lỗi). Gỡ hook: `python secret-detector/install_hook.py --uninstall`.
+Hook nằm trong `.git/hooks` nên không được Git theo dõi; **mỗi máy chạy lệnh này một lần**. Hook gọi Python trong `secret-detector/venv` và hủy commit nếu engine trả mã khác 0. Gỡ hook: `python secret-detector/src/install_hook.py --uninstall`.
 
 ### Quét thủ công
 
@@ -205,9 +219,9 @@ python secret-detector/main.py --path . --mode full --no-report
 |`--warn-threshold`|Ngưỡng cảnh báo (mặc định 0,5)|
 |`--threshold`|Ngưỡng chặn (mặc định 0,8)|
 |`--no-report`|Không gửi kết quả về backend|
-|`--model|`production` (mặc định) hoặc tên thí nghiệm trong `models/experiments/`|
+|`--model`|`production` (mặc định) hoặc tên thí nghiệm trong `models/experiments/`|
 
-Mã thoát: `0` cho qua, `1` bị chặn, `2` lỗi của engine. Giá trị secret luôn bị che khi in (ví dụ `AK***(20)`).
+Mã thoát: `0` cho qua (kể cả chỉ có cảnh báo), `1` bị chặn hoặc engine gặp lỗi. Giá trị secret được che khi in; không xem nội dung console như nơi lưu trữ an toàn.
 
 ### Loại trừ có kiểm soát
 
@@ -218,16 +232,16 @@ Số dòng và số file bị loại luôn được in ra để việc lạm d�
 
 ## CI/CD
 
-Workflow `.github/workflows/devsecops-ci.yml`:
+Workflow `.github/workflows/secret-scan.yml`:
 
 1. **`secret-scan`**: chạy ở mọi push và pull request vào `develop` và `main`; quét toàn repo (`--mode full`), thất bại khi có phát hiện vượt ngưỡng chặn.
 2. **`deploy`**: `needs: secret-scan`, chỉ chạy khi push lên `main`; đồng bộ mã lên EC2, dựng frontend, khởi động lại backend bằng PM2.
 
-Cần cấu hình trên GitHub: secrets `EC2_HOST`, `EC2_USER`, `EC2_SSH_KEY`, `SERVICE_API_KEY`; variable `BACKEND_URL`; và **branch protection yêu cầu check `secret-scan` thành công** (không có bước này thì ai cũng merge được dù scan đỏ). Hướng dẫn từng bước và cách demo: [docs/CI_CD_DEMO.md](docs/CI_CD_DEMO.md).
+Cần cấu hình trên GitHub cho deploy: secrets `EC2_HOST`, `EC2_USER`, `EC2_SSH_KEY`; tạo Environment tên `production`. Để CI ghi kết quả scan về backend, cấu hình thêm secret `SERVICE_API_KEY` và variable `BACKEND_URL` (không cấu hình thì job scan vẫn chạy, nhưng không gửi lịch sử về backend). Để chặn merge khi scan thất bại, cấu hình branch protection yêu cầu check `secret-scan` thành công. Workflow chạy với Python 3.14.
 
 ## Tái lập thực nghiệm
 
-Chạy trong `secret-detector`, theo thứ tự. Chi tiết và cách diễn giải: [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
+Chạy trong `secret-detector`, theo thứ tự. Dữ liệu CredData cần được tải/chuẩn bị riêng theo [DATASET.md](DATASET.md); dữ liệu không được lưu trong repository.
 
 ```bash
 python -m src.build_dataset                                   # dữ liệu tổng hợp (chỉ để kiểm tra quy trình)
@@ -243,16 +257,14 @@ python -m src.evaluate --models production --sources creddata --threshold 0.8
 python -m src.benchmark_tools --model production --sources creddata --gitleaks <gitleaks.exe> --trufflehog <trufflehog.exe> --warn-threshold 0.5 --threshold 0.8
 ```
 
-Mỗi lần chạm tập test được ghi vào `reports/test_access_log.txt`. Seed cố định là 42; mỗi mô hình có `model_card.json`.
+Mỗi lần chạm tập test được ghi vào `reports/test_access_log.txt`. Seed cố định là 42; model card nằm cùng model ở `models/`.
 
 ## Dữ liệu
 
 - **CredData** (Samsung, dữ liệu thật): các dòng mã nguồn nghi vấn từ các dự án mã nguồn mở, do người duyệt gán nhãn; giá trị credential đã được làm mờ. Dùng để huấn luyện và đánh giá. Chia theo repository.
 - **Dữ liệu tổng hợp** do tác giả sinh: chỉ dùng để kiểm tra quy trình; mô hình học từ nó không áp dụng được cho dữ liệu thật.
 
-Nguồn gốc, schema, thống kê, cách chia và kiểm tra overlap: [docs/DATASET.md](docs/DATASET.md). **Không commit** `data/external/`, `data/features/` và `reports/` (chứa nội dung mã nguồn của các dự án khác), và không gọi API thật bằng bất kỳ khóa nào tìm thấy trong dữ liệu.
-
-`.gitignore` khuyến nghị: `.env`, `secret-detector/venv/`, `secret-detector/data/external/`, `secret-detector/data/features/`, `secret-detector/reports/`, `secret-detector/models/experiments/`.
+Nguồn gốc, schema, thống kê, cách chia và kiểm tra overlap: [DATASET.md](DATASET.md). Dữ liệu CredData và dữ liệu trích xuất không được kèm trong repository; không dùng credential tìm thấy trong dữ liệu để gọi dịch vụ thật.
 
 ## Tính năng và hạn chế
 
@@ -262,30 +274,28 @@ Nguồn gốc, schema, thống kê, cách chia và kiểm tra overlap: [docs/DAT
 - [x] Git hook pre-commit (đọc nội dung staged) và script cài đặt
 - [x] Bước quét CI (`--mode full`), cổng chặn deploy (`needs`)
 - [x] Backend ↔ SQL Server; API ghi nhận và truy vấn lịch sử quét; xác thực JWT (quản trị viên) và API key (engine)
-- [x] Dashboard: tổng quan theo trạng thái và lịch sử quét
+- [x] Dashboard: tổng quan, thống kê, lịch sử và chi tiết lần quét
+- [x] Quản lý project và xem audit log
 - [x] Cơ chế loại trừ có kiểm soát, che giá trị secret khi in
 - [x] Bộ công cụ dữ liệu, huấn luyện, đánh giá, so sánh với Gitleaks và TruffleHog, đo thời gian
 
 ### Chưa làm
 
-- [ ] Dashboard: biểu đồ, audit log, quản lý project và cấu hình ngưỡng, duyệt hoặc đánh dấu báo nhầm
+- [ ] Cấu hình ngưỡng từ dashboard; duyệt hoặc đánh dấu báo nhầm
 - [ ] Quét lịch sử commit
-- [ ] Vòng phản hồi để huấn luyện lại mô hình
 
 ### Hạn chế đã biết
 
-- Recall còn hạn chế (xem docs/EXPERIMENTS.md); bộ trích candidate bỏ sót dạng `Authorization: Bearer ...`, giá trị bọc trong lời gọi hàm và một phần mật khẩu trong URL.
-- Điểm tin cậy quá tự tin ở các dải điểm cao; không nên hiểu "điểm 0,95" là 95% xác suất.
-- Precision phụ thuộc mạnh vào tỉ lệ secret thực tế; khi secret hiếm, phần lớn cảnh báo là báo nhầm.
 - Ở chế độ pre-commit, `commit_hash` ghi vào cơ sở dữ liệu là commit cha.
 - Chưa xác minh khóa còn hiệu lực (cố ý, vì lý do an toàn).
 
 ## Tài liệu
 
-- [docs/DATASET.md](docs/DATASET.md): nguồn gốc dữ liệu, schema, thống kê, kiểm tra overlap
-- [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md): giao thức, kết quả thực nghiệm, thời gian xử lý
-- [docs/CI_CD_DEMO.md](docs/CI_CD_DEMO.md): cấu hình branch protection và demo Pull Request bị chặn
+- [DATASET.md](DATASET.md): nguồn gốc dữ liệu, schema, thống kê, kiểm tra overlap
+- [EXPERIMENTS.md](EXPERIMENTS.md): giao thức, kết quả thực nghiệm, thời gian xử lý
+- [secret-detector/reports/production/evaluation_report.md](secret-detector/reports/production/evaluation_report.md): báo cáo đánh giá production
+- [secret-detector/reports/tool_benchmark.md](secret-detector/reports/tool_benchmark.md): so sánh với Gitleaks và TruffleHog
 
 ## Giấy phép
 
-Đồ án tốt nghiệp, mục đích học thuật. Dữ liệu CredData và các công cụ bên thứ ba (Gitleaks, TruffleHog) tuân theo giấy phép riêng của chúng.
+Repository chưa công bố giấy phép phần mềm. Dữ liệu CredData và các công cụ bên thứ ba (Gitleaks, TruffleHog) tuân theo giấy phép riêng của chúng.
