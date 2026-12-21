@@ -5,7 +5,10 @@ let transporter = null;
 function getTransporter() {
   if (transporter) return transporter;
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) return null; // chưa cấu hình -> bỏ qua
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
+    console.warn('[Mailer] Bỏ qua email thông báo: thiếu SMTP_HOST, SMTP_USER hoặc SMTP_PASS.');
+    return null;
+  }
   const port = Number(SMTP_PORT) || 587;
   transporter = nodemailer.createTransport({
     host: SMTP_HOST,
@@ -70,7 +73,11 @@ function buildHtml({ scanId, projectName, branch, commitHash, triggerType, findi
 async function notifyBlockedScan(scan) {
   const t = getTransporter();
   const to = (process.env.NOTIFY_EMAILS || '').split(',').map((s) => s.trim()).filter(Boolean);
-  if (!t || to.length === 0) return; // chưa cấu hình thì im lặng
+  if (!t) return;
+  if (to.length === 0) {
+    console.warn('[Mailer] Bỏ qua email thông báo: chưa cấu hình NOTIFY_EMAILS.');
+    return;
+  }
 
   await t.sendMail({
     from: process.env.MAIL_FROM || process.env.SMTP_USER,
