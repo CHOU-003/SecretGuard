@@ -158,9 +158,16 @@ JWT_ACCESS_EXPIRES=15m
 JWT_REFRESH_EXPIRES_DAYS=7
 SERVICE_API_KEY=<chuỗi ngẫu nhiên, dùng chung với engine>
 FRONTEND_URL=http://localhost:5173
+
+# Tùy chọn: gửi email khi scan bị chặn (cấu hình SMTP của nhà cung cấp email)
+SMTP_HOST=<máy chủ SMTP>
+SMTP_PORT=587
+SMTP_USER=<tài khoản SMTP>
+SMTP_PASS=<mật khẩu hoặc app password SMTP>
+NOTIFY_EMAILS=<địa chỉ nhận thông báo>
 ```
 
-Các biến SMTP/email là tùy chọn. Tạo `secret-detector/.env` nếu muốn engine gửi kết quả quét đến backend:
+Các biến SMTP/email là tùy chọn; backend gửi email cho scan `blocked` từ pre-commit/CI. Khởi động lại backend sau khi sửa `.env`. Tạo `secret-detector/.env` để engine gửi kết quả quét đến backend:
 
 ```dotenv
 BACKEND_URL=http://localhost:3000
