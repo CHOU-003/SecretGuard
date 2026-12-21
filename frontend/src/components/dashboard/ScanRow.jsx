@@ -11,7 +11,7 @@ export default function ScanRow({ scan }) {
   const detailPath = `/scans/${scan.id}`;
 
   return (
-    <tr className="border-t border-rim/50 transition-colors hover:bg-white/[0.03]">
+    <tr className="border-t border-rim/50 transition-colors hover:bg-white/3">
       <td className="px-5 py-3">
         <StatusBadge status={scan.status} />
       </td>
