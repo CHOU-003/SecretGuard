@@ -7,6 +7,7 @@ import { useDashboardData } from '../hooks/useDashboardData.js';
 export default function Dashboard() {
   const { scans, stats, loading, error } = useDashboardData();
 
+
   return (
     <DashboardLayout>
       <Alert>
@@ -16,5 +17,6 @@ export default function Dashboard() {
       <StatsGrid stats={stats} scans={scans} loading={loading} />
       <ScanHistory scans={scans} loading={loading} />
     </DashboardLayout>
+
   );
 }
