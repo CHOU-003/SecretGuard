@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { SearchIcon, CalendarIcon, CheckIcon } from '../common/icons.jsx';
+import { SearchIcon, CalendarIcon, CheckIcon } from '../common/Icons.jsx';
 import { TIME_RANGES } from '../../constants/scanFilters.js';
 import { useClickOutside } from '../../hooks/useClickOutside.js';
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CopyIcon, CheckIcon } from '../common/icons.jsx';
+import { CopyIcon, CheckIcon } from '../common/Icons.jsx';
 
 export default function CopyButton({ value, label = 'Sao chép' }) {
   const [copied, setCopied] = useState(false);

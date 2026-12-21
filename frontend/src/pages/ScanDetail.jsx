@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import DashboardLayout from '../components/layout/DashboardLayout.jsx';
 import Alert from '../components/common/Alert.jsx';
-import { ArrowLeftIcon } from '../components/common/icons.jsx';
+import { ArrowLeftIcon } from '../components/common/Icons.jsx';
 import ScanSummary from '../components/scan-detail/ScanSummary.jsx';
 import ScanVerdict from '../components/scan-detail/ScanVerdict.jsx';
 import FindingsTable from '../components/scan-detail/FindingsTable.jsx';

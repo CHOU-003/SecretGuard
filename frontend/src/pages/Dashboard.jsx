@@ -1,5 +1,5 @@
 import DashboardLayout from '../components/layout/DashboardLayout.jsx';
-import StatsGrid from '../components/dashboard/StatsGrid.jsx';
+import StatsGrid from '../components/dashboard/Statsgrid.jsx';
 import ScanHistory from '../components/dashboard/ScanHistory.jsx';
 import Alert from '../components/common/Alert.jsx';
 import { useDashboardData } from '../hooks/useDashboardData.js';

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import StatusBadge from '../ui/StatusBadge.jsx';
 import StatusGlyph from '../ui/StatusGlyph.jsx';
 import CopyButton from './CopyButton.jsx';
-import { BranchIcon, CalendarIcon, ChevronRightIcon } from '../common/icons.jsx';
+import { BranchIcon, CalendarIcon, ChevronRightIcon } from '../common/Icons.jsx';
 import { TONES, getFindingsTone } from '../../constants/status.js';
 import { formatDateTime, shortHash } from '../../utils/format.js';
 

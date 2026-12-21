@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useClickOutside } from '../../hooks/useClickOutside.js';
-import { ChevronDownIcon, LogoutIcon } from '../common/icons.jsx';
+import { ChevronDownIcon, LogoutIcon } from '../common/Icons.jsx';
 
 export default function UserMenu() {
   const { user, logout } = useAuth();

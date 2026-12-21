@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import TextField from './TextField.jsx';
-import { LockIcon, EyeIcon, EyeOffIcon } from './icons.jsx';
+import TextField from './Textfield.jsx';
+import { LockIcon, EyeIcon, EyeOffIcon } from './Icons.jsx';
 
 export default function PasswordField(props) {
   const [visible, setVisible] = useState(false);

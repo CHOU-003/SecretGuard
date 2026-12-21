@@ -1,4 +1,4 @@
-import { SpinnerIcon } from './icons.jsx';
+import { SpinnerIcon } from './Icons.jsx';
 
 export default function Button({
   icon: Icon,

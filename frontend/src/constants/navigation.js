@@ -1,4 +1,4 @@
-import { HomeIcon, ClockIcon,ProjectIcon, AuditLogIcon, ChartIcon } from '../components/common/icons.jsx';
+import { HomeIcon, ClockIcon,ProjectIcon, AuditLogIcon, ChartIcon } from '../components/common/Icons.jsx';
 
 export const NAV_ITEMS = [
   { label: 'Tổng quan', to: '/', icon: HomeIcon },

@@ -1,5 +1,5 @@
 import StatCard from '../ui/StatCard.jsx';
-import { TargetIcon, LockIcon, WarningIcon, CheckIcon } from '../common/icons.jsx';
+import { TargetIcon, LockIcon, WarningIcon, CheckIcon } from '../common/Icons.jsx';
 import { trend } from '../../utils/scanStats.js';
 
 const CARDS = [

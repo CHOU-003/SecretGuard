@@ -1,9 +1,9 @@
 import Logo from '../common/Logo.jsx';
-import TextField from '../common/TextField.jsx';
-import PasswordField from '../common/PasswordField.jsx';
+import TextField from '../common/Textfield.jsx';
+import PasswordField from '../common/Passwordfield.jsx';
 import Button from '../common/Button.jsx';
 import Alert from '../common/Alert.jsx';
-import { UserIcon, LoginIcon } from '../common/icons.jsx';
+import { UserIcon, LoginIcon } from '../common/Icons.jsx';
 import { useLoginForm } from '../../hooks/useLoginForm.js';
 
 export default function LoginForm() {

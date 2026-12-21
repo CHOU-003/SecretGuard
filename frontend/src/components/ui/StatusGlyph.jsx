@@ -1,5 +1,5 @@
 import { TONES } from '../../constants/status.js';
-import { ExclamationIcon, CheckIcon } from '../common/icons.jsx';
+import { ExclamationIcon, CheckIcon } from '../common/Icons.jsx';
 
 const ICONS = { alert: ExclamationIcon, check: CheckIcon };
 
