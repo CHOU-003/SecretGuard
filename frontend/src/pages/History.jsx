@@ -50,7 +50,9 @@ export default function History() {
     }
   }
 
+
   const hasFilter = Object.values(filters).some(Boolean);
+
 
   return (
     <DashboardLayout>
