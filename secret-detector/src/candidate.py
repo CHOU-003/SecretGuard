@@ -27,10 +27,10 @@ from collections import Counter
 from src.regex_scanner import PATTERNS
 from src.entropy_scanner import calculate_shannon_entropy
 
-MAX_LINE_CHARS = 3000          # dòng dài hơn (file minify...) bị bỏ qua
+MAX_LINE_CHARS = 3000
 MAX_CANDIDATES_PER_LINE = 8
-MIN_QUOTED_LEN = 6             # giá trị trong dấu nháy
-MIN_UNQUOTED_LEN = 8           # giá trị không có dấu nháy
+MIN_QUOTED_LEN = 6
+MIN_UNQUOTED_LEN = 8
 MIN_URL_PASSWORD_LEN = 3
 MIN_BARE_LEN = 20
 MIN_BARE_ENTROPY = 3.2

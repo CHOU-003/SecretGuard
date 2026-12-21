@@ -1,39 +1,3 @@
-"""
-main.py (v3) — Secret Detection Engine: quét, chặn và ghi log
-
-Dùng ở 2 nơi (giao diện dòng lệnh giữ nguyên so với bản trước):
-    pre-commit hook :  python main.py --path . --threshold 0.7            (mặc định --mode staged)
-    CI / GitHub Actions: python main.py --path . --mode full --trigger-type ci_pipeline
-
-Luồng: lấy danh sách file -> chấm điểm TỪNG DÒNG bằng scoring.score_lines (cùng đường xử lý
-với evaluate.py: trích candidate -> feature -> model đã hiệu chỉnh -> lấy điểm cao nhất) ->
-phân loại passed/warned/blocked -> LUÔN ghi log về backend (trừ khi --no-report) -> exit 1
-nếu blocked.
-
-Những chỗ khác bản trước, và lý do:
-  * Không còn tự trích candidate/feature riêng trong file này. Trước đây main.py và lúc train
-    nhìn thấy hai thứ khác nhau, nên số liệu đánh giá không phản ánh hệ thống chạy thật.
-  * Mode staged đọc nội dung từ INDEX (`git show :file`), không đọc working tree. Nếu bạn
-    sửa file sau khi `git add`, thứ sắp được commit mới là thứ cần quét.
-  * Đường dẫn dùng để loại trừ và để chấm điểm là đường dẫn TƯƠNG ĐỐI so với repo. Trước đây
-    dùng đường dẫn tuyệt đối nên chỉ cần repo nằm trong thư mục tên `build/` hay `tests/`
-    là toàn bộ file bị loại hoặc bị coi là file test.
-  * Không in nguyên giá trị secret ra console/log CI: log CI thường được nhiều người đọc và
-    lưu lâu. Giá trị được che thành `Sq***(17)`.
-  * Khi chạy trên CI, lấy commit/branch từ biến môi trường của CI (checkout trên CI thường
-    ở trạng thái detached HEAD nên `git rev-parse --abbrev-ref HEAD` chỉ ra "HEAD").
-
-Loại trừ CÓ KIỂM SOÁT (để một dòng báo nhầm không làm pipeline đỏ mãi):
-  * Thêm chú thích `secretguard:ignore` vào cuối dòng cần bỏ qua, ví dụ:
-        API_KEY = "dummy-value-for-docs"  # secretguard:ignore
-  * Hoặc liệt kê đường dẫn/mẫu glob (so với gốc repo) trong file `.secretguardignore`, mỗi dòng một mục;
-    dòng bắt đầu bằng # là chú thích; mục kết thúc bằng / loại cả thư mục.
-  Số dòng/file bị bỏ qua luôn được in ra để việc lạm dụng cơ chế này không bị che giấu.
-
-Giới hạn đã biết: ở mode staged, commit_hash ghi vào backend là commit CHA (HEAD) vì commit
-mới chưa tồn tại lúc pre-commit chạy.
-"""
-
 import sys
 import os
 import re
@@ -48,7 +12,6 @@ from dotenv import load_dotenv
 
 from src.scoring import load_model, score_lines
 
-# Nạp .env riêng của secret-detector (BACKEND_URL, SERVICE_API_KEY)
 load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
 
 EXCLUDED_DIRS = {"venv", ".venv", ".git", "node_modules", "data", "secret-detector", "dist", "build", "coverage", "__pycache__"}
@@ -102,7 +65,6 @@ def should_scan(rel_path):
     return base.endswith(SCAN_EXTENSIONS) or base.startswith(".env")
 
 
-# ------------------------------------------------------------------ git
 def run_git(args, cwd, binary=False):
     return subprocess.run(["git"] + args, cwd=cwd, capture_output=True, text=not binary, check=False)
 
@@ -116,7 +78,6 @@ def get_git_root(path):
 
 
 def list_staged_files(root):
-    """Đường dẫn (tương đối so với root repo) của các file được thêm/sửa trong index."""
     result = run_git(["diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"], cwd=root, binary=True)
     if result.returncode != 0:
         print(f"[ERROR] Không đọc được danh sách file staged qua git: {result.stderr.decode('utf-8', 'replace').strip()}")
@@ -126,7 +87,6 @@ def list_staged_files(root):
 
 
 def read_staged_blob(root, rel_path, max_bytes):
-    """Nội dung file trong INDEX (thứ sắp được commit). None nếu không đọc được hoặc quá lớn."""
     result = run_git(["show", f":{rel_path}"], cwd=root, binary=True)
     if result.returncode != 0 or len(result.stdout) > max_bytes:
         return None
@@ -144,7 +104,6 @@ def read_working_file(abs_path, max_bytes):
 
 
 def collect_items(args, root_for_git, ignore_patterns):
-    """Trả về (danh sách (đường_dẫn_tương_đối, nội_dung), số file quá lớn/không đọc được, số file bị ignore)."""
     max_bytes = args.max_file_kb * 1024
     items, skipped, ignored = [], 0, 0
 
@@ -198,9 +157,7 @@ def get_git_branch(repo_dir, trigger_type):
     return result.stdout.strip() if result.returncode == 0 else None
 
 
-# ------------------------------------------------------------- chấm điểm
 def guess_secret_type(line, cand):
-    """Nhãn loại secret hiển thị trên dashboard. Ưu tiên pattern regex đã khớp chính xác."""
     if cand.regex_type in REGEX_TYPE_LABELS:
         return REGEX_TYPE_LABELS[cand.regex_type]
     if cand.source == "url":
@@ -236,7 +193,6 @@ def risk_level_from_confidence(confidence_pct):
 
 
 def mask_line(line, cand, width=90):
-    """Che giá trị secret trong dòng để in ra console/log: giữ 2 ký tự đầu và độ dài."""
     v = cand.value
     masked = f"{v[:2]}***({len(v)})" if len(v) >= 4 else "***"
     shown = (line[:cand.start] + masked + line[cand.end:]).strip()
@@ -292,8 +248,6 @@ def print_report(findings, block_threshold, n_files, n_lines, skipped, ignored_f
         print(f"      Nội dung: {f['content']}")
         print(f"      Độ tin cậy rủi ro: {f['confidence']}%\n")
 
-
-# --------------------------------------------------------------- backend
 def post_scan_result(backend_url, api_key, project_name, commit_hash, branch, trigger_type, status, findings):
     if not backend_url or not api_key:
         print("⚠️  Bỏ qua ghi log về backend: thiếu BACKEND_URL hoặc SERVICE_API_KEY (kiểm tra secret-detector/.env)")
@@ -334,13 +288,12 @@ def post_scan_result(backend_url, api_key, project_name, commit_hash, branch, tr
 
 
 def default_project_name(root, trigger_type):
-    repo = os.getenv("GITHUB_REPOSITORY")  # dạng owner/name
+    repo = os.getenv("GITHUB_REPOSITORY")
     if trigger_type == "ci_pipeline" and repo:
         return repo.split("/")[-1]
     return os.path.basename(os.path.abspath(root))
 
 
-# ------------------------------------------------------------------ main
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Secret Detection Engine")
     parser.add_argument("--path", type=str, default=".", help="Thư mục repo cần quét")
@@ -371,7 +324,7 @@ if __name__ == "__main__":
 
     repo_dir = os.path.abspath(args.path)
     if args.mode == "stdin":
-        git_root = repo_dir  # không cần git
+        git_root = repo_dir
     else:
         git_root = get_git_root(repo_dir) if (args.mode == "staged" or not args.no_report) else repo_dir
     project_name = args.project_name or default_project_name(git_root, args.trigger_type)
