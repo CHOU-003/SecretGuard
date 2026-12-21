@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import Logo from '../common/Logo.jsx';
-import SidebarPromo from './SidebarPromo.jsx';
+import SidebarPromo from './Sidebarpromo.jsx';
 import { NAV_ITEMS } from '../../constants/navigation.js';
 
 const base = 'flex items-center gap-3 rounded-xl px-4 py-3 text-base font-medium transition';

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import ScanTable from './ScanTable.jsx';
-import ScanToolbar from './ScanToolbar.jsx';
-import { ClockIcon } from '../common/icons.jsx';
+import ScanToolbar from './Scantoolbar.jsx';
+import { ClockIcon } from '../common/Icons.jsx';
 import { filterScans } from '../../utils/scanStats.js';
 
 function EmptyState({ children }) {

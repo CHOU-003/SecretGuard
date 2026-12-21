@@ -1,6 +1,6 @@
 import StatusBadge from '../ui/StatusBadge.jsx';
 import CopyButton from '../dashboard/CopyButton.jsx';
-import { BranchIcon } from '../common/icons.jsx';
+import { BranchIcon } from '../common/Icons.jsx';
 import { getTriggerLabel } from '../../constants/triggers.js';
 import { formatDateTime } from '../../utils/format.js';
 
